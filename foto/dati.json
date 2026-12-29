@@ -305,7 +305,17 @@
   "locale": "foto/carciotti.jpg"
  },
  "borsa": {
-  "origine": null
+  "origine": "ricerca",
+  "file": "Piazza della Borsa Trieste 2026-01-23 01.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Piazza_della_Borsa_Trieste_2026-01-23_01.jpg/1920px-Piazza_della_Borsa_Trieste_2026-01-23_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Piazza_della_Borsa_Trieste_2026-01-23_01.jpg",
+  "mime": "image/jpeg",
+  "w": 8144,
+  "h": 5424,
+  "autore": "Leonhard Lenz",
+  "licenza": "CC0",
+  "licenza_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "locale": "foto/borsa.jpg"
  },
  "nicolo": {
   "origine": "voce",
@@ -407,5 +417,59 @@
   "licenza": "Public domain",
   "licenza_url": "",
   "locale": "foto/golfo.jpg"
+ },
+ "panorama": {
+  "origine": "ricerca",
+  "file": "Trieste-IMG 3064.JPG",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Trieste-IMG_3064.JPG/1920px-Trieste-IMG_3064.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Trieste-IMG_3064.JPG",
+  "mime": "image/jpeg",
+  "w": 2592,
+  "h": 1944,
+  "autore": "Twice25 & Rinina25",
+  "licenza": "CC BY 2.5",
+  "licenza_url": "https://creativecommons.org/licenses/by/2.5",
+  "locale": "foto/panorama.jpg"
+ },
+ "rive": {
+  "origine": "ricerca",
+  "file": "Lungomare Trieste (2).jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Lungomare_Trieste_%282%29.jpg/1920px-Lungomare_Trieste_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Lungomare_Trieste_(2).jpg",
+  "mime": "image/jpeg",
+  "w": 3872,
+  "h": 2592,
+  "autore": "T137",
+  "licenza": "CC BY-SA 3.0",
+  "licenza_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "locale": "foto/rive.jpg"
+ },
+ "ponterosso": {
+  "origine": null
+ },
+ "foro": {
+  "origine": null
+ },
+ "miramare-interno": {
+  "origine": "ricerca",
+  "file": "Castello di Miramare 0904 interior 3.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Castello_di_Miramare_0904_interior_3.jpg/1920px-Castello_di_Miramare_0904_interior_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Castello_di_Miramare_0904_interior_3.jpg",
+  "mime": "image/jpeg",
+  "w": 3670,
+  "h": 2446,
+  "autore": "Aconcagua (talk)",
+  "licenza": "CC BY-SA 3.0",
+  "licenza_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "locale": "foto/miramare-interno.jpg"
+ },
+ "sanmarco-interno": {
+  "origine": null
+ },
+ "risiera-interno": {
+  "origine": null
+ },
+ "pepi": {
+  "origine": null
  }
 }
