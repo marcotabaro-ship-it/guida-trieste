@@ -1,0 +1,46 @@
+{
+ "centro": {
+  "z": 17,
+  "x0": 70546,
+  "y0": 46810,
+  "col": 9,
+  "rig": 6,
+  "w": 2304,
+  "h": 1536,
+  "mancanti": 0,
+  "crediti": "\u00a9 OpenStreetMap contributors"
+ },
+ "golfo": {
+  "z": 13,
+  "x0": 4407,
+  "y0": 2923,
+  "col": 4,
+  "rig": 5,
+  "w": 1024,
+  "h": 1280,
+  "mancanti": 0,
+  "crediti": "\u00a9 OpenStreetMap contributors"
+ },
+ "opicina": {
+  "z": 15,
+  "x0": 17636,
+  "y0": 11694,
+  "col": 5,
+  "rig": 7,
+  "w": 1280,
+  "h": 1792,
+  "mancanti": 0,
+  "crediti": "\u00a9 OpenStreetMap contributors"
+ },
+ "miramare": {
+  "z": 16,
+  "x0": 35262,
+  "y0": 23391,
+  "col": 4,
+  "rig": 4,
+  "w": 1024,
+  "h": 1024,
+  "mancanti": 0,
+  "crediti": "\u00a9 OpenStreetMap contributors"
+ }
+}

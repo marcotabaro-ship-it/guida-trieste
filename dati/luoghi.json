@@ -1,0 +1,194 @@
+{
+ "miramare": {
+  "lat": 45.7025321,
+  "lon": 13.7124557,
+  "nome": "Castello di Miramare, Viale Miramare, Roiano-Gretta-Barcola-Cologna-Scorcola, Miramare / Miramar, Trieste, Friuli-Venezia Giulia, 34151, Ita",
+  "q": "Castello di Miramare, Trieste"
+ },
+ "parco": {
+  "lat": 45.7037991,
+  "lon": 13.7146186,
+  "nome": "Parco del Castello di Miramare, Roiano-Gretta-Barcola-Cologna-Scorcola, Miramare / Miramar, Trieste, Friuli-Venezia Giulia, 34151, Italia",
+  "q": "Parco di Miramare, Trieste"
+ },
+ "unita": {
+  "lat": 45.6501002,
+  "lon": 13.7677033,
+  "nome": "Piazza Unità d'Italia, Cavana, San Vito, Città Nuova-Barriera Nuova-San Vito-Città Vecchia, Trieste, Friuli-Venezia Giulia, Italia",
+  "q": "Piazza Unità d'Italia, Trieste"
+ },
+ "molo": {
+  "lat": 45.6522885,
+  "lon": 13.7660805,
+  "nome": "Molo Audace, Cavana, Borgo Teresiano, Città Nuova-Barriera Nuova-San Vito-Città Vecchia, Opicina / Opčine, Trieste, Friuli-Venezia Giulia, 3",
+  "q": "Molo Audace, Trieste"
+ },
+ "ponterosso": {
+  "lat": 45.6521896,
+  "lon": 13.7722021,
+  "nome": "Ponterosso, Riborgo, Borgo Teresiano, Città Nuova-Barriera Nuova-San Vito-Città Vecchia, Opicina / Opčine, Trieste, Friuli-Venezia Giulia, 3",
+  "q": "Ponte Rosso, Trieste"
+ },
+ "antonio": {
+  "lat": 45.6513744,
+  "lon": 13.7751286,
+  "nome": "Chiesa di Sant'Antonio Taumaturgo, Via Amilcare Ponchielli, Rena Vecchia, Borgo Teresiano, Città Nuova-Barriera Nuova-San Vito-Città Vecchia",
+  "q": "Chiesa di Sant'Antonio Taumaturgo, Trieste"
+ },
+ "spiridione": {
+  "q": "Chiesa di San Spiridione, Trieste"
+ },
+ "carciotti": {
+  "lat": 45.6523139,
+  "lon": 13.7698385,
+  "nome": "Palazzo Carciotti, Via Vincenzo Bellini, Riborgo, Borgo Teresiano, Città Nuova-Barriera Nuova-San Vito-Città Vecchia, Opicina / Opčine, Trie",
+  "q": "Palazzo Carciotti, Trieste"
+ },
+ "nicolo": {
+  "lat": 45.651546,
+  "lon": 13.7694265,
+  "nome": "Chiesa di San Nicolò dei Greci, Via San Nicolò, Riborgo, Borgo Teresiano, Città Nuova-Barriera Nuova-San Vito-Città Vecchia, Trieste, Friuli",
+  "q": "Chiesa di San Nicolò dei Greci, Trieste"
+ },
+ "borsa": {
+  "lat": 45.6502679,
+  "lon": 13.7704308,
+  "nome": "Piazza della Borsa, Riborgo, Borgo Teresiano, Città Nuova-Barriera Nuova-San Vito-Città Vecchia, Trieste, Friuli-Venezia Giulia, 34121, Ital",
+  "q": "Piazza della Borsa, Trieste"
+ },
+ "castello": {
+  "lat": 45.6469019,
+  "lon": 13.7741793,
+  "nome": "Castello di San Giusto, Viale della Rimembranza, Rena Vecchia, San Giusto, Città Nuova-Barriera Nuova-San Vito-Città Vecchia, Trieste, Friul",
+  "q": "Castello di San Giusto, Trieste"
+ },
+ "cattedrale": {
+  "lat": 45.6465412,
+  "lon": 13.7724989,
+  "nome": "Cattedrale di San Giusto, 2, Piazza della Cattedrale, Rena Vecchia, San Giusto, Città Nuova-Barriera Nuova-San Vito-Città Vecchia, Trieste, ",
+  "q": "Cattedrale di San Giusto, Trieste"
+ },
+ "foro": {
+  "q": "Basilica forense, Trieste"
+ },
+ "arco": {
+  "lat": 45.6477446,
+  "lon": 13.7687641,
+  "nome": "Arco di Riccardo, Piazzetta Riccardo, Città Vecchia, San Vito, Città Nuova-Barriera Nuova-San Vito-Città Vecchia, Trieste, Friuli-Venezia Gi",
+  "q": "Arco di Riccardo, Trieste"
+ },
+ "silvestro": {
+  "lat": 45.6482476,
+  "lon": 13.7689776,
+  "nome": "Basilica di San Silvestro, Piazzetta San Silvestro, Città Vecchia, San Giusto, Città Nuova-Barriera Nuova-San Vito-Città Vecchia, Trieste, F",
+  "q": "Basilica di San Silvestro, Trieste"
+ },
+ "mariamaggiore": {
+  "lat": 45.6479653,
+  "lon": 13.7693937,
+  "nome": "Chiesa di Santa Maria Maggiore, Via dei Colombi, Città Vecchia, San Giusto, Città Nuova-Barriera Nuova-San Vito-Città Vecchia, Trieste, Friu",
+  "q": "Santa Maria Maggiore, Trieste"
+ },
+ "teatro": {
+  "lat": 45.6492083,
+  "lon": 13.7716719,
+  "nome": "Teatro Romano, Via di Donota, Rena Vecchia, San Giusto, Città Nuova-Barriera Nuova-San Vito-Città Vecchia, Trieste, Friuli-Venezia Giulia, 3",
+  "q": "Teatro Romano, Trieste"
+ },
+ "pepi": {
+  "lat": 45.6507833,
+  "lon": 13.770336,
+  "nome": "Buffet da Pepi, 3, Via della Cassa di Risparmio, Riborgo, Borgo Teresiano, Città Nuova-Barriera Nuova-San Vito-Città Vecchia, Trieste, Friul",
+  "q": "Buffet da Pepi, Trieste"
+ },
+ "dalmazia": {
+  "lat": 45.6550508,
+  "lon": 13.7753432,
+  "nome": "Piazza Dalmazia, Borgo Teresiano, Città Nuova-Barriera Nuova-San Vito-Città Vecchia, Conconello / Ferlugi, Trieste, Friuli-Venezia Giulia, 3",
+  "q": "Piazza Dalmazia, Trieste"
+ },
+ "oberdan": {
+  "lat": 45.6545769,
+  "lon": 13.7754244,
+  "nome": "Piazza Oberdan, Via Giosuè Carducci, Borgo Teresiano, Città Nuova-Barriera Nuova-San Vito-Città Vecchia, Conconello / Ferlugi, Trieste, Friu",
+  "q": "Piazza Oberdan, Trieste"
+ },
+ "obelisco": {
+  "lat": 45.6800004,
+  "lon": 13.781097,
+  "nome": "Obelisco, Via Nazionale, Campo Romano, Sottomonte, Altipiano Est, Opicina / Opčine, Trieste, Friuli-Venezia Giulia, 34135, Italia",
+  "q": "Obelisco, Opicina, Trieste"
+ },
+ "sanmarco": {
+  "lat": 45.6528187,
+  "lon": 13.7802784,
+  "nome": "Caffè San Marco, 18, Via Cesare Battisti, Barriera Nuova, Città Nuova-Barriera Nuova-San Vito-Città Vecchia, Opicina / Opčine, Trieste, Friu",
+  "q": "Caffè San Marco, Trieste"
+ },
+ "sinagoga": {
+  "lat": 45.653239,
+  "lon": 13.7801384,
+  "nome": "Sinagoga di Trieste, Via San Francesco d'Assisi, Rena Vecchia, Barriera Nuova, Città Nuova-Barriera Nuova-San Vito-Città Vecchia, Conconello",
+  "q": "Sinagoga, Via San Francesco d'Assisi, Trieste"
+ },
+ "saba": {
+  "lat": 45.6503726,
+  "lon": 13.7732316,
+  "nome": "Libreria antiquaria Umberto Saba, 32, Via San Nicolò, Riborgo, Borgo Teresiano, Città Nuova-Barriera Nuova-San Vito-Città Vecchia, Trieste, ",
+  "q": "Libreria Antiquaria Umberto Saba, Trieste"
+ },
+ "ventisettembre": {
+  "lat": 45.65166,
+  "lon": 13.7790066,
+  "nome": "Viale Venti Settembre, Rena Vecchia, Barriera Nuova, Città Nuova-Barriera Nuova-San Vito-Città Vecchia, Opicina / Opčine, Trieste, Friuli-Ve",
+  "q": "Viale XX Settembre, Trieste"
+ },
+ "tommaseo": {
+  "lat": 45.6513217,
+  "lon": 13.7691389,
+  "nome": "Caffè Tommaseo, 4c, Piazza Niccolò Tommaseo, Riborgo, Borgo Teresiano, Città Nuova-Barriera Nuova-San Vito-Città Vecchia, Trieste, Friuli-Ve",
+  "q": "Caffè Tommaseo, Trieste"
+ },
+ "specchi": {
+  "lat": 45.6501065,
+  "lon": 13.7684164,
+  "nome": "Caffè degli Specchi, 7, Piazza Unità d'Italia, Cavana, San Vito, Città Nuova-Barriera Nuova-San Vito-Città Vecchia, Trieste, Friuli-Venezia ",
+  "q": "Caffè degli Specchi, Trieste"
+ },
+ "risiera": {
+  "lat": 45.62094,
+  "lon": 13.7893359,
+  "nome": "Risiera di San Sabba / Rižarna pri Sveti Soboti, 5, Via Giovanni Palatucci, San Sabba, Valmaura, Servola-Chiarbola-Valmaura-Borgo San Sergio",
+  "q": "Risiera di San Sabba, Trieste"
+ },
+ "grotta": {
+  "lat": 45.7099193,
+  "lon": 13.764572,
+  "nome": "Grotta Gigante / Briškovska jama, Strada regionale Trieste 8 di Monrupino, Sagrado / Zagradec, Rupinpiccolo / Repnič, Sgonico / Zgonik, Trie",
+  "q": "Grotta Gigante, Sgonico"
+ },
+ "revoltella": {
+  "lat": 45.6471762,
+  "lon": 13.7634234,
+  "nome": "Museo Revoltella - Galleria d'arte moderna, Piazza Venezia, Borgo Giuseppino, San Vito, Città Nuova-Barriera Nuova-San Vito-Città Vecchia, T",
+  "q": "Museo Revoltella, Trieste"
+ },
+ "immaginario": {
+  "lat": 45.7071767,
+  "lon": 13.7140527,
+  "nome": "Immaginario Scientifico, 15, Riva Massimiliano e Carlotta, Roiano-Gretta-Barcola-Cologna-Scorcola, Grignano / Grljan, Trieste, Friuli-Venezi",
+  "q": "Immaginario Scientifico, Trieste"
+ },
+ "hortis": {
+  "lat": 45.6470779,
+  "lon": 13.7647552,
+  "nome": "Piazza Attilio Hortis, Borgo Giuseppino, San Vito, Città Nuova-Barriera Nuova-San Vito-Città Vecchia, Trieste, Friuli-Venezia Giulia, 34124,",
+  "q": "Piazza Attilio Hortis, Trieste"
+ },
+ "goldoni": {
+  "lat": 45.649393,
+  "lon": 13.7771259,
+  "nome": "Piazza Carlo Goldoni, Montuzza, Barriera Vecchia, Barriera Vecchia-San Giacomo, Trieste, Friuli-Venezia Giulia, 34100, Italia",
+  "q": "Piazza Goldoni, Trieste"
+ }
+}
