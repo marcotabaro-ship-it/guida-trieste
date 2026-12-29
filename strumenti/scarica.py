@@ -31,7 +31,7 @@ def pulisci(s):
 # chiave: (voci di Wikipedia da provare, ricerca di riserva su Commons)
 FOTO = {
  "miramare": ([("it", "Castello di Miramare")], "Castello di Miramare Trieste"),
- "parco": ([], "Parco di Miramare Trieste giardino"),
+ "parco": ([], "Parco di Miramare|Miramare park Trieste|Miramare giardino"),
  "unita": ([("it", "Piazza Unità d'Italia")], "Piazza Unità d'Italia Trieste"),
  "unita-sera": ([], "Piazza Unità d'Italia Trieste night"),
  "molo": ([("it", "Molo Audace")], "Molo Audace Trieste"),
@@ -44,25 +44,33 @@ FOTO = {
  "teatro": ([("it", "Teatro romano di Trieste")], "Teatro romano Trieste"),
  "tram": ([("it", "Tranvia di Opicina"), ("en", "Trieste–Opicina tramway")], "Tram di Opicina"),
  "tram-funicolare": ([], "Tram Opicina funicolare carro scudo"),
- "napoleonica": ([("it", "Strada Vicentina")], "Strada Napoleonica Trieste"),
- "obelisco": ([], "Obelisco Opicina"),
+ "napoleonica": ([("it", "Strada Vicentina")], "Strada Napoleonica|Napoleonica Trieste|Strada Vicentina Opicina"),
+ "obelisco": ([], "Obelisco Opicina|Obelisk Opicina|Opicina obelisco"),
  "sanmarco": ([("it", "Caffè San Marco")], "Caffè San Marco Trieste"),
  "sinagoga": ([("it", "Sinagoga di Trieste")], "Sinagoga Trieste"),
  "risiera": ([("it", "Risiera di San Sabba")], "Risiera di San Sabba"),
  "grotta": ([("it", "Grotta Gigante")], "Grotta Gigante"),
  "revoltella": ([("it", "Museo Revoltella")], "Museo Revoltella Trieste"),
  "carciotti": ([("it", "Palazzo Carciotti")], "Palazzo Carciotti Trieste"),
- "borsa": ([("it", "Palazzo della Borsa Vecchia")], "Borsa Vecchia Trieste"),
+ "borsa": ([("it", "Palazzo della Borsa Vecchia")], "Palazzo della Borsa Trieste|Piazza della Borsa Trieste|Borsa Vecchia"),
  "nicolo": ([("it", "Chiesa di San Nicolò dei Greci")], "San Nicolò dei Greci Trieste"),
  "silvestro": ([("it", "Basilica di San Silvestro (Trieste)")], "San Silvestro Trieste basilica"),
- "joyce": ([], "James Joyce statue Trieste Ponte Rosso"),
- "saba": ([], "Umberto Saba statua Trieste"),
- "tommaseo": ([("it", "Caffè Tommaseo")], "Caffè Tommaseo Trieste"),
+ "joyce": ([], "James Joyce Trieste statua|Joyce statue Trieste|Joyce Ponterosso"),
+ "saba": ([], "Umberto Saba statua|Saba statue Trieste|Libreria Saba Trieste"),
+ "tommaseo": ([("it", "Caffè Tommaseo")], "Caffè Tommaseo|Caffe Tommaseo Trieste"),
  "specchi": ([("it", "Caffè degli Specchi")], "Caffè degli Specchi Trieste"),
  "jota": ([("it", "Jota (gastronomia)"), ("it", "Jota")], "Jota Trieste minestra"),
  "presnitz": ([("it", "Presnitz")], "Presnitz"),
- "bora": ([("it", "Bora")], "Bora Trieste vento"),
+ "bora": ([("it", "Bora")], "Bora Trieste|Bora wind Trieste"),
  "golfo": ([("it", "Golfo di Trieste")], "Golfo di Trieste panorama"),
+ "panorama": ([], "Trieste panorama Opicina|Trieste view from Opicina|Trieste panorama golfo"),
+ "rive": ([], "Rive Trieste lungomare|Trieste waterfront Rive"),
+ "ponterosso": ([], "Ponterosso Trieste|Piazza Ponterosso Trieste"),
+ "foro": ([], "Basilica forense Trieste San Giusto|Foro romano Trieste San Giusto"),
+ "miramare-interno": ([], "Castello di Miramare interno|Miramare castle interior"),
+ "sanmarco-interno": ([], "Caffè San Marco interno|Caffè San Marco Trieste interior"),
+ "risiera-interno": ([], "Risiera di San Sabba cortile|Risiera San Sabba interno"),
+ "pepi": ([], "Buffet da Pepi|Buffet Trieste caldaia"),
 }
 
 def crediti(sito, file):
@@ -93,14 +101,18 @@ def da_ricerca(testo):
     pagine = sorted((j.get("query", {}).get("pages", {}) or {}).values(), key=lambda p: p.get("index", 99))
     for p in pagine:
         ii = (p.get("imageinfo") or [{}])[0]
-        if ii.get("mime") == "image/jpeg" and ii.get("width", 0) >= 1200 and ii.get("width", 0) >= ii.get("height", 1):
+        if ii.get("mime") == "image/jpeg" and ii.get("width", 0) >= 900 and ii.get("width", 0) * 1.4 >= ii.get("height", 1):
             return p["title"].split(":", 1)[1]
     return None
 
 def foto():
     os.makedirs("foto", exist_ok=True)
     esito = {}
+    if os.path.exists("foto/dati.json"):
+        esito = json.load(open("foto/dati.json", encoding="utf-8"))
     for chiave, (voci, ricerca) in FOTO.items():
+        if esito.get(chiave, {}).get("locale") and os.path.exists(esito[chiave]["locale"]):
+            continue
         print("FOTO", chiave, flush=True)
         voce = {"origine": None}
         file = None
@@ -116,8 +128,12 @@ def foto():
                 break
             time.sleep(0.3)
         if not file:
-            file = da_ricerca(ricerca)
-            print("  ricerca", ricerca, "->", file, flush=True)
+            for testo in ricerca.split("|"):
+                file = da_ricerca(testo)
+                print("  ricerca", testo, "->", file, flush=True)
+                if file:
+                    break
+                time.sleep(0.4)
             if file:
                 voce["origine"] = "ricerca"
         if file:
