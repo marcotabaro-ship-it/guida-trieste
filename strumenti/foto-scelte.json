@@ -64,80 +64,41 @@
   "piazza-venezia": "Piazza Venezia Trieste.jpg"
  },
  "cerca": {
-  "joyce": [
-   "James Joyce statue Trieste",
-   "Joyce Ponterosso Trieste",
-   "Statua di James Joyce Trieste"
+  "joyce2": [
+   "Joyce Trieste",
+   "James Joyce Ponte Rosso",
+   "Statua Joyce Trieste"
   ],
-  "obelisco": [
-   "Obelisco di Opicina",
-   "Opicina obelisk",
-   "Obelisco Opicina Trieste"
+  "obelisco2": [
+   "Obelisco Opicina",
+   "Opicina Obelisk",
+   "Obelisco di Opicina"
   ],
-  "tommaseo": [
-   "Caffè Tommaseo Trieste",
-   "Caffe Tommaseo",
-   "Tommaseo Trieste caffè"
+  "tommaseo2": [
+   "Caffè Tommaseo",
+   "Caffe Tommaseo Trieste",
+   "Piazza Tommaseo Trieste"
   ],
-  "pepi": [
+  "pepi2": [
    "Buffet da Pepi",
-   "Buffet Trieste bollito",
-   "Da Pepi Trieste"
+   "Buffet Pepi Trieste",
+   "Trieste buffet"
   ],
-  "svevo": [
-   "Statua Italo Svevo Trieste",
-   "Italo Svevo statue Trieste",
-   "Italo Svevo ritratto"
-  ],
-  "mariamaggiore": [
-   "Santa Maria Maggiore Trieste",
-   "Chiesa di Santa Maria Maggiore Trieste facciata"
-  ],
-  "cucherna": [
-   "Tor Cucherna Trieste",
-   "Torre Cucherna"
-  ],
-  "questura": [
-   "Questura Trieste",
-   "Casa del Fascio Trieste"
-  ],
-  "verdi": [
+  "verdi2": [
    "Teatro Verdi Trieste",
-   "Teatro Giuseppe Verdi Trieste"
+   "Teatro Lirico Giuseppe Verdi Trieste"
   ],
-  "gopcevich": [
-   "Palazzo Gopcevich Trieste",
-   "Palazzo Gopcevich"
+  "gopcevich2": [
+   "Palazzo Gopcevich",
+   "Gopcevich Trieste"
   ],
-  "grisa": [
-   "Santuario di Monte Grisa",
-   "Monte Grisa Trieste"
+  "stellapolare2": [
+   "Stella Polare Trieste",
+   "Caffè Stella Polare"
   ],
-  "faro": [
-   "Faro della Vittoria Trieste",
-   "Faro della Vittoria"
-  ],
-  "massimiliano-statua": [
-   "Monumento a Massimiliano Trieste piazza Venezia",
-   "Maximilian monument Trieste"
-  ],
-  "cavana": [
-   "Piazza Cavana Trieste",
-   "Cavana Trieste via"
-  ],
-  "giganti": [
-   "Scala dei Giganti Trieste"
-  ],
-  "stellapolare": [
-   "Caffè Stella Polare Trieste"
-  ],
-  "bison-borsa": [
-   "Borsa Vecchia Trieste interno",
-   "Palazzo della Borsa Vecchia Trieste"
-  ],
-  "luterana": [
-   "Chiesa evangelica luterana Trieste",
-   "Chiesa luterana Trieste largo Panfili"
+  "giganti2": [
+   "Scala dei Giganti Trieste",
+   "Scala dei Giganti"
   ]
  }
 }

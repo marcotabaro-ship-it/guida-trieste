@@ -20,8 +20,14 @@ def scarica(url, binario=False, tentativi=3):
 
 def api(sito, **par):
     par.update(action="query", format="json", redirects="1")
-    testo = scarica("https://%s/w/api.php?%s" % (sito, urllib.parse.urlencode(par)))
-    return json.loads(testo) if testo else {}
+    for n in range(4):
+        testo = scarica("https://%s/w/api.php?%s" % (sito, urllib.parse.urlencode(par)))
+        j = json.loads(testo) if testo else {}
+        if "error" not in j:
+            return j
+        print("  errore dell'API", str(j["error"])[:140], flush=True)
+        time.sleep(6 * (n + 1))
+    return {}
 
 def pulisci(s):
     s = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", s or "", flags=re.S)

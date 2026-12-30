@@ -225,19 +225,6 @@
   "locale": "foto/napoleonica.jpg",
   "origine": "scelta"
  },
- "obelisco": {
-  "origine": "ricerca",
-  "file": "Opicina - Obelisco - panoramio.jpg",
-  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Opicina_-_Obelisco_-_panoramio.jpg/1920px-Opicina_-_Obelisco_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Opicina_-_Obelisco_-_panoramio.jpg",
-  "mime": "image/jpeg",
-  "w": 2048,
-  "h": 1371,
-  "autore": "why 137",
-  "licenza": "CC BY 3.0",
-  "licenza_url": "https://creativecommons.org/licenses/by/3.0",
-  "locale": "foto/obelisco.jpg"
- },
  "sanmarco": {
   "origine": "voce",
   "lat": 45.65269444,
@@ -376,19 +363,6 @@
   "licenza_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "locale": "foto/silvestro.jpg"
  },
- "joyce": {
-  "origine": "ricerca",
-  "file": "Kip Jamesa Joycea u Trstu - informativni pano.jpg",
-  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Kip_Jamesa_Joycea_u_Trstu_-_informativni_pano.jpg/1920px-Kip_Jamesa_Joycea_u_Trstu_-_informativni_pano.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Kip_Jamesa_Joycea_u_Trstu_-_informativni_pano.jpg",
-  "mime": "image/jpeg",
-  "w": 3777,
-  "h": 5035,
-  "autore": "Silverije",
-  "licenza": "CC BY-SA 4.0",
-  "licenza_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "locale": "foto/joyce.jpg"
- },
  "saba": {
   "origine": "ricerca",
   "file": "Umberto Saba - panoramio.jpg",
@@ -401,20 +375,6 @@
   "licenza": "CC BY-SA 3.0",
   "licenza_url": "https://creativecommons.org/licenses/by-sa/3.0",
   "locale": "foto/saba.jpg"
- },
- "tommaseo": {
-  "origine": "ricerca",
-  "voce": "https://it.wikipedia.org/wiki/Caff%C3%A8_Tommaseo",
-  "file": "San Nicolo dei Greci Trieste.jpg",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/San_Nicolo_dei_Greci_Trieste.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-  "pagina": "https://commons.wikimedia.org/wiki/File:San_Nicolo_dei_Greci_Trieste.jpg",
-  "mime": "image/jpeg",
-  "w": 1888,
-  "h": 1327,
-  "autore": "Triestino",
-  "licenza": "Public domain",
-  "licenza_url": "",
-  "locale": "foto/tommaseo.jpg"
  },
  "specchi": {
   "origine": "voce",
@@ -1322,5 +1282,109 @@
   "licenza_url": "",
   "locale": "foto/piazza-venezia.jpg",
   "origine": "scelta"
+ },
+ "cucherna": {
+  "file": "Tor Cucherna Trieste 2026-01-22 02.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Tor_Cucherna_Trieste_2026-01-22_02.jpg/1920px-Tor_Cucherna_Trieste_2026-01-22_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Tor_Cucherna_Trieste_2026-01-22_02.jpg",
+  "mime": "image/jpeg",
+  "w": 5424,
+  "h": 8144,
+  "autore": "Leonhard Lenz",
+  "licenza": "CC0",
+  "licenza_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "locale": "foto/cucherna.jpg",
+  "origine": "scelta"
+ },
+ "questura": {
+  "file": "Questura di Trieste 3.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Questura_di_Trieste_3.jpg/1920px-Questura_di_Trieste_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Questura_di_Trieste_3.jpg",
+  "mime": "image/jpeg",
+  "w": 4288,
+  "h": 2848,
+  "autore": "GeoFede88",
+  "licenza": "CC BY-SA 4.0",
+  "licenza_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "locale": "foto/questura.jpg",
+  "origine": "scelta"
+ },
+ "mariamaggiore": {
+  "file": "Triest S.Maria Maggiore.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Triest_S.Maria_Maggiore.jpg/1920px-Triest_S.Maria_Maggiore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Triest_S.Maria_Maggiore.jpg",
+  "mime": "image/jpeg",
+  "w": 4012,
+  "h": 2354,
+  "autore": "Rollroboter",
+  "licenza": "CC BY-SA 4.0",
+  "licenza_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "locale": "foto/mariamaggiore.jpg",
+  "origine": "scelta"
+ },
+ "grisa": {
+  "file": "Santuario Mariano di Monte Grisa - Trieste, Italia - 15 Aprile 2022.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Santuario_Mariano_di_Monte_Grisa_-_Trieste%2C_Italia_-_15_Aprile_2022.jpg/1920px-Santuario_Mariano_di_Monte_Grisa_-_Trieste%2C_Italia_-_15_Aprile_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Santuario_Mariano_di_Monte_Grisa_-_Trieste,_Italia_-_15_Aprile_2022.jpg",
+  "mime": "image/jpeg",
+  "w": 8256,
+  "h": 5504,
+  "autore": "GiorgioGaleotti",
+  "licenza": "CC BY-SA 4.0",
+  "licenza_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "locale": "foto/grisa.jpg",
+  "origine": "scelta"
+ },
+ "faro": {
+  "file": "Faro della Vittoria Trieste 04.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Faro_della_Vittoria_Trieste_04.jpg/1920px-Faro_della_Vittoria_Trieste_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Faro_della_Vittoria_Trieste_04.jpg",
+  "mime": "image/jpeg",
+  "w": 2736,
+  "h": 3648,
+  "autore": "Molino8",
+  "licenza": "CC BY-SA 4.0",
+  "licenza_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "locale": "foto/faro.jpg",
+  "origine": "scelta"
+ },
+ "svevo": {
+  "file": "Italo Svevo, Piazza Attilio Hortis.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Italo_Svevo%2C_Piazza_Attilio_Hortis.jpg/1920px-Italo_Svevo%2C_Piazza_Attilio_Hortis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Italo_Svevo,_Piazza_Attilio_Hortis.jpg",
+  "mime": "image/jpeg",
+  "w": 3024,
+  "h": 4032,
+  "autore": "Amrei-Marie",
+  "licenza": "CC BY-SA 4.0",
+  "licenza_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "locale": "foto/svevo.jpg",
+  "origine": "scelta"
+ },
+ "cavana": {
+  "file": "Trieste, Italia Sept 2026 - 12.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Trieste%2C_Italia_Sept_2026_-_12.jpg/1920px-Trieste%2C_Italia_Sept_2026_-_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Trieste,_Italia_Sept_2026_-_12.jpg",
+  "mime": "image/jpeg",
+  "w": 2495,
+  "h": 2915,
+  "autore": "Sharon Hahn Darlin",
+  "licenza": "CC BY 4.0",
+  "licenza_url": "https://creativecommons.org/licenses/by/4.0",
+  "locale": "foto/cavana.jpg",
+  "origine": "scelta"
+ },
+ "joyce-targa": {
+  "origine": "ricerca",
+  "file": "Kip Jamesa Joycea u Trstu - informativni pano.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Kip_Jamesa_Joycea_u_Trstu_-_informativni_pano.jpg/1920px-Kip_Jamesa_Joycea_u_Trstu_-_informativni_pano.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Kip_Jamesa_Joycea_u_Trstu_-_informativni_pano.jpg",
+  "mime": "image/jpeg",
+  "w": 3777,
+  "h": 5035,
+  "autore": "Silverije",
+  "licenza": "CC BY-SA 4.0",
+  "licenza_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "locale": "foto/joyce-targa.jpg"
  }
 }
