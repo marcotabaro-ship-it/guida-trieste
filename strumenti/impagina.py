@@ -10,7 +10,7 @@ from PIL import Image
 
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(RADICE)
-VERSIONE = "trieste-v8"
+VERSIONE = "trieste-v9"
 
 modello = open("strumenti/modello.html", encoding="utf-8").read()
 foto = json.load(open("foto/dati.json", encoding="utf-8"))
@@ -214,8 +214,8 @@ if len(sys.argv) > 1:
     corpo = corpo.replace(a, '<div id="modo-artefatto" hidden></div>')
     a = re.search(r'<div class="riquadro">\s*<p><b>Sul telefono\.</b>.*?</div>', corpo, re.S).group(0)
     corpo = corpo.replace(a, '<div class="riquadro">\n    <p><b>Sul telefono.</b> Per tenere la guida nella schermata Home: su iPhone, in Safari, tasto Condividi e poi "Aggiungi alla schermata Home"; su Android, in Chrome, menu con i tre puntini e poi "Aggiungi a schermata Home". Questa versione ha bisogno della connessione.</p>\n  </div>')
-    for x, y in [('L\'indirizzo resta salvato su questo telefono. Con "Condividi la guida" si manda agli altri un link che contiene già l\'alloggio e le prenotazioni.',
-                  "L'indirizzo resta salvato su questo telefono: ognuno lo imposta sul proprio."),
+    for x, y in [('L\'alloggio è già impostato. Con "Cambia" si scrive un altro indirizzo; con "Condividi la guida" si manda agli altri un link con alloggio e prenotazioni.',
+                  'L\'alloggio è già impostato. Con "Cambia" si scrive un altro indirizzo, che resta salvato su questo telefono.'),
                  ("La scelta resta salvata su questo telefono.", "La scelta resta salvata su questo telefono: ognuno la imposta sul proprio.")]:
         assert x in corpo, x[:40]
         corpo = corpo.replace(x, y)

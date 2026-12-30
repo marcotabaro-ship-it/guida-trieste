@@ -1,7 +1,7 @@
 /* Guida di Trieste: uso senza rete.
    I file della guida vengono salvati all'installazione; mappe e foto
    vengono salvate man mano che si vedono. */
-var VERSIONE = "trieste-v8";
+var VERSIONE = "trieste-v9";
 var BASE = [
   "./",
   "index.html",

@@ -381,9 +381,9 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
         <button type="button" class="tasto chiaro" id="alloggio-cambia">Cambia</button>
       </div>
     </div>
-    <p class="esito" id="alloggio-esito">L'indirizzo resta salvato su questo telefono. Con "Condividi la guida" si manda agli altri un link che contiene già l'alloggio e le prenotazioni.</p>
+    <p class="esito" id="alloggio-esito">L'alloggio è già impostato. Con "Cambia" si scrive un altro indirizzo; con "Condividi la guida" si manda agli altri un link con alloggio e prenotazioni.</p>
   </div>
-  <p style="font-size:15px">L'alloggio è fuori città, nella zona di Monfalcone: i tempi di guida del programma sono stime per quella zona. Una volta salvato l'indirizzo, in alto compare il tasto per tornarci con Google Maps e ogni tappa ha il tasto "Dall'alloggio", con il percorso e il tempo di guida esatti.</p>
+  <p style="font-size:15px">L'alloggio è Crocevia, locanda carsica contemporanea, a Santa Croce 173: un paese dell'altopiano carsico sopra la Costiera, nel comune di Trieste. La locanda ha anche un ristorante. L'indirizzo è già impostato come punto fisso: in alto c'è il tasto per tornarci con Google Maps e ogni tappa ha il tasto "Dall'alloggio", con il percorso e il tempo di guida esatti. I tempi scritti nel programma sono stime.</p>
 
   <h4>Modifiche e integrazioni</h4>
   <div class="alloggio strumenti">
@@ -413,7 +413,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
   <h2>Venerdì 1 gennaio</h2>
   <p class="sommario">Le Rive la mattina, San Giusto il pomeriggio.</p>
 
-  <p>Si arriva da Colorno in mattinata, per l'autostrada A4. La sera si rientra all'alloggio, fuori città.</p>
+  <p>Si arriva da Colorno in mattinata, per l'autostrada A4. La sera si rientra in albergo a Santa Croce, sull'altopiano.</p>
   <a class="tasto chiaro largo" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Colorno%2C+Parma&amp;destination=Trieste&amp;travelmode=driving">Percorso in auto da Colorno a Trieste</a>
 
   <div class="riquadro">
@@ -613,7 +613,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
         <div><dt>Prenotazione</dt><dd>Obbligatoria, al telefono: <a href="tel:+39040327312">040 327312</a>, dalle 10:00 alle 12:30 e dalle 13:30 alle 16:30</dd></div>
         <div><dt>Biglietto</dt><dd>Intero 15 €; 12 € sopra i 65 anni e per gli universitari fino a 26; 8 € dai 6 ai 18 anni, 6 € a testa se i ragazzi sono due o più</dd></div>
         <div><dt>Indirizzo</dt><dd>Borgo Grotta Gigante 42/A, Sgonico. Parcheggio ampio e gratuito</dd></div>
-        <div><dt>In auto</dt><dd>Arrivando da Venezia e da Monfalcone si esce a Sgonico, la terza uscita dopo la barriera del Lisert; da Trieste l'uscita è Prosecco</dd></div>
+        <div><dt>In auto</dt><dd>Dall'albergo di Santa Croce si resta sull'altopiano. Dall'autostrada, per chi arriva da Venezia, l'uscita è Sgonico, la terza dopo la barriera del Lisert; da Trieste è Prosecco</dd></div>
         <div><dt>Sito</dt><dd><a href="https://www.grottagigante.it">grottagigante.it</a></dd></div>
       </dl>
     </div>
@@ -822,8 +822,8 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
   <p class="sommario">In auto dall'alloggio alla città, a piedi in centro, in tram a Opicina.</p>
 
   <h4>Dall'alloggio a Trieste</h4>
-  <p>Dalla zona di Monfalcone le strade sono due. La Costiera, la statale 14, passa da Sistiana, corre a mezza costa sul golfo ed entra in città da Miramare e da Barcola: è la strada per il castello e per le Rive, circa 35 minuti fino al centro. L'autostrada prosegue invece oltre la barriera del Lisert sul raccordo che corre dietro la città, sul Carso: è la strada per la Grotta Gigante, con l'uscita di Sgonico, e per la Risiera, che si raggiunge dalla superstrada senza attraversare il centro.</p>
-  <p>I tempi indicati nel programma sono stime. Con l'indirizzo dell'alloggio salvato, il tasto "Dall'alloggio" di ogni tappa apre in Google Maps il percorso vero, con il traffico del momento.</p>
+  <p>L'albergo è a Santa Croce, un paese dell'altopiano carsico sopra la Costiera, nel comune di Trieste. In auto il centro è a circa 25 minuti, Miramare e la Grotta Gigante a un quarto d'ora, la Risiera a mezz'ora, l'uscita autostradale di Sistiana a una decina di minuti.</p>
+  <p>Sono stime ricavate dalla carta. Il tasto "Dall'alloggio" di ogni tappa apre in Google Maps il percorso vero, con il traffico del momento.</p>
 
   <h4>Dove lasciare l'auto</h4>
   <ul class="elenco">
@@ -923,6 +923,8 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
   var alloggio = null;
   var ARTEFATTO = !!document.getElementById("modo-artefatto");
   var STAMPA = !!document.getElementById("modo-stampa");
+  /* L'albergo prenotato: punto fisso già impostato, che ognuno può cambiare sul proprio telefono */
+  var ALLOGGIO_BASE = { testo: "Crocevia - Locanda carsica contemporanea, Santa Croce 173, 34151 Trieste", lat: 45.73411, lng: 13.69369 };
   /* Carte OpenStreetMap salvate come immagini: z = zoom, x0 e y0 = prima piastrella, w e h = pixel */
   var CARTE = {
     centro: { file: "mappe/centro.jpg", z: 17, x0: 70546, y0: 46810, w: 2304, h: 1536 },
@@ -956,7 +958,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
   var CORSE_GROTTA = [600, 660, 720, 840, 900, 960];
   var NOME_GIORNO = { 1: "venerdì 1", 2: "sabato 2", 3: "domenica 3" };
   var ZONA = { miramare: "M", grotta: "G", rive: "C", colle: "C", tram: "C", risiera: "R", sinagoga: "C", scrittori: "C" };
-  var STRADA = { AM: 25, AC: 35, AR: 35, AG: 25, MC: 20, MG: 20, MR: 30, CR: 15, CG: 25, GR: 25 };
+  var STRADA = { AM: 15, AC: 25, AR: 30, AG: 15, MC: 20, MG: 20, MR: 30, CR: 15, CG: 25, GR: 25 };
   var ETICHETTA = {
     miramare: "Castello e parco di Miramare", grotta: "Grotta Gigante", rive: "Le Rive e il Borgo Teresiano",
     colle: "Cittavecchia e colle di San Giusto", tram: "Tram di Opicina e Strada Napoleonica",
@@ -985,10 +987,10 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
   }
   function testoViaggio(a, b, partenza) {
     var frasi = {
-      AM: "Dalla zona di Monfalcone a Miramare sono circa 25 minuti, lungo la Costiera.",
-      AC: "Dalla zona di Monfalcone al centro di Trieste sono circa 35 minuti, più il tempo per parcheggiare.",
-      AR: "Dalla zona di Monfalcone alla Risiera sono circa 35 minuti di autostrada e superstrada, senza attraversare il centro.",
-      AG: "Dalla zona di Monfalcone alla Grotta Gigante sono circa 25 minuti: autostrada fino all'uscita di Sgonico.",
+      AM: "Dall'albergo di Santa Croce a Miramare sono circa 15 minuti in auto.",
+      AC: "Dall'albergo di Santa Croce al centro di Trieste sono circa 25 minuti in auto, più il tempo per parcheggiare.",
+      AR: "Dall'albergo di Santa Croce alla Risiera sono circa 30 minuti in auto.",
+      AG: "Dall'albergo di Santa Croce alla Grotta Gigante sono circa 15 minuti in auto, restando sull'altopiano.",
       MC: "Da Miramare al centro sono una decina di chilometri di lungomare: circa 20 minuti, più il parcheggio.",
       CM: "Dal centro a Miramare sono una decina di chilometri di lungomare: circa 20 minuti.",
       MG: "Da Miramare alla Grotta Gigante sono circa 20 minuti in auto: si sale sull'altopiano del Carso.",
@@ -1003,7 +1005,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
       RG: "Dalla Risiera alla Grotta Gigante sono circa 25 minuti in auto."
     };
     var testo = frasi[a + b] || "";
-    if (a === "A" && partenza !== null) { testo += " Partenza dall'alloggio verso le " + hm(Math.floor(partenza / 5) * 5) + "."; }
+    if (a === "A" && partenza !== null) { testo += " Partenza dall'albergo verso le " + hm(Math.floor(partenza / 5) * 5) + "."; }
     return testo;
   }
   /* Castello alle "o": il parco, che chiude alle 16, va prima o dopo. modo: "dopo", "prima", "senza" */
@@ -1109,7 +1111,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
           if (b === "M") {
             testo = "Dall'autostrada A4 si esce a Sistiana e si scende lungo la Costiera, la statale 14 a mezza costa sul golfo: il bivio per il castello è sulla strada, prima di entrare in città. Conviene essere al parcheggio una ventina di minuti prima dell'ingresso.";
           } else {
-            testo = "Dall'autostrada A4 si esce a Sistiana e si scende a Trieste lungo la Costiera, la statale 14 a mezza costa sul golfo: si passa davanti al bivio di Miramare e si entra in città da Barcola. Chi vuole lasciare prima i bagagli trova la zona di Monfalcone sulla strada, una trentina di chilometri prima di Trieste." + (POSTEGGIO[blocco] || "");
+            testo = "Dall'autostrada A4 si esce a Sistiana e si scende a Trieste lungo la Costiera, la statale 14 a mezza costa sul golfo: si passa davanti al bivio di Miramare e si entra in città da Barcola. Chi vuole lasciare prima i bagagli trova l'albergo a Santa Croce, sull'altopiano, a una decina di minuti dall'uscita di Sistiana." + (POSTEGGIO[blocco] || "");
           }
           r.righe.push({ passo: testo });
           return;
@@ -1285,9 +1287,9 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
         r.righe.push({ passo: uscita + " Per Colorno servono circa quattro ore senza soste: partendo verso le " + hm(Math.ceil(t / 5) * 5) + " si arriva verso le " + hm(arrivoCasa) + "." });
       } else {
         if (t > 1140) { r.pena += (t - 1140); }
-        var rientro = { C: "dal centro alla zona di Monfalcone sono circa 35 minuti", M: "da Miramare alla zona di Monfalcone sono circa 25 minuti",
-          R: "dalla Risiera alla zona di Monfalcone sono circa 35 minuti", G: "dalla Grotta Gigante alla zona di Monfalcone sono circa 25 minuti" }[zona];
-        if (rientro) { r.righe.push({ passo: "Rientro all'alloggio: " + rientro + "." }); }
+        var rientro = { C: "dal centro a Santa Croce sono circa 25 minuti", M: "da Miramare a Santa Croce sono circa 15 minuti",
+          R: "dalla Risiera a Santa Croce sono circa 30 minuti", G: "dalla Grotta Gigante a Santa Croce sono circa 15 minuti" }[zona];
+        if (rientro) { r.righe.push({ passo: "Rientro in albergo: " + rientro + " in auto." }); }
       }
       return r;
     }
@@ -1779,7 +1781,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
       riga.className = "note-stampa";
       var casaSalvata = null;
       try { casaSalvata = JSON.parse(leggi("trieste-alloggio-v1") || "null"); } catch (e) { casaSalvata = null; }
-      riga.textContent = "Alloggio: " + (casaSalvata && casaSalvata.testo ? casaSalvata.testo : "");
+      riga.textContent = "Alloggio: " + (casaSalvata && casaSalvata.testo ? casaSalvata.testo : ALLOGGIO_BASE.testo);
       document.getElementById("alloggio").appendChild(riga);
       var tastoStampa = document.getElementById("stampa-ora");
       if (tastoStampa) { tastoStampa.addEventListener("click", function () { window.print(); }); }
@@ -1974,7 +1976,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
   }
   function salvaAlloggio(testo) {
     testo = (testo || "").replace(/\s+/g, " ").trim();
-    if (!testo) { esito.textContent = "Scrivere l'indirizzo con la località, per esempio: via Roma 10, Monfalcone."; return; }
+    if (!testo) { esito.textContent = "Scrivere l'indirizzo con la località."; return; }
     alloggio = { testo: testo };
     scrivi(CHIAVE_CASA, JSON.stringify(alloggio));
     esito.textContent = "Alloggio salvato.";
@@ -2004,7 +2006,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
   });
   if (ARTEFATTO) {
     document.getElementById("alloggio-condividi").hidden = true;
-    esito.textContent = "L\u2019indirizzo resta salvato su questo telefono: ognuno lo imposta sul proprio.";
+    esito.textContent = "L\u2019alloggio è già impostato. Con \"Cambia\" si scrive un altro indirizzo, che resta salvato su questo telefono.";
   }
   (function () {
     var daLink = null;
@@ -2012,8 +2014,9 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     if (daLink) { salvaAlloggio(daLink); return; }
     try { alloggio = JSON.parse(leggi(CHIAVE_CASA) || "null"); } catch (e) { alloggio = null; }
     if (alloggio && !alloggio.testo) { alloggio = null; }
+    if (!alloggio) { alloggio = { testo: ALLOGGIO_BASE.testo, lat: ALLOGGIO_BASE.lat, lng: ALLOGGIO_BASE.lng }; }
     mostraAlloggio();
-    if (alloggio && typeof alloggio.lat !== "number") { cercaPosizione(); }
+    if (typeof alloggio.lat !== "number") { cercaPosizione(); }
   })();
 
   /* Uso senza rete */
