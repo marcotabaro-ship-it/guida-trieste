@@ -13,11 +13,18 @@
 <meta name="apple-mobile-web-app-title" content="Trieste">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <style>
+@font-face{font-family:"Source Serif 4";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/source-serif-4-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/source-serif-4-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/source-serif-4-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/source-serif-4-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/source-sans-3-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/source-sans-3-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/source-sans-3-latin-700-normal.woff2) format("woff2")}
 :root{
   --carta:#f6f1e7; --foglio:#fffdf8; --inchiostro:#1f1b16; --tenue:#6b6257;
   --rosso:#a3241c; --mare:#1d4e63; --riga:#d9cfbd; --nota:#efe6d3;
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
-  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --serif:"Source Serif 4","Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){ --carta:#16130f; --foglio:#1f1b16; --inchiostro:#efe8da; --tenue:#a99f90;
@@ -50,7 +57,7 @@ body.menu-aperto .cassetto{transform:none}
 .cassetto .tasto{margin:16px 20px 0}
 
 /* copertina */
-.copertina{background:#a3241c;color:#fff;padding:34px 0 36px}
+.copertina{background:#7d1a14 linear-gradient(rgba(125,26,20,.55),rgba(90,16,12,.9)) center/cover;background-image:linear-gradient(rgba(125,26,20,.5),rgba(90,16,12,.92)),url(img/unita-sera.jpg);background-size:cover;background-position:center;color:#fff;padding:90px 0 36px}
 .copertina .occhiello{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin:0 0 10px}
 .copertina h1{font-family:var(--serif);font-weight:700;font-size:64px;line-height:1;margin:0 0 12px;letter-spacing:-.01em}
 .copertina .sotto{font-family:var(--serif);font-size:21px;margin:0;opacity:.95}
@@ -100,6 +107,27 @@ td:first-child{white-space:nowrap;font-weight:600}
 .tappa .ora{font-size:13.5px;color:var(--tenue);margin:3px 0 0;font-weight:600}
 .tappa p{font-size:16px}
 .tappa.breve{margin-bottom:10px}
+.tappa.breve .foto img{height:170px}
+.foto.apertura,.coppia{margin:0 0 18px}
+.foto.apertura.pronta{display:block}
+.foto.apertura img{display:block;width:100%;height:230px;object-fit:cover}
+.foto.apertura figcaption,.coppia figcaption,.foto.interna figcaption{font-size:11px;color:var(--tenue);padding-top:4px;overflow-wrap:anywhere}
+.foto figcaption a{color:inherit}
+.coppia{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.coppia .foto{margin:0;min-width:0}
+.coppia .foto.pronta{display:block}
+.coppia img{display:block;width:100%;height:130px;object-fit:cover}
+.tappa .foto.interna{margin:0 0 14px}
+.tappa .foto.interna img{height:180px}
+.tappa .foto.interna figcaption{padding-left:0}
+.mappa.statica{position:relative;overflow:hidden}
+.mappa.statica img.carta{position:absolute;max-width:none}
+.mappa.statica svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.mappa.statica .segnaposto{position:absolute;transform:translate(-50%,-50%);cursor:pointer;line-height:24px}
+.mappa.statica .osm{position:absolute;right:0;bottom:0;background:rgba(255,255,255,.8);color:#333;font-size:10px;padding:1px 5px}
+#crediti ul{list-style:none;padding:0;margin:0;font-size:12.5px;color:var(--tenue)}
+#crediti li{padding:3px 0;overflow-wrap:anywhere}
+#crediti a{color:inherit}
 .tappa.breve .corpo{padding:12px 14px}
 .tappa.breve h3{font-size:19px}
 .tappa.breve p{font-size:15.5px;margin-bottom:10px}
@@ -117,13 +145,6 @@ td:first-child{white-space:nowrap;font-weight:600}
 .editor-ora{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
 .editor-ora input{flex:1 1 180px;min-width:0;font:inherit;font-size:15px;padding:9px 10px;border:1px solid var(--riga);border-radius:4px;background:var(--carta);color:var(--inchiostro)}
 .ora.modificata{color:var(--rosso)}
-.mappa.schema{display:flex;align-items:center;justify-content:center}
-.mappa.schema svg{width:100%;height:100%;display:block}
-.mappa.schema .linea{stroke:var(--rosso);stroke-width:2.5;stroke-dasharray:6 7;fill:none}
-.mappa.schema .punto{fill:var(--rosso);stroke:var(--foglio);stroke-width:2}
-.mappa.schema .cifra{fill:var(--foglio);font:700 13px system-ui,sans-serif;text-anchor:middle}
-.mappa.schema .nome{fill:var(--inchiostro);font:600 11px system-ui,sans-serif}
-.mappa.schema .nord{fill:var(--tenue);font:700 11px system-ui,sans-serif}
 
 .giro{margin:0 0 34px}
 .giro > h3{font-size:25px;margin-bottom:2px}
@@ -145,21 +166,7 @@ td:first-child{white-space:nowrap;font-weight:600}
 .collegamenti a small{display:block;font-weight:400;color:var(--tenue);font-size:13.5px}
 
 footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(safe-area-inset-bottom) + 40px);font-size:13px;color:var(--tenue)}
-@media print{
-  :root:not([data-x]):not([data-y]){ --carta:#fff; --foglio:#fff; --inchiostro:#111; --tenue:#444; --rosso:#a3241c; --mare:#1d4e63; --riga:#bbb; --nota:#f3f3f3; color-scheme:light }
-  .barra,.velo,.cassetto,.giorni,.azioni,.tasto,.cambia-ora,.editor-ora,#alloggio-vuoto,#riepilogo-testo,#riepilogo-esito,.leaflet-control-zoom{display:none !important}
-  body{font-size:10.5pt;line-height:1.4}
-  .copertina{background:#fff;color:#111;padding:0 0 10px;border-bottom:3px solid #a3241c}
-  .copertina h1{color:#a3241c;font-size:44pt}
-  .copertina .date{border-top:0}
-  section{padding:16px 0 4px}
-  h2,h3,h4{break-after:avoid}
-  .tappa,.riquadro,.mappa,.glossario div,tr{break-inside:avoid}
-  .mappa{height:250px}
-  .tappa .foto img{height:150px}
-  a{color:inherit;text-decoration:none}
-  #sab,#dom,#passeggiate,#fuori,#tavola{break-before:page}
-}
+@media print{.barra,.velo,.cassetto,.azioni,.cambia-ora,.editor-ora{display:none !important}}
 @media (min-width:700px){ .copertina h1{font-size:88px} .mappa{height:420px} .tappa .foto img{height:320px} }
 </style>
 </head>
@@ -210,6 +217,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
   <p class="capitolo">Per orientarsi</p>
   <h2>La città in breve</h2>
   <p class="sommario">Un porto asburgico diventato italiano nel 1918, e di nuovo nel 1954.</p>
+  <figure class="foto apertura pronta"><img src="img/panorama.jpg" alt="Trieste e il golfo" width="1200" height="900" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Trieste-IMG_3064.JPG" target="_blank" rel="noopener">Foto: Twice25 &amp; Rinina25, CC BY 2.5</a></figcaption></figure>
 
   <p>Trieste è stata per due secoli il porto dell'Impero asburgico. Nel 1719 Carlo VI la dichiara porto franco. Sua figlia Maria Teresa fa interrare le saline e costruire il quartiere a scacchiera che porta il suo nome, il Borgo Teresiano. La città passa all'Italia nel 1918; dopo la seconda guerra mondiale resta sotto amministrazione alleata come Territorio Libero e torna italiana il 26 ottobre 1954.</p>
   <p>Con il porto franco arrivarono mercanti greci, serbi, ebrei, armeni, tedeschi, ognuno con la propria chiesa: per questo nel raggio di pochi isolati si trovano un tempio serbo-ortodosso, una chiesa greca, una sinagoga tra le più grandi d'Europa e le chiese cattoliche. Qui hanno scritto Italo Svevo e Umberto Saba. James Joyce ci ha abitato tra il 1904 e il 1920, con una pausa durante la guerra.</p>
@@ -267,7 +275,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     <div class="azioni">
       <button type="button" class="tasto" id="riepilogo-copia">Copia il riepilogo</button>
       <a class="tasto chiaro" id="riepilogo-whatsapp" target="_blank" rel="noopener" href="https://wa.me/?text=">Invia su WhatsApp</a>
-      <button type="button" class="tasto chiaro" id="stampa">Stampa o salva in PDF</button>
+      <a class="tasto chiaro" id="stampa" href="stampa.html" target="_blank" rel="noopener">Versione da stampare</a>
     </div>
     <p class="esito" id="riepilogo-esito">Il riepilogo raccoglie alloggio, orari cambiati e note in un messaggio di testo da mandare a chi ha preparato la guida.</p>
     <textarea id="riepilogo-testo" rows="6" readonly hidden aria-label="Riepilogo delle modifiche"></textarea>
@@ -295,11 +303,10 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     <p><b>Orari del 1° gennaio.</b> Castello aperto dalle 10 alle 18 in via straordinaria, parco fino alle 16. Musei civici, Risiera e Grotta Gigante sono chiusi: per questo il pomeriggio è tutto all'aperto.</p>
   </div>
 
-  <div class="mappa"></div>
-  <p class="didascalia">I numeri corrispondono alle tappe. Posizioni indicative: per la navigazione usare i tasti di ogni tappa.</p>
+  <div class="mappa" data-carta="golfo"></div>
+  <p class="didascalia">I numeri corrispondono alle tappe. Per la navigazione usare i tasti di ogni tappa.</p>
 
-  <article class="tappa" data-lat="45.7025" data-lng="13.7124" data-wiki="Castello di Miramare" data-q="Castello di Miramare, Trieste">
-    <figure class="foto"></figure>
+  <article data-lat="45.70253" data-lng="13.71246" class="tappa" data-q="Castello di Miramare, Trieste"><figure class="foto pronta"><img src="img/miramare.jpg" alt="Il castello di Miramare" width="1200" height="900" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Castello_di_Miramare_(Trieste)_(7).jpg" target="_blank" rel="noopener">Foto: Michał Bulsa, CC BY-SA 4.0</a></figcaption></figure>
     <div class="corpo">
       <div class="testa"><span class="num">1</span><div><h3>Castello di Miramare <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">11:00 · 1 ora e mezza</p></div></div>
       <p>L'arciduca Ferdinando Massimiliano, fratello dell'imperatore Francesco Giuseppe, lo fece costruire tra il 1856 e il 1860 su progetto di Carl Junker, a picco sul mare. Ci visse pochi anni con la moglie Carlotta del Belgio. Nel 1864 partì da qui per diventare imperatore del Messico; fu fucilato a Querétaro nel 1867.</p>
@@ -312,7 +319,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     </div>
   </article>
 
-  <article class="tappa" data-lat="45.7038" data-lng="13.7130" data-q="Parco di Miramare, Trieste">
+  <article data-lat="45.70380" data-lng="13.71462" class="tappa" data-q="Parco di Miramare, Trieste">
     <div class="corpo">
       <div class="testa"><span class="num">2</span><div><h3>Parco di Miramare <span class="stelle" title="merita una sosta">★</span></h3><p class="ora">12:30 · 45 minuti</p></div></div>
       <p>Ventidue ettari di giardino piantati su un promontorio di roccia carsica che a metà Ottocento era nudo. Massimiliano fece portare la terra e scelse le piante di persona: cedri, sequoie, cipressi, lecci. I viali scendono verso il mare e si aprono sul castello bianco.</p>
@@ -330,8 +337,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     </div>
   </article>
 
-  <article class="tappa" data-lat="45.6538" data-lng="13.7716" data-wiki="Canal Grande (Trieste)" data-q="Ponte Rosso, Canal Grande, Trieste">
-    <figure class="foto"></figure>
+  <article data-lat="45.65219" data-lng="13.77220" class="tappa" data-q="Ponte Rosso, Canal Grande, Trieste"><figure class="foto pronta"><img src="img/canale.jpg" alt="Il Canal Grande al tramonto" width="1200" height="800" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Trieste_-_Canal_Grande_al_tramonto.jpg" target="_blank" rel="noopener">Foto: Luca Aless, CC BY-SA 4.0</a></figcaption></figure>
     <div class="corpo">
       <div class="testa"><span class="num">4</span><div><h3>Le Rive e il Borgo Teresiano <span class="stelle" title="merita una sosta">★</span></h3><p class="ora">15:00 · 1 ora e un quarto</p></div></div>
       <p>La prima passeggiata: dal Canal Grande, con le due chiese sul fondo e la statua di Joyce sul Ponte Rosso, lungo le Rive fino a piazza Unità. È tutta in piano. Il percorso tappa per tappa è nel capitolo "Passeggiate in centro".</p>
@@ -339,16 +345,14 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     </div>
   </article>
 
-  <article class="tappa" data-lat="45.6521" data-lng="13.7652" data-wiki="Molo Audace" data-q="Molo Audace, Trieste">
-    <figure class="foto"></figure>
+  <article data-lat="45.65229" data-lng="13.76608" class="tappa" data-q="Molo Audace, Trieste"><figure class="foto pronta"><img src="img/molo.jpg" alt="Il Molo Audace" width="1200" height="925" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Molo_Audace_16-12-2007_001.jpg" target="_blank" rel="noopener">Foto: Tiesse at Italian Wikipedia, Public domain</a></figcaption></figure>
     <div class="corpo">
       <div class="testa"><span class="num">5</span><div><h3>Molo Audace al tramonto <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">16:15 · il sole tramonta verso le 16:30</p></div></div>
       <p>Una passeggiata di pietra lunga 246 metri dentro il mare, costruita tra il 1743 e il 1751 sopra il relitto del vascello San Carlo, affondato in porto nel 1740. Si chiama così dal cacciatorpediniere Audace, la prima nave italiana ad attraccare a Trieste, il 3 novembre 1918. In punta c'è una rosa dei venti in bronzo, del 1925. Voltandosi si ha tutta la città di fronte.</p>
     </div>
   </article>
 
-  <article class="tappa" data-lat="45.6503" data-lng="13.7679" data-wiki="Piazza Unità d'Italia" data-q="Piazza Unità d'Italia, Trieste">
-    <figure class="foto"></figure>
+  <article data-lat="45.65010" data-lng="13.76770" class="tappa" data-q="Piazza Unità d'Italia, Trieste"><figure class="foto pronta"><img src="img/unita-sera.jpg" alt="Piazza Unità d&#x27;Italia di sera" width="1200" height="900" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Veduta_notturna_di_Piazza_Unit%C3%A0_d%27Italia_a_Trieste.jpg" target="_blank" rel="noopener">Foto: Meri Valenti (TCI), CC BY 4.0</a></figcaption></figure>
     <div class="corpo">
       <div class="testa"><span class="num">6</span><div><h3>Piazza Unità d'Italia, di sera <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">Dalle 17:00</p></div></div>
       <p>Tre lati di palazzi e il quarto aperto sul mare. In fondo il Municipio di Giuseppe Bruni (1875), a destra guardando il mare il palazzo del Lloyd Triestino, a sinistra il palazzo del Governo con i mosaici dorati. Davanti al Municipio la fontana dei Quattro Continenti, di metà Settecento.</p>
@@ -364,11 +368,10 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
 
   <p>La mattina è la passeggiata di Cittavecchia: si sale a San Giusto e si scende tra i resti romani. Dopo pranzo si prende il tram di Opicina, che è la tappa del pomeriggio: la corsa vale quanto la meta. È la giornata che passiamo insieme.</p>
 
-  <div class="mappa"></div>
-  <p class="didascalia">Posizioni indicative: per la navigazione usare i tasti di ogni tappa.</p>
+  <div class="mappa" data-carta="centro"></div>
+  <p class="didascalia">Il centro. La tappa 6, l'Obelisco di Opicina, è fuori carta, sull'altopiano a nord-est.</p>
 
-  <article class="tappa" data-lat="45.6469" data-lng="13.7727" data-wiki="Castello di San Giusto" data-q="Castello di San Giusto, Trieste">
-    <figure class="foto"></figure>
+  <article data-lat="45.64690" data-lng="13.77418" class="tappa" data-q="Castello di San Giusto, Trieste"><figure class="foto pronta"><img src="img/castello.jpg" alt="Il castello di San Giusto" width="1200" height="876" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Castello_di_San_Giusto_01.jpg" target="_blank" rel="noopener">Foto: Marchetto da Trieste, CC BY-SA 4.0</a></figcaption></figure>
     <div class="corpo">
       <div class="testa"><span class="num">1</span><div><h3>Castello di San Giusto <span class="stelle" title="merita una sosta">★</span></h3><p class="ora">10:00 · 1 ora</p></div></div>
       <p>La fortezza in cima al colle, cresciuta per aggiunte dal Quattrocento fino all'ultimo bastione, del 1630. Si viene soprattutto per il giro dei bastioni: da lassù si vedono i tetti della città, il porto e, con l'aria limpida, la costa istriana e le Alpi. All'interno ci sono il museo delle armi e il Lapidario Tergestino, con iscrizioni e sculture della città romana.</p>
@@ -380,8 +383,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     </div>
   </article>
 
-  <article class="tappa" data-lat="45.6464" data-lng="13.7719" data-wiki="Cattedrale di San Giusto" data-q="Cattedrale di San Giusto, Trieste">
-    <figure class="foto"></figure>
+  <article data-lat="45.64654" data-lng="13.77250" class="tappa" data-q="Cattedrale di San Giusto, Trieste"><figure class="foto pronta"><img src="img/cattedrale.jpg" alt="La cattedrale di San Giusto" width="1200" height="833" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Cattedrale_di_San_Giusto_01.jpg" target="_blank" rel="noopener">Foto: FrancescoRSchillaci, CC BY-SA 4.0</a></figcaption></figure>
     <div class="corpo">
       <div class="testa"><span class="num">2</span><div><h3>Cattedrale di San Giusto <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">11:00 · 30 minuti</p></div></div>
       <p>Nel Trecento due chiese affiancate, quella di Santa Maria e il sacello di San Giusto, furono unite in un solo edificio: per questo la pianta è larga e irregolare. Nelle absidi laterali restano i mosaici del XII e XIII secolo. In facciata c'è un grande rosone gotico; il campanile ingloba i resti di un tempio romano, visibili alla base.</p>
@@ -392,8 +394,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     </div>
   </article>
 
-  <article class="tappa" data-lat="45.6490" data-lng="13.7716" data-wiki="Teatro romano di Trieste" data-q="Teatro Romano, Trieste">
-    <figure class="foto"></figure>
+  <article data-lat="45.64921" data-lng="13.77167" class="tappa" data-q="Teatro Romano, Trieste"><figure class="foto pronta"><img src="img/teatro.jpg" alt="Il Teatro Romano" width="1200" height="900" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Teatro_Romano_di_Trieste_4.jpg" target="_blank" rel="noopener">Foto: Tiesse, Public domain</a></figcaption></figure>
     <div class="corpo">
       <div class="testa"><span class="num">3</span><div><h3>Discesa per Cittavecchia <span class="stelle" title="merita una sosta">★</span></h3><p class="ora">11:40 · 45 minuti</p></div></div>
       <p>Si scende a piedi per le vie strette del quartiere medievale: l'Arco di Riccardo, porta romana del I secolo avanti Cristo rimasta tra le case, le chiese di San Silvestro e di Santa Maria Maggiore, e in fondo il Teatro Romano. Il percorso tappa per tappa è nel capitolo "Passeggiate in centro".</p>
@@ -401,20 +402,20 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     </div>
   </article>
 
-  <article class="tappa" data-lat="45.6521" data-lng="13.7708" data-q="Buffet da Pepi, Trieste">
+  <article data-lat="45.65078" data-lng="13.77034" class="tappa" data-q="Buffet da Pepi, Trieste">
     <div class="corpo">
       <div class="testa"><span class="num">4</span><div><h3>Pranzo in un buffet</h3><p class="ora">12:15 · 1 ora</p></div></div>
       <p>Il buffet è la trattoria triestina del bollito di maiale. Il più noto è il Buffet da Pepi, in via Cassa di Risparmio 3, aperto nel 1897, a due passi da piazza della Borsa: orario continuato dalle 8:30 alle 22 da lunedì a sabato, la domenica dalle 10 alle 16. Non accetta prenotazioni, quindi in sette conviene sedersi prima delle 12:30. Cosa ordinare è spiegato nel capitolo "A tavola".</p>
     </div>
   </article>
 
-  <article class="tappa" data-lat="45.6560" data-lng="13.7752" data-wiki="Tranvia di Opicina" data-q="Piazza Dalmazia, Trieste">
-    <figure class="foto"></figure>
+  <article data-lat="45.65505" data-lng="13.77534" class="tappa" data-q="Piazza Dalmazia, Trieste"><figure class="foto pronta"><img src="img/tram.jpg" alt="Il tram di Opicina" width="1200" height="800" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Trieste-Tram-Opicina-91.jpg" target="_blank" rel="noopener">Foto: Nol Aders, CC BY-SA 4.0</a></figcaption></figure>
     <div class="corpo">
       <div class="testa"><span class="num">5</span><div><h3>Il tram di Opicina <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">14:30 da piazza Dalmazia · circa 25 minuti di corsa</p></div></div>
       <p>È in servizio dal 9 settembre 1902 e collega il centro con Opicina, sull'altopiano: 5,2 chilometri per salire da 3 a 329 metri di quota. Non esiste un'altra linea così: per metà è un tram normale, per metà una funicolare.</p>
       <p>Nel tratto più ripido, tra piazza Scorcola e Vetta Scorcola, ottocento metri in cui la pendenza arriva al 26 per cento, nessun tram ce la farebbe da solo. All'inizio c'era una cremagliera con una piccola locomotiva di spinta. Dal 1928 c'è una fune: la vettura si appoggia a un carro spintore agganciato al cavo, che la spinge in salita e la trattiene in discesa, mentre sull'altro binario scende il carro gemello a fare da contrappeso. In cima il tram si stacca e prosegue da solo, con i suoi motori, tra le ville e i boschi di Cologna e Conconello.</p>
       <p>Le vetture in servizio sono del 1935 e del 1942. Il tram ha una sua canzone popolare, "El tram de Opcina", nata dopo un deragliamento dei primi mesi. La storia recente è fatta di lunghe soste: fermo dal 14 agosto 2016 dopo uno scontro tra due vetture, è ripartito il 1° febbraio 2025, si è fermato di nuovo nell'autunno 2025 ed è tornato in servizio nell'estate 2026.</p>
+      <figure class="foto interna pronta"><img src="img/tram-funicolare.jpg" alt="Il tram di Opicina nel tratto in città" width="1200" height="600" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Trieste-Tram-Opicina-46.jpg" target="_blank" rel="noopener">Foto: Nol Aders, CC BY-SA 4.0</a></figcaption></figure>
       <p>Dove sedersi: in salita il golfo si apre sul lato sinistro, dopo la funicolare. Si scende alla fermata Obelisco.</p>
       <dl class="scheda">
         <div><dt>Orario</dt><dd>Una corsa ogni 28 minuti, tutti i giorni. Ultima discesa da Opicina alle 20:04</dd></div>
@@ -426,8 +427,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     </div>
   </article>
 
-  <article class="tappa" data-lat="45.6797" data-lng="13.7822" data-wiki="Strada Vicentina" data-q="Obelisco di Opicina, Trieste">
-    <figure class="foto"></figure>
+  <article data-lat="45.68000" data-lng="13.78110" class="tappa" data-q="Obelisco di Opicina, Trieste"><figure class="foto pronta"><img src="img/panorama.jpg" alt="Trieste e il golfo" width="1200" height="900" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Trieste-IMG_3064.JPG" target="_blank" rel="noopener">Foto: Twice25 &amp; Rinina25, CC BY 2.5</a></figcaption></figure>
     <div class="corpo">
       <div class="testa"><span class="num">6</span><div><h3>Obelisco e Strada Napoleonica <span class="stelle" title="merita una sosta">★</span></h3><p class="ora">15:00 · 1 ora, tramonto verso le 16:30</p></div></div>
       <p>L'obelisco ricorda la visita dell'imperatore Francesco I nel 1830. Da lì parte la Napoleonica, una strada bianca in piano a picco sulla città, chiusa alle auto: va bene anche con i bambini. Bastano dieci minuti di cammino per avere sotto di sé il golfo intero, da Miramare alla punta dell'Istria. Si torna indietro per la stessa via e si riprende il tram all'Obelisco.</p>
@@ -437,8 +437,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     </div>
   </article>
 
-  <article class="tappa" data-lat="45.6545" data-lng="13.7810" data-wiki="Caffè San Marco" data-q="Caffè San Marco, via Battisti 18, Trieste">
-    <figure class="foto"></figure>
+  <article data-lat="45.65282" data-lng="13.78028" class="tappa" data-q="Caffè San Marco, via Battisti 18, Trieste"><figure class="foto pronta"><img src="img/sanmarco.jpg" alt="L&#x27;ingresso del Caffè San Marco" width="900" height="1200" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Ingresso_Antico_Caff%C3%A8_San_Marco.jpg" target="_blank" rel="noopener">Foto: Alexandros Delithanassis, CC BY-SA 4.0</a></figcaption></figure>
     <div class="corpo">
       <div class="testa"><span class="num">7</span><div><h3>Caffè San Marco</h3><p class="ora">17:30</p></div></div>
       <p>A cinque minuti a piedi dal capolinea del tram, in via Battisti 18. Aperto il 3 gennaio 1914, ha ancora la sala in stile Secessione viennese: tavolini di marmo con le gambe in ghisa, medaglioni dipinti alle pareti, foglie di caffè in bronzo sul soffitto. All'interno c'è una libreria. Ci sono passati Joyce, Svevo, Saba e, fino a oggi, Claudio Magris.</p>
@@ -453,11 +452,10 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
 
   <p>La mattina resta in centro, a piedi. Dopo pranzo si carica l'auto e si va alla Risiera, che è a un quarto d'ora di strada verso sud, accanto alla superstrada: da lì si sale direttamente all'autostrada. Partendo verso le 15 si arriva a Colorno per cena.</p>
 
-  <div class="mappa"></div>
-  <p class="didascalia">Posizioni indicative: per la navigazione usare i tasti di ogni tappa.</p>
+  <div class="mappa" data-carta="centro"></div>
+  <p class="didascalia">Il centro. La tappa 4, la Risiera di San Sabba, è fuori carta, cinque chilometri a sud.</p>
 
-  <article class="tappa" data-lat="45.6541" data-lng="13.7800" data-wiki="Sinagoga di Trieste" data-q="Sinagoga di Trieste, via San Francesco d'Assisi 19">
-    <figure class="foto"></figure>
+  <article data-lat="45.65324" data-lng="13.78014" class="tappa" data-q="Sinagoga di Trieste, via San Francesco d'Assisi 19"><figure class="foto pronta"><img src="img/sinagoga.jpg" alt="La sinagoga di Trieste" width="1200" height="910" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Sinagoga-Trieste.jpg" target="_blank" rel="noopener">Foto: Tiesse, Public domain</a></figcaption></figure>
     <div class="corpo">
       <div class="testa"><span class="num">1</span><div><h3>Sinagoga <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">10:00 oppure 11:30 · visita guidata</p></div></div>
       <p>Costruita tra il 1908 e il 1912 dagli architetti Ruggero e Arduino Berlam, padre e figlio, al posto di quattro sinagoghe più piccole. È tra le più grandi d'Europa: una grande aula a cupola, con rosoni e decorazioni che si ispirano all'architettura siriaca antica. Racconta il peso che la comunità ebraica aveva nella Trieste dei commerci e delle assicurazioni. Fu chiusa dopo le leggi razziali del 1938 e devastata durante l'occupazione tedesca.</p>
@@ -470,7 +468,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     </div>
   </article>
 
-  <article class="tappa" data-lat="45.6519" data-lng="13.7722" data-q="Libreria Antiquaria Umberto Saba, via San Nicolò 30, Trieste">
+  <article data-lat="45.65037" data-lng="13.77323" class="tappa" data-q="Libreria Antiquaria Umberto Saba, via San Nicolò 30, Trieste">
     <div class="corpo">
       <div class="testa"><span class="num">2</span><div><h3>Gli scrittori e l'ultimo caffè</h3><p class="ora">11:15 · 1 ora</p></div></div>
       <p>Dalla sinagoga si torna verso il mare per le vie degli scrittori: la libreria di Umberto Saba in via San Nicolò, la sua statua lì davanti, il Caffè Tommaseo sulle Rive. Il percorso è nel capitolo "Passeggiate in centro".</p>
@@ -485,8 +483,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     </div>
   </article>
 
-  <article class="tappa" data-lat="45.6209" data-lng="13.7892" data-wiki="Risiera di San Sabba" data-q="Risiera di San Sabba, via Palatucci 5, Trieste">
-    <figure class="foto"></figure>
+  <article data-lat="45.62094" data-lng="13.78934" class="tappa" data-q="Risiera di San Sabba, via Palatucci 5, Trieste"><figure class="foto pronta"><img src="img/risiera.jpg" alt="La Risiera di San Sabba" width="1200" height="900" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Trieste-Risiera_di_San_Sabba-DSCF1482.JPG" target="_blank" rel="noopener">Foto: Twice25 &amp; Rinina25, CC BY 2.5</a></figcaption></figure>
     <div class="corpo">
       <div class="testa"><span class="num">4</span><div><h3>Risiera di San Sabba <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">14:00 · 1 ora</p></div></div>
       <p>Uno stabilimento per la pilatura del riso costruito nel 1898. Dopo l'8 settembre 1943 i nazisti lo trasformarono in campo di detenzione, di transito verso i lager del Reich e di eliminazione: è l'unico campo nazista in Italia che ebbe un forno crematorio, in funzione dal 6 aprile 1944. Vi furono uccisi partigiani, oppositori politici ed ebrei; le stime vanno da duemila a cinquemila vittime.</p>
@@ -510,31 +507,31 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     <h3>1. Le Rive e il Borgo Teresiano</h3>
     <p class="dati">Venerdì pomeriggio · 2 km in piano · 1 ora e un quarto</p>
     <p>La Trieste del Settecento e dell'Ottocento: il quartiere dei mercanti, costruito a scacchiera sulle saline interrate, e il fronte dei palazzi sul mare.</p>
-    <div class="mappa" data-percorso="1"></div>
+    <div class="mappa" data-percorso="1" data-carta="centro"></div>
     <p class="didascalia">La linea tratteggiata unisce le tappe nell'ordine di visita; non segue le strade.</p>
 
-    <article class="tappa breve" data-lat="45.6546" data-lng="13.7743" data-q="Chiesa di Sant'Antonio Nuovo, Trieste"><div class="corpo">
+    <article data-lat="45.65137" data-lng="13.77513" class="tappa breve" data-q="Chiesa di Sant'Antonio Nuovo, Trieste"><figure class="foto pronta"><img src="img/antonio.jpg" alt="La chiesa di Sant&#x27;Antonio Nuovo" width="1200" height="813" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Trieste_-_Chiesa_di_Sant%27Antonio_Taumaturgo.jpg" target="_blank" rel="noopener">Foto: Luca Aless, CC BY-SA 4.0</a></figcaption></figure><div class="corpo">
       <div class="testa"><span class="num">1</span><div><h3>Sant'Antonio Nuovo</h3></div></div>
       <p>La chiesa neoclassica che chiude il canale, di Pietro Nobile, finita nel 1849. Dalla scalinata si ha la vista classica: l'acqua, le barche, il mare in fondo.</p></div></article>
-    <article class="tappa breve" data-lat="45.6541" data-lng="13.7734" data-wiki="Tempio serbo-ortodosso della Santissima Trinità e di San Spiridione" data-q="Chiesa di San Spiridione, Trieste"><figure class="foto"></figure><div class="corpo">
+    <article data-lat="45.65170" data-lng="13.77430" class="tappa breve" data-q="Chiesa di San Spiridione, Trieste"><figure class="foto pronta"><img src="img/spiridione.jpg" alt="Il tempio serbo-ortodosso di San Spiridione" width="1200" height="900" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Trieste_Serb-orthodox_church_of_San-Spiridione3.jpg" target="_blank" rel="noopener">Foto: User:Zinn, CC BY-SA 3.0</a></figcaption></figure><div class="corpo">
       <div class="testa"><span class="num">2</span><div><h3>San Spiridione <span class="stelle">★</span></h3></div></div>
       <p>Il tempio serbo-ortodosso di Carlo Maciachini (1869), con le cupole azzurre e l'interno coperto di mosaici, icone e lampade d'argento. Si entra in silenzio.</p></div></article>
-    <article class="tappa breve" data-lat="45.6538" data-lng="13.7716" data-q="Ponte Rosso, Trieste"><div class="corpo">
+    <article data-lat="45.65219" data-lng="13.77220" class="tappa breve" data-q="Ponte Rosso, Trieste"><div class="corpo">
       <div class="testa"><span class="num">3</span><div><h3>Canal Grande e Ponte Rosso <span class="stelle">★</span></h3></div></div>
       <p>Il canale fu scavato tra il 1754 e il 1756 perché i velieri scaricassero davanti ai magazzini. Sul ponte, la statua in bronzo di James Joyce che cammina tra i passanti. Nella piazza accanto si teneva il mercato.</p></div></article>
-    <article class="tappa breve" data-lat="45.6533" data-lng="13.7692" data-q="Palazzo Carciotti, Trieste"><div class="corpo">
+    <article data-lat="45.65231" data-lng="13.76984" class="tappa breve" data-q="Palazzo Carciotti, Trieste"><figure class="foto pronta"><img src="img/carciotti.jpg" alt="Palazzo Carciotti" width="1200" height="800" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Trieste_-_Palazzo_Carciotti.jpg" target="_blank" rel="noopener">Foto: Luca Aless, CC BY-SA 4.0</a></figcaption></figure><div class="corpo">
       <div class="testa"><span class="num">4</span><div><h3>Palazzo Carciotti</h3></div></div>
       <p>All'imbocco del canale sul mare, il palazzo che il mercante greco Demetrio Carciotti si fece costruire nel 1805 dall'architetto Matteo Pertsch: colonne, statue e una cupola di rame. Dà la misura delle fortune fatte con il porto franco.</p></div></article>
-    <article class="tappa breve" data-lat="45.6527" data-lng="13.7684" data-q="Chiesa greco-ortodossa di San Nicolò, Trieste"><div class="corpo">
+    <article data-lat="45.65155" data-lng="13.76943" class="tappa breve" data-q="Chiesa greco-ortodossa di San Nicolò, Trieste"><figure class="foto pronta"><img src="img/nicolo.jpg" alt="San Nicolò dei Greci dalle Rive" width="1200" height="803" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Trieste_-_San_Nicolo.jpg" target="_blank" rel="noopener">Foto: Wolfgang Sauber, CC BY-SA 3.0</a></figcaption></figure><div class="corpo">
       <div class="testa"><span class="num">5</span><div><h3>San Nicolò dei Greci</h3></div></div>
       <p>La chiesa della comunità greca, sulle Rive, di fine Settecento. All'interno un'iconostasi dorata. A fianco c'è il Caffè Tommaseo, del 1830, il più antico della città.</p></div></article>
-    <article class="tappa breve" data-lat="45.6521" data-lng="13.7652" data-q="Molo Audace, Trieste"><div class="corpo">
+    <article data-lat="45.65229" data-lng="13.76608" class="tappa breve" data-q="Molo Audace, Trieste"><figure class="foto pronta"><img src="img/rive.jpg" alt="Le Rive" width="1200" height="803" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Lungomare_Trieste_(2).jpg" target="_blank" rel="noopener">Foto: T137, CC BY-SA 3.0</a></figcaption></figure><div class="corpo">
       <div class="testa"><span class="num">6</span><div><h3>Molo Audace <span class="stelle">★★</span></h3></div></div>
       <p>Si cammina fino in punta, alla rosa dei venti, e ci si volta a guardare la città. Al tramonto è il posto giusto.</p></div></article>
-    <article class="tappa breve" data-lat="45.6503" data-lng="13.7679" data-q="Piazza Unità d'Italia, Trieste"><div class="corpo">
+    <article data-lat="45.65010" data-lng="13.76770" class="tappa breve" data-q="Piazza Unità d'Italia, Trieste"><figure class="foto pronta"><img src="img/unita.jpg" alt="Piazza Unità d&#x27;Italia" width="800" height="600" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:PiazzaUnit%C3%A0_1.jpg" target="_blank" rel="noopener">Foto: autore indicato su Wikimedia Commons, CC BY-SA 3.0</a></figcaption></figure><div class="corpo">
       <div class="testa"><span class="num">7</span><div><h3>Piazza Unità d'Italia <span class="stelle">★★</span></h3></div></div>
       <p>La piazza aperta sul mare, con il Municipio sul fondo. Di sera si accendono le luci blu nel selciato.</p></div></article>
-    <article class="tappa breve" data-lat="45.6514" data-lng="13.7702" data-q="Piazza della Borsa, Trieste"><div class="corpo">
+    <article data-lat="45.65027" data-lng="13.77043" class="tappa breve" data-q="Piazza della Borsa, Trieste"><figure class="foto pronta"><img src="img/borsa.jpg" alt="Piazza della Borsa" width="1200" height="799" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Piazza_della_Borsa_Trieste_2026-01-23_01.jpg" target="_blank" rel="noopener">Foto: Leonhard Lenz, CC0</a></figcaption></figure><div class="corpo">
       <div class="testa"><span class="num">8</span><div><h3>Piazza della Borsa</h3></div></div>
       <p>Dietro piazza Unità. Il palazzo con il pronao a colonne è la Borsa Vecchia, del 1806; accanto il Tergesteo, con la galleria coperta a croce del 1842 dove si trattavano gli affari.</p></div></article>
   </div>
@@ -543,28 +540,28 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     <h3>2. Cittavecchia e il colle di San Giusto</h3>
     <p class="dati">Sabato mattina · 2 km, salita e discesa · 2 ore e mezza con le visite</p>
     <p>La Trieste romana e medievale. Si sale subito in cima e si scende a piedi, così le soste sono tutte in discesa.</p>
-    <div class="mappa" data-percorso="1"></div>
+    <div class="mappa" data-percorso="1" data-carta="centro"></div>
     <p class="didascalia">La linea tratteggiata unisce le tappe nell'ordine di visita; non segue le strade.</p>
 
-    <article class="tappa breve" data-lat="45.6469" data-lng="13.7727" data-q="Castello di San Giusto, Trieste"><div class="corpo">
+    <article data-lat="45.64690" data-lng="13.77418" class="tappa breve" data-q="Castello di San Giusto, Trieste"><div class="corpo">
       <div class="testa"><span class="num">1</span><div><h3>Castello di San Giusto <span class="stelle">★</span></h3></div></div>
       <p>Il giro dei bastioni, con la vista sulla città e sul golfo. Apre alle 10.</p></div></article>
-    <article class="tappa breve" data-lat="45.6466" data-lng="13.7722" data-q="Foro romano di San Giusto, Trieste"><div class="corpo">
+    <article data-lat="45.64660" data-lng="13.77320" class="tappa breve" data-q="Foro romano di San Giusto, Trieste"><div class="corpo">
       <div class="testa"><span class="num">2</span><div><h3>Foro romano e Monumento ai Caduti</h3></div></div>
       <p>Tra il castello e la cattedrale, le colonne rialzate della basilica civile romana, del II secolo. Poco oltre il monumento ai Caduti di Attilio Selva (1935) e il parco della Rimembranza.</p></div></article>
-    <article class="tappa breve" data-lat="45.6463" data-lng="13.7717" data-q="Cattedrale di San Giusto, Trieste"><div class="corpo">
+    <article data-lat="45.64654" data-lng="13.77250" class="tappa breve" data-q="Cattedrale di San Giusto, Trieste"><div class="corpo">
       <div class="testa"><span class="num">3</span><div><h3>Cattedrale di San Giusto <span class="stelle">★★</span></h3></div></div>
       <p>Due chiese unite in una nel Trecento. Da vedere i mosaici delle absidi laterali e il rosone.</p></div></article>
-    <article class="tappa breve" data-lat="45.6479" data-lng="13.7702" data-wiki="Arco di Riccardo" data-q="Arco di Riccardo, Trieste"><figure class="foto"></figure><div class="corpo">
+    <article data-lat="45.64774" data-lng="13.76876" class="tappa breve" data-q="Arco di Riccardo, Trieste"><figure class="foto pronta"><img src="img/arco.jpg" alt="L&#x27;Arco di Riccardo" width="813" height="1200" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Trieste_-_Arco_di_Riccardo.jpg" target="_blank" rel="noopener">Foto: Luca Aless, CC BY-SA 4.0</a></figcaption></figure><div class="corpo">
       <div class="testa"><span class="num">4</span><div><h3>Arco di Riccardo</h3></div></div>
       <p>Si scende per via della Cattedrale. L'arco è una porta delle mura romane del I secolo avanti Cristo, alta poco più di sette metri, rimasta incastrata tra le case.</p></div></article>
-    <article class="tappa breve" data-lat="45.6486" data-lng="13.7711" data-q="Basilica di San Silvestro, Trieste"><div class="corpo">
+    <article data-lat="45.64825" data-lng="13.76898" class="tappa breve" data-q="Basilica di San Silvestro, Trieste"><figure class="foto pronta"><img src="img/silvestro.jpg" alt="La basilica di San Silvestro" width="1200" height="900" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Temple_Trieste.jpg" target="_blank" rel="noopener">Foto: Hypsibius, CC BY-SA 4.0</a></figcaption></figure><div class="corpo">
       <div class="testa"><span class="num">5</span><div><h3>San Silvestro e Santa Maria Maggiore</h3></div></div>
       <p>Una accanto all'altra. San Silvestro, romanica, del XII secolo, è la chiesa più antica della città e oggi è il tempio valdese. Santa Maria Maggiore è la grande chiesa barocca dei gesuiti, del Seicento, in cima a una scalinata.</p></div></article>
-    <article class="tappa breve" data-lat="45.6491" data-lng="13.7718" data-q="Teatro Romano, Trieste"><div class="corpo">
+    <article data-lat="45.64921" data-lng="13.77167" class="tappa breve" data-q="Teatro Romano, Trieste"><div class="corpo">
       <div class="testa"><span class="num">6</span><div><h3>Teatro Romano <span class="stelle">★</span></h3></div></div>
       <p>Ai piedi del colle. Costruito tra il I e il II secolo, sepolto per secoli sotto le case e riportato alla luce nel 1938. Si vede bene dalla strada.</p></div></article>
-    <article class="tappa breve" data-lat="45.6503" data-lng="13.7679" data-q="Piazza Unità d'Italia, Trieste"><div class="corpo">
+    <article data-lat="45.65010" data-lng="13.76770" class="tappa breve" data-q="Piazza Unità d'Italia, Trieste"><div class="corpo">
       <div class="testa"><span class="num">7</span><div><h3>Piazza Unità d'Italia</h3></div></div>
       <p>Cinque minuti in piano e si è di nuovo in piazza, questa volta di giorno, a due passi dal pranzo.</p></div></article>
   </div>
@@ -573,25 +570,25 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     <h3>3. Gli scrittori e i caffè</h3>
     <p class="dati">Domenica mattina · 1,5 km in piano · 1 ora, più le soste</p>
     <p>Svevo, Saba e Joyce hanno vissuto negli stessi isolati e frequentato gli stessi caffè. Il percorso parte dalla sinagoga e torna verso il mare.</p>
-    <div class="mappa" data-percorso="1"></div>
+    <div class="mappa" data-percorso="1" data-carta="centro"></div>
     <p class="didascalia">La linea tratteggiata unisce le tappe nell'ordine di visita; non segue le strade.</p>
 
-    <article class="tappa breve" data-lat="45.6541" data-lng="13.7800" data-q="Sinagoga di Trieste"><div class="corpo">
+    <article data-lat="45.65324" data-lng="13.78014" class="tappa breve" data-q="Sinagoga di Trieste"><div class="corpo">
       <div class="testa"><span class="num">1</span><div><h3>Sinagoga <span class="stelle">★★</span></h3></div></div>
       <p>La visita guidata della domenica, alle 10:00 o alle 11:30.</p></div></article>
-    <article class="tappa breve" data-lat="45.6545" data-lng="13.7810" data-q="Caffè San Marco, Trieste"><div class="corpo">
+    <article data-lat="45.65282" data-lng="13.78028" class="tappa breve" data-q="Caffè San Marco, Trieste"><figure class="foto pronta"><img src="img/sanmarco.jpg" alt="L&#x27;ingresso del Caffè San Marco" width="900" height="1200" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Ingresso_Antico_Caff%C3%A8_San_Marco.jpg" target="_blank" rel="noopener">Foto: Alexandros Delithanassis, CC BY-SA 4.0</a></figcaption></figure><div class="corpo">
       <div class="testa"><span class="num">2</span><div><h3>Caffè San Marco</h3></div></div>
       <p>A cento metri dalla sinagoga. Se non ci siete stati sabato sera, è il momento.</p></div></article>
-    <article class="tappa breve" data-lat="45.6528" data-lng="13.7790" data-q="Viale XX Settembre, Trieste"><div class="corpo">
+    <article data-lat="45.65166" data-lng="13.77901" class="tappa breve" data-q="Viale XX Settembre, Trieste"><div class="corpo">
       <div class="testa"><span class="num">3</span><div><h3>Viale XX Settembre</h3></div></div>
       <p>I triestini lo chiamano "l'Acquedotto", perché sotto correva quello teresiano. È il viale alberato pedonale del passeggio, con teatri, gelaterie e caffè.</p></div></article>
-    <article class="tappa breve" data-lat="45.6519" data-lng="13.7722" data-q="Libreria Antiquaria Umberto Saba, Trieste"><div class="corpo">
+    <article data-lat="45.65037" data-lng="13.77323" class="tappa breve" data-q="Libreria Antiquaria Umberto Saba, Trieste"><div class="corpo">
       <div class="testa"><span class="num">4</span><div><h3>La libreria di Saba</h3></div></div>
-      <p>In via San Nicolò 30. Umberto Saba la comprò nel 1919 e ci lavorò per tutta la vita. Poco lontano, all'angolo con via Dante, c'è la sua statua in bronzo, con cappello e bastone.</p></div></article>
-    <article class="tappa breve" data-lat="45.6538" data-lng="13.7716" data-q="Statua di James Joyce, Ponte Rosso, Trieste"><div class="corpo">
+      <p>In via San Nicolò. Umberto Saba la comprò nel 1919 e ci lavorò per tutta la vita. Poco lontano, all'angolo con via Dante, c'è la sua statua in bronzo, con cappello e bastone.</p></div></article>
+    <article data-lat="45.65219" data-lng="13.77220" class="tappa breve" data-q="Statua di James Joyce, Ponte Rosso, Trieste"><div class="corpo">
       <div class="testa"><span class="num">5</span><div><h3>Joyce sul Ponte Rosso</h3></div></div>
       <p>A Trieste Joyce insegnò inglese, scrisse buona parte dei "Dubliners" e cominciò l'"Ulisse". Tra i suoi allievi c'era Italo Svevo, che lui incoraggiò a pubblicare.</p></div></article>
-    <article class="tappa breve" data-lat="45.6528" data-lng="13.7681" data-q="Caffè Tommaseo, Trieste"><div class="corpo">
+    <article data-lat="45.65132" data-lng="13.76914" class="tappa breve" data-q="Caffè Tommaseo, Trieste"><div class="corpo">
       <div class="testa"><span class="num">6</span><div><h3>Caffè Tommaseo</h3></div></div>
       <p>Sulle Rive, aperto nel 1830: stucchi bianchi, specchi e tavolini di marmo. L'ultimo "capo in b" prima di ripartire.</p></div></article>
   </div>
@@ -602,11 +599,10 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
   <h2>Fuori programma</h2>
   <p class="sommario">Tre visite che non sono nel giro ma possono prendere il posto di una mezza giornata.</p>
 
-  <div class="mappa"></div>
-  <p class="didascalia">Posizioni indicative.</p>
+  <div class="mappa" data-carta="golfo"></div>
+  <p class="didascalia">Carta d'insieme.</p>
 
-  <article class="tappa" data-lat="45.7096" data-lng="13.7645" data-wiki="Grotta Gigante" data-q="Grotta Gigante, Sgonico">
-    <figure class="foto"></figure>
+  <article data-lat="45.70992" data-lng="13.76457" class="tappa" data-q="Grotta Gigante, Sgonico"><figure class="foto pronta"><img src="img/grotta.jpg" alt="La Grotta Gigante" width="800" height="577" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Grotta_Gigante.jpg" target="_blank" rel="noopener">Foto: Aqwis, CC BY-SA 2.5</a></figcaption></figure>
     <div class="corpo">
       <div class="testa"><span class="num">1</span><div><h3>Grotta Gigante <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">Sul Carso · 1 ora di visita, mezza giornata in tutto</p></div></div>
       <p>Una sola sala alta 98,5 metri, lunga 167 e larga 76: dal 1995 è nel Guinness dei primati come la più grande caverna turistica del mondo. Si scende con cinquecento gradini lungo la parete, si attraversa il fondo tra stalagmiti alte fino a dodici metri e si risale con altri cinquecento dalla parte opposta. Dentro ci sono 11 gradi tutto l'anno.</p>
@@ -619,8 +615,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     </div>
   </article>
 
-  <article class="tappa" data-lat="45.6477" data-lng="13.7649" data-wiki="Museo Revoltella" data-q="Museo Revoltella, via Diaz 27, Trieste">
-    <figure class="foto"></figure>
+  <article data-lat="45.64718" data-lng="13.76342" class="tappa" data-q="Museo Revoltella, via Diaz 27, Trieste"><figure class="foto pronta"><img src="img/revoltella.jpg" alt="Palazzo Revoltella in un dipinto di Albert Rieger" width="713" height="663" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Painting_Palazzo_Revoltella.jpg" target="_blank" rel="noopener">Foto: Albert Rieger, Public domain</a></figcaption></figure>
     <div class="corpo">
       <div class="testa"><span class="num">2</span><div><h3>Museo Revoltella <span class="stelle" title="merita una sosta">★</span></h3><p class="ora">In centro · 1 ora e mezza</p></div></div>
       <p>Il palazzo del barone Pasquale Revoltella, uno dei finanziatori del canale di Suez, con gli arredi di metà Ottocento, e accanto la galleria d'arte moderna sistemata da Carlo Scarpa. È la visita giusta con la pioggia o con la bora.</p>
@@ -631,7 +626,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     </div>
   </article>
 
-  <article class="tappa" data-lat="45.6668" data-lng="13.7570" data-q="Immaginario Scientifico, Magazzino 26, Porto Vecchio, Trieste">
+  <article class="tappa" data-lat="45.6668" data-lng="13.7570" data-nomappa="1" data-q="Immaginario Scientifico, Magazzino 26, Porto Vecchio, Trieste">
     <div class="corpo">
       <div class="testa"><span class="num">3</span><div><h3>Immaginario Scientifico</h3><p class="ora">Porto Vecchio · 1 ora e mezza</p></div></div>
       <p>Un museo della scienza con esperimenti da fare, al Magazzino 26 del Porto Vecchio, il grande scalo asburgico in corso di recupero. Pensato per i ragazzi.</p>
@@ -655,6 +650,8 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     <div><dt>Presnitz e putizza</dt><dd>I dolci delle feste: due rotoli di pasta ripieni di noci, uvetta e frutta secca. Si comprano in pasticceria e reggono il viaggio di ritorno.</dd></div>
   </dl>
 
+  <div class="coppia"><figure class="foto pronta"><img src="img/jota.jpg" alt="Jota" width="1200" height="1171" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Gori%C5%A1ka_jota_slovenska_jed.jpg" target="_blank" rel="noopener">Foto: Erardo Galbi, CC BY-SA 4.0</a></figcaption></figure><figure class="foto pronta"><img src="img/presnitz.jpg" alt="Presnitz" width="1200" height="675" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Due_presnitz.jpg" target="_blank" rel="noopener">Foto: Holapaco77, CC BY 4.0</a></figcaption></figure></div>
+
   <h4>Il caffè, in triestino</h4>
   <dl class="glossario">
     <div><dt>Nero</dt><dd>Espresso in tazzina.</dd></div>
@@ -662,6 +659,8 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     <div><dt>Capo in b</dt><dd>Macchiato servito nel bicchiere di vetro.</dd></div>
     <div><dt>Caffelatte</dt><dd>Quello che altrove si chiama cappuccino.</dd></div>
   </dl>
+
+  <figure class="foto apertura pronta"><img src="img/specchi.jpg" alt="Piazza Unità dal Caffè degli Specchi" width="1200" height="900" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Piazza_Unit%C3%A0_d%27Italia_-_caff%C3%A9_degli_Specchi.jpg" target="_blank" rel="noopener">Foto: dani7c3, CC BY-SA 2.0</a></figcaption></figure>
 
   <h4>L'osmiza</h4>
   <p>Sul Carso i contadini possono vendere in casa, per alcune settimane l'anno, il vino e i prodotti propri: salumi, formaggio, uova sode, pane. Le aperture vanno a rotazione e sono segnalate lungo la strada da una frasca appesa a un palo. L'elenco di quelle aperte giorno per giorno è su <a href="https://www.osmize.com">osmize.com</a>.</p>
@@ -730,11 +729,46 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
   </div>
 </section>
 
+<section id="crediti">
+  <p class="capitolo">Fonti</p>
+  <h2>Crediti fotografici</h2>
+  <p class="sommario">Immagini da Wikimedia Commons, riprodotte secondo le licenze indicate.</p>
+  <ul>
+    <li>Trieste e il golfo: <a href="https://commons.wikimedia.org/wiki/File:Trieste-IMG_3064.JPG" target="_blank" rel="noopener">Twice25 &amp; Rinina25</a>, <a href="https://creativecommons.org/licenses/by/2.5" target="_blank" rel="noopener">CC BY 2.5</a></li>
+    <li>Il castello di Miramare: <a href="https://commons.wikimedia.org/wiki/File:Castello_di_Miramare_(Trieste)_(7).jpg" target="_blank" rel="noopener">Michał Bulsa</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+    <li>Il Canal Grande al tramonto: <a href="https://commons.wikimedia.org/wiki/File:Trieste_-_Canal_Grande_al_tramonto.jpg" target="_blank" rel="noopener">Luca Aless</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+    <li>Il Molo Audace: <a href="https://commons.wikimedia.org/wiki/File:Molo_Audace_16-12-2007_001.jpg" target="_blank" rel="noopener">Tiesse at Italian Wikipedia</a>, Public domain</li>
+    <li>Piazza Unità d&#x27;Italia di sera: <a href="https://commons.wikimedia.org/wiki/File:Veduta_notturna_di_Piazza_Unit%C3%A0_d%27Italia_a_Trieste.jpg" target="_blank" rel="noopener">Meri Valenti (TCI)</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li>Il castello di San Giusto: <a href="https://commons.wikimedia.org/wiki/File:Castello_di_San_Giusto_01.jpg" target="_blank" rel="noopener">Marchetto da Trieste</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+    <li>La cattedrale di San Giusto: <a href="https://commons.wikimedia.org/wiki/File:Cattedrale_di_San_Giusto_01.jpg" target="_blank" rel="noopener">FrancescoRSchillaci</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+    <li>Il Teatro Romano: <a href="https://commons.wikimedia.org/wiki/File:Teatro_Romano_di_Trieste_4.jpg" target="_blank" rel="noopener">Tiesse</a>, Public domain</li>
+    <li>Il tram di Opicina: <a href="https://commons.wikimedia.org/wiki/File:Trieste-Tram-Opicina-91.jpg" target="_blank" rel="noopener">Nol Aders</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+    <li>Il tram di Opicina nel tratto in città: <a href="https://commons.wikimedia.org/wiki/File:Trieste-Tram-Opicina-46.jpg" target="_blank" rel="noopener">Nol Aders</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+    <li>L&#x27;ingresso del Caffè San Marco: <a href="https://commons.wikimedia.org/wiki/File:Ingresso_Antico_Caff%C3%A8_San_Marco.jpg" target="_blank" rel="noopener">Alexandros Delithanassis</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+    <li>La sinagoga di Trieste: <a href="https://commons.wikimedia.org/wiki/File:Sinagoga-Trieste.jpg" target="_blank" rel="noopener">Tiesse</a>, Public domain</li>
+    <li>La Risiera di San Sabba: <a href="https://commons.wikimedia.org/wiki/File:Trieste-Risiera_di_San_Sabba-DSCF1482.JPG" target="_blank" rel="noopener">Twice25 &amp; Rinina25</a>, <a href="https://creativecommons.org/licenses/by/2.5" target="_blank" rel="noopener">CC BY 2.5</a></li>
+    <li>La chiesa di Sant&#x27;Antonio Nuovo: <a href="https://commons.wikimedia.org/wiki/File:Trieste_-_Chiesa_di_Sant%27Antonio_Taumaturgo.jpg" target="_blank" rel="noopener">Luca Aless</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+    <li>Il tempio serbo-ortodosso di San Spiridione: <a href="https://commons.wikimedia.org/wiki/File:Trieste_Serb-orthodox_church_of_San-Spiridione3.jpg" target="_blank" rel="noopener">User:Zinn</a>, <a href="http://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></li>
+    <li>Palazzo Carciotti: <a href="https://commons.wikimedia.org/wiki/File:Trieste_-_Palazzo_Carciotti.jpg" target="_blank" rel="noopener">Luca Aless</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+    <li>San Nicolò dei Greci dalle Rive: <a href="https://commons.wikimedia.org/wiki/File:Trieste_-_San_Nicolo.jpg" target="_blank" rel="noopener">Wolfgang Sauber</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></li>
+    <li>Le Rive: <a href="https://commons.wikimedia.org/wiki/File:Lungomare_Trieste_(2).jpg" target="_blank" rel="noopener">T137</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></li>
+    <li>Piazza Unità d&#x27;Italia: <a href="https://commons.wikimedia.org/wiki/File:PiazzaUnit%C3%A0_1.jpg" target="_blank" rel="noopener">autore indicato su Wikimedia Commons</a>, <a href="http://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></li>
+    <li>Piazza della Borsa: <a href="https://commons.wikimedia.org/wiki/File:Piazza_della_Borsa_Trieste_2026-01-23_01.jpg" target="_blank" rel="noopener">Leonhard Lenz</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a></li>
+    <li>L&#x27;Arco di Riccardo: <a href="https://commons.wikimedia.org/wiki/File:Trieste_-_Arco_di_Riccardo.jpg" target="_blank" rel="noopener">Luca Aless</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+    <li>La basilica di San Silvestro: <a href="https://commons.wikimedia.org/wiki/File:Temple_Trieste.jpg" target="_blank" rel="noopener">Hypsibius</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+    <li>La Grotta Gigante: <a href="https://commons.wikimedia.org/wiki/File:Grotta_Gigante.jpg" target="_blank" rel="noopener">Aqwis</a>, <a href="https://creativecommons.org/licenses/by-sa/2.5" target="_blank" rel="noopener">CC BY-SA 2.5</a></li>
+    <li>Palazzo Revoltella in un dipinto di Albert Rieger: <a href="https://commons.wikimedia.org/wiki/File:Painting_Palazzo_Revoltella.jpg" target="_blank" rel="noopener">Albert Rieger</a>, Public domain</li>
+    <li>Jota: <a href="https://commons.wikimedia.org/wiki/File:Gori%C5%A1ka_jota_slovenska_jed.jpg" target="_blank" rel="noopener">Erardo Galbi</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+    <li>Presnitz: <a href="https://commons.wikimedia.org/wiki/File:Due_presnitz.jpg" target="_blank" rel="noopener">Holapaco77</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li>Piazza Unità dal Caffè degli Specchi: <a href="https://commons.wikimedia.org/wiki/File:Piazza_Unit%C3%A0_d%27Italia_-_caff%C3%A9_degli_Specchi.jpg" target="_blank" rel="noopener">dani7c3</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a></li>
+  </ul>
+</section>
+
 </main>
 
 <footer>
   <div class="pagina">
-    <p>Fotografie da Wikimedia Commons, con autore e licenza indicati sotto ciascuna immagine. Mappe: dati © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> e contributori. Guida preparata il 29 dicembre 2026.</p>
+    <p>Fotografie da Wikimedia Commons, con autore e licenza indicati sotto ciascuna immagine e nell'elenco dei crediti. Mappe: dati © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> e contributori. Guida preparata il 30 dicembre 2026.</p>
   </div>
 </footer>
 
@@ -748,6 +782,14 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
   var mappeFatte = [];
   var alloggio = null;
   var ARTEFATTO = !!document.getElementById("modo-artefatto");
+  var STAMPA = !!document.getElementById("modo-stampa");
+  /* Carte OpenStreetMap salvate come immagini: z = zoom, x0 e y0 = prima piastrella, w e h = pixel */
+  var CARTE = {
+    centro: { file: "mappe/centro.jpg", z: 17, x0: 70546, y0: 46810, w: 2304, h: 1536 },
+    golfo: { file: "mappe/golfo.jpg", z: 13, x0: 4407, y0: 2923, w: 1024, h: 1280 },
+    opicina: { file: "mappe/opicina.jpg", z: 15, x0: 17636, y0: 11694, w: 1280, h: 1792 },
+    miramare: { file: "mappe/miramare.jpg", z: 16, x0: 35262, y0: 23391, w: 1024, h: 1024 }
+  };
 
   function ognuno(lista, fn) { Array.prototype.forEach.call(lista, fn); }
   function leggi(chiave) {
@@ -913,9 +955,21 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
         navigator.clipboard.writeText(testo).then(function () { esitoR.textContent = "Riepilogo copiato: si incolla in un messaggio."; }).catch(aMano);
       } else { aMano(); }
     });
-    var stampa = document.getElementById("stampa");
-    if (ARTEFATTO) { stampa.hidden = true; }
-    stampa.addEventListener("click", function () { window.print(); });
+    if (ARTEFATTO) { document.getElementById("stampa").hidden = true; }
+    if (STAMPA) {
+      var foglio = document.createElement("p");
+      foglio.className = "note-stampa";
+      foglio.textContent = campoNote.value.trim() ? "Note: " + campoNote.value.trim() : "Note:";
+      campoNote.parentNode.insertBefore(foglio, campoNote);
+      var riga = document.createElement("p");
+      riga.className = "note-stampa";
+      var casaSalvata = null;
+      try { casaSalvata = JSON.parse(leggi("trieste-alloggio-v1") || "null"); } catch (e) { casaSalvata = null; }
+      riga.textContent = "Alloggio: " + (casaSalvata && casaSalvata.testo ? casaSalvata.testo : "");
+      document.getElementById("alloggio").appendChild(riga);
+      var tastoStampa = document.getElementById("stampa-ora");
+      if (tastoStampa) { tastoStampa.addEventListener("click", function () { window.print(); }); }
+    }
     aggiornaWa();
   })();
 
@@ -934,54 +988,69 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     mappa._casa = L.marker([alloggio.lat, alloggio.lng], { icon: icona, title: "Alloggio" }).addTo(mappa);
     mappa._casa.bindPopup(document.createTextNode("Alloggio: " + alloggio.testo));
   }
-  /* Schema del percorso senza cartografia: usato dove le mappe in rete non sono disponibili */
-  function schemaMappa(contenitore) {
-    var NS = "http://www.w3.org/2000/svg";
+  /* Carta statica con le tappe numerate: usata in stampa, nell'artefatto e quando manca la rete */
+  function cartaStatica(contenitore) {
+    var carta = CARTE[contenitore.getAttribute("data-carta") || "golfo"];
     var gruppo = contenitore.closest(".gruppo");
     var punti = [];
+    var n = Math.pow(2, carta.z);
     ognuno(gruppo.querySelectorAll(".tappa"), function (t) {
       if (t.getAttribute("data-nomappa") || !t.getAttribute("data-lat")) { return; }
-      punti.push({ lat: parseFloat(t.getAttribute("data-lat")), lng: parseFloat(t.getAttribute("data-lng")), n: t.querySelector(".num").textContent, nome: titoloDi(t), el: t });
+      var lat = parseFloat(t.getAttribute("data-lat")) * Math.PI / 180;
+      var lng = parseFloat(t.getAttribute("data-lng"));
+      var px = ((lng + 180) / 360 * n - carta.x0) * 256;
+      var py = ((1 - Math.log(Math.tan(lat) + 1 / Math.cos(lat)) / Math.PI) / 2 * n - carta.y0) * 256;
+      if (px < 0 || py < 0 || px > carta.w || py > carta.h) { return; }
+      punti.push({ x: px, y: py, n: t.querySelector(".num").textContent, el: t });
     });
     if (!punti.length) { contenitore.hidden = true; return; }
-    var W = 360, H = 300, M = 34;
-    var k = Math.cos(punti[0].lat * Math.PI / 180);
-    var xs = punti.map(function (p) { return p.lng * k; });
-    var ys = punti.map(function (p) { return p.lat; });
-    var minX = Math.min.apply(null, xs), maxX = Math.max.apply(null, xs);
-    var minY = Math.min.apply(null, ys), maxY = Math.max.apply(null, ys);
-    var scala = Math.min((W - 2 * M - 110) / Math.max(maxX - minX, 0.0004), (H - 2 * M) / Math.max(maxY - minY, 0.0004));
-    var offX = (W - 110 - (maxX - minX) * scala) / 2, offY = (H - (maxY - minY) * scala) / 2;
-    function crea(nome, attributi, testo) {
-      var e = document.createElementNS(NS, nome);
-      Object.keys(attributi).forEach(function (a) { e.setAttribute(a, attributi[a]); });
-      if (testo) { e.textContent = testo; }
-      return e;
-    }
-    var svg = crea("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Schema delle tappe" });
-    punti.forEach(function (p, i) { p.x = offX + (xs[i] - minX) * scala; p.y = H - offY - (ys[i] - minY) * scala; });
+    var cw = contenitore.clientWidth || 360, ch = contenitore.clientHeight || 320;
+    var xs = punti.map(function (p) { return p.x; }), ys = punti.map(function (p) { return p.y; });
+    var minX = Math.min.apply(null, xs), maxX = Math.max.apply(null, xs), minY = Math.min.apply(null, ys), maxY = Math.max.apply(null, ys);
+    var scala = Math.min((cw - 70) / Math.max(maxX - minX, 1), (ch - 70) / Math.max(maxY - minY, 1), 1.3);
+    scala = Math.max(scala, cw / carta.w, ch / carta.h);
+    var tx = cw / 2 - (minX + maxX) / 2 * scala, ty = ch / 2 - (minY + maxY) / 2 * scala;
+    tx = Math.min(0, Math.max(cw - carta.w * scala, tx));
+    ty = Math.min(0, Math.max(ch - carta.h * scala, ty));
+    var img = document.createElement("img");
+    img.className = "carta";
+    img.alt = "Carta con le tappe numerate";
+    img.src = carta.file;
+    img.style.width = (carta.w * scala) + "px";
+    img.style.left = tx + "px";
+    img.style.top = ty + "px";
+    contenitore.appendChild(img);
     if (contenitore.getAttribute("data-percorso") && punti.length > 1) {
-      svg.appendChild(crea("polyline", { "class": "linea", points: punti.map(function (p) { return p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" ") }));
+      var NS = "http://www.w3.org/2000/svg";
+      var svg = document.createElementNS(NS, "svg");
+      var linea = document.createElementNS(NS, "polyline");
+      linea.setAttribute("points", punti.map(function (p) { return (p.x * scala + tx).toFixed(1) + "," + (p.y * scala + ty).toFixed(1); }).join(" "));
+      linea.setAttribute("fill", "none");
+      linea.setAttribute("stroke", "#a3241c");
+      linea.setAttribute("stroke-width", "3");
+      linea.setAttribute("stroke-dasharray", "6 7");
+      svg.appendChild(linea);
+      contenitore.appendChild(svg);
     }
     punti.forEach(function (p) {
-      var corto = p.nome.length > 22 ? p.nome.slice(0, 21) + "." : p.nome;
-      svg.appendChild(crea("text", { "class": "nome", x: (p.x + 15).toFixed(1), y: (p.y + 4).toFixed(1) }, corto));
+      var segno = document.createElement("div");
+      segno.className = "segnaposto";
+      segno.textContent = p.n;
+      segno.style.left = (p.x * scala + tx) + "px";
+      segno.style.top = (p.y * scala + ty) + "px";
+      segno.addEventListener("click", function () { p.el.scrollIntoView({ behavior: "smooth", block: "center" }); });
+      contenitore.appendChild(segno);
     });
-    punti.forEach(function (p) {
-      var g = crea("g", { style: "cursor:pointer" });
-      g.appendChild(crea("circle", { "class": "punto", cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: 11 }));
-      g.appendChild(crea("text", { "class": "cifra", x: p.x.toFixed(1), y: (p.y + 4.5).toFixed(1) }, p.n));
-      g.addEventListener("click", function () { p.el.scrollIntoView({ behavior: "smooth", block: "center" }); });
-      svg.appendChild(g);
-    });
-    svg.appendChild(crea("text", { "class": "nord", x: W - 22, y: 20 }, "N \u2191"));
-    contenitore.classList.add("schema");
-    contenitore.appendChild(svg);
+    var osm = document.createElement("span");
+    osm.className = "osm";
+    osm.textContent = "\u00a9 OpenStreetMap";
+    contenitore.appendChild(osm);
+    contenitore.classList.add("statica");
   }
   function creaMappa(contenitore) {
     if (contenitore.getAttribute("data-fatta")) { return; }
     contenitore.setAttribute("data-fatta", "1");
-    if (ARTEFATTO || !window.L) { schemaMappa(contenitore); return; }
+    if (ARTEFATTO || STAMPA || !window.L) { cartaStatica(contenitore); return; }
     var gruppo = contenitore.closest(".gruppo");
     var punti = [];
     var mappa = L.map(contenitore, { scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false });
@@ -1015,7 +1084,9 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     mappeFatte.push(mappa);
   }
   var mappe = document.querySelectorAll(".mappa");
-  if ("IntersectionObserver" in window) {
+  if (STAMPA) {
+    ognuno(mappe, creaMappa);
+  } else if ("IntersectionObserver" in window) {
     var vedetta = new IntersectionObserver(function (voci) {
       voci.forEach(function (v) { if (v.isIntersecting) { creaMappa(v.target); vedetta.unobserve(v.target); } });
     }, { rootMargin: "300px" });
@@ -1117,96 +1188,8 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     if (alloggio && typeof alloggio.lat !== "number") { cercaPosizione(); }
   })();
 
-  /* Fotografie: immagine principale della voce di Wikipedia, solo con licenza libera,
-     con autore e licenza letti da Wikimedia Commons */
-  var API = "https://it.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1";
-  var CHIAVE_FOTO = "trieste-foto-v2";
-
-  function testoPulito(html) {
-    var doc = new DOMParser().parseFromString("<body>" + (html || "") + "</body>", "text/html");
-    ognuno(doc.querySelectorAll("script, style"), function (n) { n.parentNode.removeChild(n); });
-    var testo = (doc.body.textContent || "").replace(/\s+/g, " ").trim();
-    return testo.length > 80 ? testo.slice(0, 77) + "..." : testo;
-  }
-  function mostraFoto(dati) {
-    ognuno(tappe, function (t) {
-      var voce = t.getAttribute("data-wiki");
-      var figura = t.querySelector(".foto");
-      if (!voce || !figura || !dati[voce] || figura.classList.contains("pronta")) { return; }
-      var d = dati[voce];
-      var img = document.createElement("img");
-      img.loading = "lazy";
-      img.alt = titoloDi(t);
-      img.onerror = function () { figura.classList.remove("pronta"); };
-      img.src = d.src;
-      var dida = document.createElement("figcaption");
-      var a = creaLink("Foto: " + (d.autore || "autore indicato su Commons") + (d.licenza ? ", " + d.licenza : "") + ", Wikimedia Commons", "",
-        "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(d.file.replace(/ /g, "_")));
-      dida.appendChild(a);
-      figura.appendChild(img);
-      figura.appendChild(dida);
-      figura.classList.add("pronta");
-    });
-  }
-  function scaricaFoto() {
-    var richieste = [];
-    ognuno(tappe, function (t) {
-      var voce = t.getAttribute("data-wiki");
-      if (voce && richieste.indexOf(voce) === -1) { richieste.push(voce); }
-    });
-    var url = API + "&prop=pageimages&piprop=thumbnail%7Cname&pithumbsize=900&pilicense=free&pilimit=50&titles=" + encodeURIComponent(richieste.join("|"));
-    return fetch(url).then(function (r) { return r.json(); }).then(function (j) {
-      var q = j.query || {};
-      var finale = {};
-      richieste.forEach(function (v) { finale[v] = v; });
-      (q.normalized || []).concat(q.redirects || []).forEach(function (coppia) {
-        richieste.forEach(function (v) { if (finale[v] === coppia.from) { finale[v] = coppia.to; } });
-      });
-      var perTitolo = {};
-      Object.keys(q.pages || {}).forEach(function (id) {
-        var p = q.pages[id];
-        if (p.thumbnail && p.pageimage) { perTitolo[p.title] = { src: p.thumbnail.source, file: p.pageimage.replace(/_/g, " ") }; }
-      });
-      var dati = {};
-      var file = [];
-      richieste.forEach(function (v) {
-        if (perTitolo[finale[v]]) { dati[v] = perTitolo[finale[v]]; file.push("File:" + dati[v].file); }
-      });
-      if (!file.length) { return dati; }
-      var url2 = API + "&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=Artist%7CLicenseShortName&titles=" + encodeURIComponent(file.join("|"));
-      return fetch(url2).then(function (r) { return r.json(); }).then(function (k) {
-        var pagine = (k.query && k.query.pages) || {};
-        var crediti = {};
-        Object.keys(pagine).forEach(function (id) {
-          var p = pagine[id];
-          var meta = p.imageinfo && p.imageinfo[0] && p.imageinfo[0].extmetadata;
-          if (meta) {
-            crediti[p.title.replace(/^[^:]+:/, "")] = {
-              autore: testoPulito(meta.Artist && meta.Artist.value),
-              licenza: testoPulito(meta.LicenseShortName && meta.LicenseShortName.value)
-            };
-          }
-        });
-        Object.keys(dati).forEach(function (v) {
-          var c = crediti[dati[v].file];
-          if (c) { dati[v].autore = c.autore; dati[v].licenza = c.licenza; }
-        });
-        return dati;
-      }).catch(function () { return dati; });
-    });
-  }
-  var salvate = null;
-  try { salvate = JSON.parse(leggi(CHIAVE_FOTO) || "null"); } catch (e) { salvate = null; }
-  if (salvate) { mostraFoto(salvate); }
-  if (!salvate && window.fetch && !ARTEFATTO) {
-    scaricaFoto().then(function (dati) {
-      if (Object.keys(dati).length) { scrivi(CHIAVE_FOTO, JSON.stringify(dati)); }
-      mostraFoto(dati);
-    }).catch(function () { /* senza rete la guida resta leggibile, senza foto */ });
-  }
-
   /* Uso senza rete */
-  if (!ARTEFATTO && "serviceWorker" in navigator) {
+  if (!ARTEFATTO && !STAMPA && "serviceWorker" in navigator) {
     window.addEventListener("load", function () {
       navigator.serviceWorker.register("sw.js").catch(function () { /* non essenziale */ });
     });

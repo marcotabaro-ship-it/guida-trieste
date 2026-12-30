@@ -1,31 +1,30 @@
 # Trieste in tre giorni
 
-Guida di viaggio per l'1, il 2 e il 3 gennaio 2027, da pubblicare con GitHub Pages e salvare sulla schermata Home del telefono.
+Guida di viaggio per l'1, il 2 e il 3 gennaio 2027.
+
+- Guida per il telefono: https://marcotabaro-ship-it.github.io/guida-trieste/
+- Versione da stampare: https://marcotabaro-ship-it.github.io/guida-trieste/stampa.html
+- PDF già impaginato: `Trieste in tre giorni.pdf`
 
 ## File
 
-- `index.html`: tutta la guida (testi, stile, script)
-- `sw.js`: uso senza rete
-- `manifest.webmanifest`: nome, colori e icone dell'app
-- `icons/`: icone
-- `vendor/`: libreria Leaflet per le mappe
-- `.nojekyll`: dice a GitHub Pages di pubblicare i file così come sono
+- `index.html`, `stampa.html`, `sw.js`: generati, non si modificano a mano
+- `strumenti/modello.html`: il testo della guida; le modifiche si fanno qui
+- `strumenti/stampa.css`: impaginazione per la carta
+- `strumenti/impagina.py`: costruisce `index.html`, `stampa.html` e `sw.js` dal modello
+- `strumenti/scarica.py` e `.github/workflows/materiali.yml`: scaricano foto, cartine e coordinate
+- `foto/` originali da Wikimedia Commons con `dati.json` (autore, licenza, pagina); `img/` le stesse foto ridotte per il web
+- `mappe/` cartine OpenStreetMap; `dati/luoghi.json` coordinate da Nominatim
+- `fonts/` caratteri Source Serif 4 e Source Sans 3 (licenza SIL OFL); `vendor/` Leaflet
 
-## Pubblicazione su GitHub Pages
+## Aggiornare la guida
 
-1. Su github.com creare un repository pubblico, per esempio `guida-trieste`.
-2. "Add file" > "Upload files": trascinare tutto il contenuto di questa cartella, comprese le cartelle `icons` e `vendor` e il file `.nojekyll`.
-   Messaggio di commit: `Guida di Trieste 1-3 gennaio 2027: prima pubblicazione`
-3. Settings > Pages > Source: "Deploy from a branch", Branch `main`, cartella `/ (root)`, Save.
-4. Dopo uno o due minuti la guida è su `https://NOMEUTENTE.github.io/guida-trieste/`.
+1. Modificare `strumenti/modello.html`.
+2. Aumentare `VERSIONE` in `strumenti/impagina.py` (trieste-v6, v7...).
+3. Eseguire `python3 strumenti/impagina.py` (serve Pillow).
+4. Commit e push. Messaggio di commit: `Guida di Trieste: aggiornamento testi e orari`
 
-## Aggiornamenti
+## Crediti
 
-Dopo ogni modifica a `index.html`, aumentare il numero in `sw.js` alla riga `var VERSIONE = "trieste-v4";`
-(v5, v6...) e caricare entrambi i file.
-Messaggio di commit: `Guida di Trieste: aggiornamento orari e tappe`
-
-## Dati esterni
-
-- Foto: immagine principale della voce di Wikipedia in italiano, solo con licenza libera, con autore e licenza letti da Wikimedia Commons.
-- Mappe: OpenStreetMap.
+Fotografie: Wikimedia Commons, autori e licenze nel capitolo "Crediti fotografici" della guida e in `foto/dati.json`.
+Cartografia: © OpenStreetMap contributors.

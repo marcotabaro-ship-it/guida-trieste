@@ -1,0 +1,1165 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trieste in tre giorni</title>
+<meta name="description" content="Guida di Trieste per tre giorni: 1, 2 e 3 gennaio 2027. Itinerari, passeggiate, mappe, orari.">
+<meta name="theme-color" content="#a3241c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trieste">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<style>
+@font-face{font-family:"Source Serif 4";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/source-serif-4-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/source-serif-4-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/source-serif-4-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/source-serif-4-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/source-sans-3-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/source-sans-3-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/source-sans-3-latin-700-normal.woff2) format("woff2")}
+:root{
+  --carta:#f6f1e7; --foglio:#fffdf8; --inchiostro:#1f1b16; --tenue:#6b6257;
+  --rosso:#a3241c; --mare:#1d4e63; --riga:#d9cfbd; --nota:#efe6d3;
+  --serif:"Source Serif 4","Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --carta:#16130f; --foglio:#1f1b16; --inchiostro:#efe8da; --tenue:#a99f90;
+    --rosso:#e0685c; --mare:#7fb6cc; --riga:#3a332a; --nota:#2a241c; color-scheme:dark }
+}
+:root[data-theme="dark"]{ --carta:#16130f; --foglio:#1f1b16; --inchiostro:#efe8da; --tenue:#a99f90;
+  --rosso:#e0685c; --mare:#7fb6cc; --riga:#3a332a; --nota:#2a241c; color-scheme:dark }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--carta);color:var(--inchiostro);font-family:var(--sans);font-size:17px;line-height:1.55}
+a{color:var(--mare)}
+button{font:inherit;cursor:pointer}
+.pagina{max-width:760px;margin:0 auto;padding-block:0;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+
+/* barra e menu */
+.barra{position:sticky;top:0;z-index:1100;background:#a3241c;color:#fff;padding-top:env(safe-area-inset-top);box-shadow:0 1px 6px rgba(0,0,0,.25)}
+.barra .pagina{display:flex;align-items:center;gap:10px;height:54px}
+.barra .marchio{font-family:var(--serif);font-weight:700;font-size:22px;color:#fff;text-decoration:none;margin-right:auto}
+.barra button,.barra a.rapida{background:transparent;border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:4px;height:38px;padding:0 12px;font-size:14px;font-weight:600;line-height:36px;text-decoration:none}
+.barra #apri-menu{width:44px;padding:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.barra #apri-menu span{display:block;width:20px;height:2px;background:#fff}
+.velo{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1200;opacity:0;pointer-events:none;transition:opacity .2s}
+.cassetto{position:fixed;top:0;right:0;bottom:0;width:min(86vw,340px);background:var(--foglio);z-index:1300;transform:translateX(100%);transition:transform .22s;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 14px) 0 30px;box-shadow:-4px 0 18px rgba(0,0,0,.25)}
+body.menu-aperto .velo{opacity:1;pointer-events:auto}
+body.menu-aperto .cassetto{transform:none}
+.cassetto .chiudi{display:block;margin:0 14px 6px auto;background:transparent;border:0;font-size:30px;line-height:1;color:var(--tenue);width:44px;height:44px}
+.cassetto h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--rosso);font-family:var(--sans);margin:14px 20px 4px}
+.cassetto a.voce{display:block;padding:12px 20px;text-decoration:none;color:var(--inchiostro);font-family:var(--serif);font-size:19px;border-bottom:1px solid var(--riga)}
+.cassetto a.voce small{display:block;font-family:var(--sans);font-size:12.5px;color:var(--tenue)}
+.cassetto .tasto{margin:16px 20px 0}
+
+/* copertina */
+.copertina{background:#7d1a14 linear-gradient(rgba(125,26,20,.55),rgba(90,16,12,.9)) center/cover;background-image:linear-gradient(rgba(125,26,20,.5),rgba(90,16,12,.92)),url(img/unita-sera.jpg);background-size:cover;background-position:center;color:#fff;padding:90px 0 36px}
+.copertina .occhiello{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin:0 0 10px}
+.copertina h1{font-family:var(--serif);font-weight:700;font-size:64px;line-height:1;margin:0 0 12px;letter-spacing:-.01em}
+.copertina .sotto{font-family:var(--serif);font-size:21px;margin:0;opacity:.95}
+.copertina .date{margin:18px 0 0;font-size:15px;border-top:1px solid rgba(255,255,255,.4);padding-top:12px}
+.giorni{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
+.giorni a{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);color:#fff;text-decoration:none;padding:10px 8px;border-radius:4px;font-size:13px;line-height:1.3}
+.giorni a b{display:block;font-family:var(--serif);font-size:19px}
+
+section{padding:34px 0 10px;scroll-margin-top:64px}
+h2{font-family:var(--serif);font-size:30px;line-height:1.15;margin:0 0 4px}
+.sommario{font-family:var(--serif);font-style:italic;color:var(--tenue);font-size:18px;margin:0 0 18px}
+.capitolo{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--rosso);font-weight:700;margin:0 0 6px}
+h3{font-family:var(--serif);font-size:22px;line-height:1.2;margin:0}
+h4{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue);margin:26px 0 8px}
+p{margin:0 0 14px}
+.stelle{color:var(--rosso);font-size:.8em;letter-spacing:.05em;white-space:nowrap}
+
+table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 8px 9px 0;border-bottom:1px solid var(--riga)}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--tenue);font-weight:600}
+td:first-child{white-space:nowrap;font-weight:600}
+.orari{overflow-x:auto}
+
+.riquadro{background:var(--nota);border-left:4px solid var(--rosso);padding:14px 16px;margin:0 0 18px;font-size:15.5px}
+.riquadro p:last-child{margin-bottom:0}
+
+.lista{list-style:none;padding:0;margin:0 0 18px}
+.lista li{border-bottom:1px solid var(--riga)}
+.lista label{display:flex;gap:12px;padding:11px 0;align-items:flex-start;cursor:pointer}
+.lista input{width:22px;height:22px;margin:2px 0 0;accent-color:#a3241c;flex:none}
+.lista input:checked + span{color:var(--tenue);text-decoration:line-through}
+
+.mappa{height:320px;border:1px solid var(--riga);margin:0 0 6px;background:var(--nota);z-index:0}
+.didascalia{font-size:12.5px;color:var(--tenue);margin:0 0 22px}
+.segnaposto{background:#a3241c;color:#fff;border:2px solid #fff;border-radius:50%;width:28px;height:28px;text-align:center;font:700 14px/24px system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.segnaposto.casa{background:#1d4e63;border-radius:4px}
+
+.tappa{background:var(--foglio);border:1px solid var(--riga);margin:0 0 18px}
+.tappa .foto{margin:0;display:none}
+.tappa .foto.pronta{display:block}
+.tappa .foto img{display:block;width:100%;height:210px;object-fit:cover;background:var(--nota)}
+.tappa .foto figcaption{font-size:11px;color:var(--tenue);padding:4px 14px 0;overflow-wrap:anywhere}
+.tappa .foto figcaption a{color:inherit}
+.tappa .corpo{padding:14px 14px 16px}
+.tappa .testa{display:flex;gap:12px;align-items:flex-start;margin:0 0 10px}
+.tappa .num{flex:none;background:var(--rosso);color:var(--foglio);width:30px;height:30px;border-radius:50%;text-align:center;font:700 15px/30px var(--sans)}
+.tappa .ora{font-size:13.5px;color:var(--tenue);margin:3px 0 0;font-weight:600}
+.tappa p{font-size:16px}
+.tappa.breve{margin-bottom:10px}
+.tappa.breve .foto img{height:170px}
+.foto.apertura,.coppia{margin:0 0 18px}
+.foto.apertura.pronta{display:block}
+.foto.apertura img{display:block;width:100%;height:230px;object-fit:cover}
+.foto.apertura figcaption,.coppia figcaption,.foto.interna figcaption{font-size:11px;color:var(--tenue);padding-top:4px;overflow-wrap:anywhere}
+.foto figcaption a{color:inherit}
+.coppia{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.coppia .foto{margin:0;min-width:0}
+.coppia .foto.pronta{display:block}
+.coppia img{display:block;width:100%;height:130px;object-fit:cover}
+.tappa .foto.interna{margin:0 0 14px}
+.tappa .foto.interna img{height:180px}
+.tappa .foto.interna figcaption{padding-left:0}
+.mappa.statica{position:relative;overflow:hidden}
+.mappa.statica img.carta{position:absolute;max-width:none}
+.mappa.statica svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.mappa.statica .segnaposto{position:absolute;transform:translate(-50%,-50%);cursor:pointer;line-height:24px}
+.mappa.statica .osm{position:absolute;right:0;bottom:0;background:rgba(255,255,255,.8);color:#333;font-size:10px;padding:1px 5px}
+#crediti ul{list-style:none;padding:0;margin:0;font-size:12.5px;color:var(--tenue)}
+#crediti li{padding:3px 0;overflow-wrap:anywhere}
+#crediti a{color:inherit}
+.tappa.breve .corpo{padding:12px 14px}
+.tappa.breve h3{font-size:19px}
+.tappa.breve p{font-size:15.5px;margin-bottom:10px}
+.scheda{margin:0 0 12px;font-size:14.5px;border-top:1px solid var(--riga)}
+.scheda div{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--riga)}
+.scheda dt{flex:none;width:86px;color:var(--tenue);font-weight:600}
+.scheda dd{margin:0}
+.azioni{display:flex;flex-wrap:wrap;gap:8px}
+.tasto{display:inline-block;background:var(--mare);color:var(--foglio);text-decoration:none;font-weight:600;font-size:14.5px;padding:10px 14px;border-radius:4px;border:0}
+.tasto.chiaro{background:transparent;color:var(--mare);border:1px solid var(--mare);padding:9px 13px}
+.tasto.rosso{background:var(--rosso)}
+.tasto.largo{display:block;text-align:center;margin:0 0 22px}
+[hidden]{display:none !important}
+.cambia-ora{background:transparent;border:0;color:var(--mare);font-size:13px;font-weight:600;padding:6px 0;text-decoration:underline}
+.editor-ora{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.editor-ora input{flex:1 1 180px;min-width:0;font:inherit;font-size:15px;padding:9px 10px;border:1px solid var(--riga);border-radius:4px;background:var(--carta);color:var(--inchiostro)}
+.ora.modificata{color:var(--rosso)}
+
+.giro{margin:0 0 34px}
+.giro > h3{font-size:25px;margin-bottom:2px}
+.giro .dati{font-size:14px;color:var(--tenue);font-weight:600;margin:0 0 12px}
+
+.alloggio{background:var(--foglio);border:1px solid var(--riga);padding:16px 14px;margin:0 0 18px}
+.alloggio label{display:block;font-size:13px;font-weight:600;color:var(--tenue);margin:0 0 6px}
+.alloggio input{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--riga);border-radius:4px;background:var(--carta);color:var(--inchiostro);margin:0 0 10px}
+.alloggio textarea{width:100%;font:inherit;font-size:15.5px;padding:11px 12px;border:1px solid var(--riga);border-radius:4px;background:var(--carta);color:var(--inchiostro);margin:0 0 10px;resize:vertical}
+.alloggio .indirizzo{font-family:var(--serif);font-size:19px;margin:0 0 12px}
+.alloggio .esito{font-size:13px;color:var(--tenue);margin:10px 0 0}
+
+.glossario{margin:0 0 18px}
+.glossario div{padding:9px 0;border-bottom:1px solid var(--riga)}
+.glossario dt{font-weight:700;font-family:var(--serif);font-size:18px}
+.glossario dd{margin:2px 0 0;font-size:15.5px}
+.collegamenti{display:grid;gap:8px;margin:0 0 18px}
+.collegamenti a{display:block;background:var(--foglio);border:1px solid var(--riga);padding:12px 14px;text-decoration:none;color:var(--inchiostro);font-weight:600}
+.collegamenti a small{display:block;font-weight:400;color:var(--tenue);font-size:13.5px}
+
+footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(safe-area-inset-bottom) + 40px);font-size:13px;color:var(--tenue)}
+@media print{.barra,.velo,.cassetto,.azioni,.cambia-ora,.editor-ora{display:none !important}}
+@media (min-width:700px){ .copertina h1{font-size:88px} .mappa{height:420px} .tappa .foto img{height:320px} }
+</style>
+</head>
+<body>
+
+<div class="barra">
+  <div class="pagina">
+    <a class="marchio" href="#inizio">Trieste</a>
+    <button type="button" id="oggi" hidden>Oggi</button>
+    <a class="rapida" id="casa-rapida" target="_blank" rel="noopener" hidden>Alloggio</a>
+    <button type="button" id="apri-menu" aria-label="Apri il menu" aria-expanded="false" aria-controls="cassetto"><span></span><span></span><span></span></button>
+  </div>
+</div>
+<div class="velo" id="velo"></div>
+<nav class="cassetto" id="cassetto" aria-label="Indice della guida">
+  <button type="button" class="chiudi" id="chiudi-menu" aria-label="Chiudi il menu">&times;</button>
+  <h2>I tre giorni</h2>
+  <a class="voce" href="#ven">Venerdì 1 gennaio<small>Miramare, le Rive, il tramonto dal molo</small></a>
+  <a class="voce" href="#sab">Sabato 2 gennaio<small>San Giusto, il tram di Opicina, la Napoleonica</small></a>
+  <a class="voce" href="#dom">Domenica 3 gennaio<small>Sinagoga, caffè, Risiera di San Sabba</small></a>
+  <h2>La guida</h2>
+  <a class="voce" href="#citta">La città in breve</a>
+  <a class="voce" href="#programma">Programma e alloggio</a>
+  <a class="voce" href="#passeggiate">Passeggiate in centro<small>Tre percorsi a piedi con mappa</small></a>
+  <a class="voce" href="#fuori">Fuori programma<small>Grotta Gigante, Revoltella, Immaginario</small></a>
+  <a class="voce" href="#tavola">A tavola</a>
+  <a class="voce" href="#muoversi">Come muoversi</a>
+  <a class="voce" href="#pratica">Orari e verifiche</a>
+</nav>
+
+<header class="copertina" id="inizio">
+  <div class="pagina">
+    <p class="occhiello">Guida di viaggio</p>
+    <h1>Trieste</h1>
+    <p class="sotto">Tre giorni, la prima volta</p>
+    <p class="date">Venerdì 1, sabato 2 e domenica 3 gennaio 2027</p>
+    <div class="giorni">
+      <a href="#ven"><b>Ven 1</b>Miramare e le Rive</a>
+      <a href="#sab"><b>Sab 2</b>San Giusto e il tram</a>
+      <a href="#dom"><b>Dom 3</b>Sinagoga e Risiera</a>
+    </div>
+  </div>
+</header>
+
+<main class="pagina">
+
+<section id="citta">
+  <p class="capitolo">Per orientarsi</p>
+  <h2>La città in breve</h2>
+  <p class="sommario">Un porto asburgico diventato italiano nel 1918, e di nuovo nel 1954.</p>
+  <figure class="foto apertura" data-foto="panorama|golfo|unita"></figure>
+
+  <p>Trieste è stata per due secoli il porto dell'Impero asburgico. Nel 1719 Carlo VI la dichiara porto franco. Sua figlia Maria Teresa fa interrare le saline e costruire il quartiere a scacchiera che porta il suo nome, il Borgo Teresiano. La città passa all'Italia nel 1918; dopo la seconda guerra mondiale resta sotto amministrazione alleata come Territorio Libero e torna italiana il 26 ottobre 1954.</p>
+  <p>Con il porto franco arrivarono mercanti greci, serbi, ebrei, armeni, tedeschi, ognuno con la propria chiesa: per questo nel raggio di pochi isolati si trovano un tempio serbo-ortodosso, una chiesa greca, una sinagoga tra le più grandi d'Europa e le chiese cattoliche. Qui hanno scritto Italo Svevo e Umberto Saba. James Joyce ci ha abitato tra il 1904 e il 1920, con una pausa durante la guerra.</p>
+
+  <h4>Come è fatta</h4>
+  <p>La città si legge in tre fasce. Sul mare ci sono le Rive e piazza Unità. Alle spalle della piazza, verso nord, il Borgo Teresiano con il Canal Grande; verso sud Cittavecchia e il colle di San Giusto, con i resti romani e la cattedrale. Sopra tutto, a circa 300 metri di quota, l'altopiano del Carso.</p>
+  <p>Il centro si gira a piedi: da piazza Unità al Canal Grande sono dieci minuti, al colle di San Giusto un quarto d'ora in salita. Miramare, la Risiera e il Carso si raggiungono in auto; a Opicina si sale con il tram.</p>
+
+  <div class="riquadro">
+    <p><b>La bora.</b> È il vento di nord-est che scende dal Carso a raffiche; d'inverno può superare i 100 km/h. Quando soffia forte si lasciano perdere il Molo Audace e la Strada Napoleonica, che sono i due punti più esposti, e si resta tra musei e caffè.</p>
+  </div>
+</section>
+
+<section id="programma">
+  <p class="capitolo">Il viaggio</p>
+  <h2>Programma e alloggio</h2>
+  <p class="sommario">Arrivo in auto da Colorno venerdì mattina, partenza domenica pomeriggio.</p>
+
+  <div class="orari"><table>
+    <thead><tr><th>Giorno</th><th>Mattina</th><th>Pomeriggio</th></tr></thead>
+    <tbody>
+      <tr><td>Ven 1</td><td>Arrivo dalla Costiera, castello e parco di Miramare</td><td>Le Rive e il Borgo Teresiano, tramonto dal Molo Audace</td></tr>
+      <tr><td>Sab 2</td><td>Cittavecchia e colle di San Giusto</td><td>Tram di Opicina e Strada Napoleonica</td></tr>
+      <tr><td>Dom 3</td><td>Sinagoga e caffè storici</td><td>Risiera di San Sabba, poi autostrada</td></tr>
+    </tbody>
+  </table></div>
+
+  <p>L'ordine segue la strada e le aperture. Miramare è lungo la Costiera, sul percorso di arrivo, e il 1° gennaio è l'unico grande monumento aperto. Sabato è la giornata intera, tutta in città, e la passiamo insieme. La Risiera è accanto alla superstrada che riporta all'autostrada, quindi si visita per ultima. La Grotta Gigante è descritta nel capitolo "Fuori programma".</p>
+  <p>Gli orari sono una proposta. Ogni tappa dei tre giorni ha il tasto "Cambia orario": si scrive il nuovo orario, anche con un altro giorno, e resta salvato sul telefono di chi lo cambia.</p>
+
+  <h4>Il vostro alloggio</h4>
+  <div class="alloggio" id="alloggio">
+    <div id="alloggio-vuoto">
+      <label for="alloggio-campo">Indirizzo dell'albergo o dell'appartamento</label>
+      <input id="alloggio-campo" type="text" autocomplete="street-address" placeholder="Via e numero, Trieste">
+      <button type="button" class="tasto" id="alloggio-salva">Salva come punto fisso</button>
+    </div>
+    <div id="alloggio-pieno" hidden>
+      <label>Punto fisso</label>
+      <p class="indirizzo" id="alloggio-testo"></p>
+      <div class="azioni">
+        <a class="tasto" id="alloggio-vai" target="_blank" rel="noopener">Portami all'alloggio</a>
+        <button type="button" class="tasto chiaro" id="alloggio-condividi">Condividi la guida</button>
+        <button type="button" class="tasto chiaro" id="alloggio-cambia">Cambia</button>
+      </div>
+    </div>
+    <p class="esito" id="alloggio-esito">L'indirizzo resta salvato su questo telefono. Con "Condividi la guida" si manda agli altri un link che lo contiene già.</p>
+  </div>
+  <p style="font-size:15px">Una volta salvato, l'alloggio compare sulle mappe, in alto c'è il tasto per tornarci con Google Maps, e ogni tappa ha il tasto "Dall'alloggio" con il percorso già impostato.</p>
+
+  <h4>Modifiche e integrazioni</h4>
+  <div class="alloggio strumenti">
+    <label for="note-campo">Note, tappe da aggiungere o da togliere</label>
+    <textarea id="note-campo" rows="4" placeholder="Per esempio: sabato preferiamo pranzare più tardi; aggiungere il Museo Revoltella domenica"></textarea>
+    <div class="azioni">
+      <button type="button" class="tasto" id="riepilogo-copia">Copia il riepilogo</button>
+      <a class="tasto chiaro" id="riepilogo-whatsapp" target="_blank" rel="noopener" href="https://wa.me/?text=">Invia su WhatsApp</a>
+      <a class="tasto chiaro" id="stampa" href="stampa.html" target="_blank" rel="noopener">Versione da stampare</a>
+    </div>
+    <p class="esito" id="riepilogo-esito">Il riepilogo raccoglie alloggio, orari cambiati e note in un messaggio di testo da mandare a chi ha preparato la guida.</p>
+    <textarea id="riepilogo-testo" rows="6" readonly hidden aria-label="Riepilogo delle modifiche"></textarea>
+  </div>
+
+  <h4>Da prenotare prima di partire</h4>
+  <ul class="lista">
+    <li><label><input type="checkbox" data-k="miramare"><span>Castello di Miramare, venerdì 1 alle 11. Nei festivi chi arriva senza prenotazione entra solo se c'è posto: biglietti su <a href="https://www.coopculture.it/it/poi/museo-storico-e-parco-del-castello-di-miramare/">CoopCulture</a>.</span></label></li>
+    <li><label><input type="checkbox" data-k="pranzo1"><span>Pranzo di venerdì 1 in centro: a Capodanno molti locali sono chiusi o lavorano solo su prenotazione.</span></label></li>
+    <li><label><input type="checkbox" data-k="pranzo2"><span>Pranzo di sabato 2: il Buffet da Pepi non accetta prenotazioni. Se si vuole un tavolo sicuro per sette, prenotare in un altro locale.</span></label></li>
+    <li><label><input type="checkbox" data-k="sinagoga"><span>Sinagoga, domenica 3: visite guidate alle 10:00 e alle 11:30. Conviene scrivere prima a <a href="mailto:visit@triestebraica.it">visit@triestebraica.it</a> per conferma.</span></label></li>
+    <li><label><input type="checkbox" data-k="grotta"><span>Solo se decidete di andarci: Grotta Gigante, <a href="https://www.grottagigante.it">grottagigante.it</a>, telefono 040 327312.</span></label></li>
+  </ul>
+</section>
+
+<section id="ven" class="gruppo">
+  <p class="capitolo">Primo giorno</p>
+  <h2>Venerdì 1 gennaio</h2>
+  <p class="sommario">Miramare sulla strada di arrivo, poi la città dal mare.</p>
+
+  <p>Dall'autostrada A4 si esce a Sistiana e si scende a Trieste lungo la Costiera (statale 14), che corre a mezza costa sul golfo e passa davanti al bivio per il castello. Arrivando tra le 10 e le 11 ci si ferma lì prima di entrare in città: il castello il 1° gennaio apre alle 10.</p>
+  <a class="tasto chiaro largo" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Colorno%2C+Parma&amp;destination=Castello+di+Miramare%2C+Trieste&amp;travelmode=driving">Percorso in auto da Colorno a Miramare</a>
+
+  <div class="riquadro">
+    <p><b>Orari del 1° gennaio.</b> Castello aperto dalle 10 alle 18 in via straordinaria, parco fino alle 16. Musei civici, Risiera e Grotta Gigante sono chiusi: per questo il pomeriggio è tutto all'aperto.</p>
+  </div>
+
+  <div class="mappa" data-carta="golfo"></div>
+  <p class="didascalia">I numeri corrispondono alle tappe. Per la navigazione usare i tasti di ogni tappa.</p>
+
+  <article data-lat="45.70253" data-lng="13.71246" class="tappa" data-q="Castello di Miramare, Trieste"><figure class="foto" data-foto="miramare"></figure>
+    <div class="corpo">
+      <div class="testa"><span class="num">1</span><div><h3>Castello di Miramare <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">11:00 · 1 ora e mezza</p></div></div>
+      <p>L'arciduca Ferdinando Massimiliano, fratello dell'imperatore Francesco Giuseppe, lo fece costruire tra il 1856 e il 1860 su progetto di Carl Junker, a picco sul mare. Ci visse pochi anni con la moglie Carlotta del Belgio. Nel 1864 partì da qui per diventare imperatore del Messico; fu fucilato a Querétaro nel 1867.</p>
+      <p>Le sale hanno ancora gli arredi originali. Lo studio privato di Massimiliano è arredato come l'interno di una nave; un'altra sala riprende gli arredi della fregata Novara, su cui partì per il Messico il 14 aprile 1864. Al primo piano c'è l'appartamento abitato dal 1930 al 1937 dal duca Amedeo d'Aosta.</p>
+      <dl class="scheda">
+        <div><dt>Orario</dt><dd>1° gennaio 10:00–18:00. Gli altri giorni 9:00–19:00, ultimo ingresso 18:30</dd></div>
+        <div><dt>Biglietto</dt><dd>Intero 15 €. Gratuito sotto i 18 anni, 2 € dai 18 ai 25</dd></div>
+        <div><dt>Auto</dt><dd>Parcheggio limitato al Bivio di Miramare; da quel lato la biglietteria è alle Scuderie</dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <article data-lat="45.70380" data-lng="13.71462" class="tappa" data-q="Parco di Miramare, Trieste"><figure class="foto" data-foto="parco"></figure>
+    <div class="corpo">
+      <div class="testa"><span class="num">2</span><div><h3>Parco di Miramare <span class="stelle" title="merita una sosta">★</span></h3><p class="ora">12:30 · 45 minuti</p></div></div>
+      <p>Ventidue ettari di giardino piantati su un promontorio di roccia carsica che a metà Ottocento era nudo. Massimiliano fece portare la terra e scelse le piante di persona: cedri, sequoie, cipressi, lecci. I viali scendono verso il mare e si aprono sul castello bianco.</p>
+      <dl class="scheda">
+        <div><dt>Orario</dt><dd>In gennaio 8:00–16:00</dd></div>
+        <div><dt>Ingresso</dt><dd>Gratuito</dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <article class="tappa" data-nomappa="1" data-q="Piazza Unità d'Italia, Trieste">
+    <div class="corpo">
+      <div class="testa"><span class="num">3</span><div><h3>In città: alloggio e pranzo</h3><p class="ora">13:30</p></div></div>
+      <p>Da Miramare al centro sono una decina di chilometri di lungomare. Si lascia l'auto, si prendono le chiavi e si pranza. Da questo momento fino a domenica l'auto non serve più: tutto quello che segue è a piedi o in tram.</p>
+    </div>
+  </article>
+
+  <article data-lat="45.65219" data-lng="13.77220" class="tappa" data-q="Ponte Rosso, Canal Grande, Trieste"><figure class="foto" data-foto="canale"></figure>
+    <div class="corpo">
+      <div class="testa"><span class="num">4</span><div><h3>Le Rive e il Borgo Teresiano <span class="stelle" title="merita una sosta">★</span></h3><p class="ora">15:00 · 1 ora e un quarto</p></div></div>
+      <p>La prima passeggiata: dal Canal Grande, con le due chiese sul fondo e la statua di Joyce sul Ponte Rosso, lungo le Rive fino a piazza Unità. È tutta in piano. Il percorso tappa per tappa è nel capitolo "Passeggiate in centro".</p>
+      <div class="azioni"><a class="tasto chiaro" href="#giro-rive">Apri la passeggiata</a></div>
+    </div>
+  </article>
+
+  <article data-lat="45.65229" data-lng="13.76608" class="tappa" data-q="Molo Audace, Trieste"><figure class="foto" data-foto="molo"></figure>
+    <div class="corpo">
+      <div class="testa"><span class="num">5</span><div><h3>Molo Audace al tramonto <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">16:15 · il sole tramonta verso le 16:30</p></div></div>
+      <p>Una passeggiata di pietra lunga 246 metri dentro il mare, costruita tra il 1743 e il 1751 sopra il relitto del vascello San Carlo, affondato in porto nel 1740. Si chiama così dal cacciatorpediniere Audace, la prima nave italiana ad attraccare a Trieste, il 3 novembre 1918. In punta c'è una rosa dei venti in bronzo, del 1925. Voltandosi si ha tutta la città di fronte.</p>
+    </div>
+  </article>
+
+  <article data-lat="45.65010" data-lng="13.76770" class="tappa" data-q="Piazza Unità d'Italia, Trieste"><figure class="foto" data-foto="unita-sera"></figure>
+    <div class="corpo">
+      <div class="testa"><span class="num">6</span><div><h3>Piazza Unità d'Italia, di sera <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">Dalle 17:00</p></div></div>
+      <p>Tre lati di palazzi e il quarto aperto sul mare. In fondo il Municipio di Giuseppe Bruni (1875), a destra guardando il mare il palazzo del Lloyd Triestino, a sinistra il palazzo del Governo con i mosaici dorati. Davanti al Municipio la fontana dei Quattro Continenti, di metà Settecento.</p>
+      <p>Con il buio le facciate sono illuminate e nel selciato si accendono file di luci blu: segnano il punto in cui arrivava il mare prima che il vecchio porto interno venisse interrato. Sulla piazza c'è il Caffè degli Specchi, aperto nel 1839.</p>
+    </div>
+  </article>
+</section>
+
+<section id="sab" class="gruppo">
+  <p class="capitolo">Secondo giorno</p>
+  <h2>Sabato 2 gennaio</h2>
+  <p class="sommario">La mattina sul colle, il pomeriggio in tram fin sopra la città.</p>
+
+  <p>La mattina è la passeggiata di Cittavecchia: si sale a San Giusto e si scende tra i resti romani. Dopo pranzo si prende il tram di Opicina, che è la tappa del pomeriggio: la corsa vale quanto la meta. È la giornata che passiamo insieme.</p>
+
+  <div class="mappa" data-carta="centro"></div>
+  <p class="didascalia">Il centro. La tappa 6, l'Obelisco di Opicina, è fuori carta, sull'altopiano a nord-est.</p>
+
+  <article data-lat="45.64690" data-lng="13.77418" class="tappa" data-q="Castello di San Giusto, Trieste"><figure class="foto" data-foto="castello"></figure>
+    <div class="corpo">
+      <div class="testa"><span class="num">1</span><div><h3>Castello di San Giusto <span class="stelle" title="merita una sosta">★</span></h3><p class="ora">10:00 · 1 ora</p></div></div>
+      <p>La fortezza in cima al colle, cresciuta per aggiunte dal Quattrocento fino all'ultimo bastione, del 1630. Si viene soprattutto per il giro dei bastioni: da lassù si vedono i tetti della città, il porto e, con l'aria limpida, la costa istriana e le Alpi. All'interno ci sono il museo delle armi e il Lapidario Tergestino, con iscrizioni e sculture della città romana.</p>
+      <dl class="scheda">
+        <div><dt>Orario</dt><dd>Da martedì a domenica 10:00–17:00, ultimo ingresso 16:30</dd></div>
+        <div><dt>Biglietto</dt><dd>A pagamento il sabato; gratuito la prima domenica del mese</dd></div>
+        <div><dt>Salita</dt><dd>A piedi da piazza Unità, un quarto d'ora ripido; con i bambini conviene un taxi all'andata</dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <article data-lat="45.64654" data-lng="13.77250" class="tappa" data-q="Cattedrale di San Giusto, Trieste"><figure class="foto" data-foto="cattedrale"></figure>
+    <div class="corpo">
+      <div class="testa"><span class="num">2</span><div><h3>Cattedrale di San Giusto <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">11:00 · 30 minuti</p></div></div>
+      <p>Nel Trecento due chiese affiancate, quella di Santa Maria e il sacello di San Giusto, furono unite in un solo edificio: per questo la pianta è larga e irregolare. Nelle absidi laterali restano i mosaici del XII e XIII secolo. In facciata c'è un grande rosone gotico; il campanile ingloba i resti di un tempio romano, visibili alla base.</p>
+      <p>Sul piazzale, accanto alla chiesa, le colonne della basilica del foro romano.</p>
+      <dl class="scheda">
+        <div><dt>Ingresso</dt><dd>Gratuito; durante le funzioni non si visita</dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <article data-lat="45.64921" data-lng="13.77167" class="tappa" data-q="Teatro Romano, Trieste"><figure class="foto" data-foto="teatro"></figure>
+    <div class="corpo">
+      <div class="testa"><span class="num">3</span><div><h3>Discesa per Cittavecchia <span class="stelle" title="merita una sosta">★</span></h3><p class="ora">11:40 · 45 minuti</p></div></div>
+      <p>Si scende a piedi per le vie strette del quartiere medievale: l'Arco di Riccardo, porta romana del I secolo avanti Cristo rimasta tra le case, le chiese di San Silvestro e di Santa Maria Maggiore, e in fondo il Teatro Romano. Il percorso tappa per tappa è nel capitolo "Passeggiate in centro".</p>
+      <div class="azioni"><a class="tasto chiaro" href="#giro-colle">Apri la passeggiata</a></div>
+    </div>
+  </article>
+
+  <article data-lat="45.65078" data-lng="13.77034" class="tappa" data-q="Buffet da Pepi, Trieste"><figure class="foto" data-foto="pepi"></figure>
+    <div class="corpo">
+      <div class="testa"><span class="num">4</span><div><h3>Pranzo in un buffet</h3><p class="ora">12:15 · 1 ora</p></div></div>
+      <p>Il buffet è la trattoria triestina del bollito di maiale. Il più noto è il Buffet da Pepi, in via Cassa di Risparmio 3, aperto nel 1897, a due passi da piazza della Borsa: orario continuato dalle 8:30 alle 22 da lunedì a sabato, la domenica dalle 10 alle 16. Non accetta prenotazioni, quindi in sette conviene sedersi prima delle 12:30. Cosa ordinare è spiegato nel capitolo "A tavola".</p>
+    </div>
+  </article>
+
+  <article data-lat="45.65505" data-lng="13.77534" class="tappa" data-q="Piazza Dalmazia, Trieste"><figure class="foto" data-foto="tram"></figure>
+    <div class="corpo">
+      <div class="testa"><span class="num">5</span><div><h3>Il tram di Opicina <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">14:30 da piazza Dalmazia · circa 25 minuti di corsa</p></div></div>
+      <p>È in servizio dal 9 settembre 1902 e collega il centro con Opicina, sull'altopiano: 5,2 chilometri per salire da 3 a 329 metri di quota. Non esiste un'altra linea così: per metà è un tram normale, per metà una funicolare.</p>
+      <p>Nel tratto più ripido, tra piazza Scorcola e Vetta Scorcola, ottocento metri in cui la pendenza arriva al 26 per cento, nessun tram ce la farebbe da solo. All'inizio c'era una cremagliera con una piccola locomotiva di spinta. Dal 1928 c'è una fune: la vettura si appoggia a un carro spintore agganciato al cavo, che la spinge in salita e la trattiene in discesa, mentre sull'altro binario scende il carro gemello a fare da contrappeso. In cima il tram si stacca e prosegue da solo, con i suoi motori, tra le ville e i boschi di Cologna e Conconello.</p>
+      <p>Le vetture in servizio sono del 1935 e del 1942. Il tram ha una sua canzone popolare, "El tram de Opcina", nata dopo un deragliamento dei primi mesi. La storia recente è fatta di lunghe soste: fermo dal 14 agosto 2016 dopo uno scontro tra due vetture, è ripartito il 1° febbraio 2025, si è fermato di nuovo nell'autunno 2025 ed è tornato in servizio nell'estate 2026.</p>
+      <figure class="foto interna" data-foto="tram-funicolare"></figure>
+      <p>Dove sedersi: in salita il golfo si apre sul lato sinistro, dopo la funicolare. Si scende alla fermata Obelisco.</p>
+      <dl class="scheda">
+        <div><dt>Orario</dt><dd>Una corsa ogni 28 minuti, tutti i giorni. Ultima discesa da Opicina alle 20:04</dd></div>
+        <div><dt>Capolinea</dt><dd>Piazza Dalmazia, accanto al capolinea storico di piazza Oberdan; in alto, Villa Opicina</dd></div>
+        <div><dt>Biglietto</dt><dd>Quello della rete urbana, da comprare prima di salire; tariffa da controllare su TPL FVG</dd></div>
+        <div><dt>Se è fermo</dt><dd>Lo sostituisce l'autobus 64. Il tram si è fermato due volte in dicembre: controllare la mattina stessa</dd></div>
+      </dl>
+      <div class="azioni"><a class="tasto chiaro" target="_blank" rel="noopener" href="https://www.triestetrasporti.it/sites/default/files/attachments/orari_linea_2_tram.pdf">Orario del tram</a></div>
+    </div>
+  </article>
+
+  <article data-lat="45.68000" data-lng="13.78110" class="tappa" data-q="Obelisco di Opicina, Trieste"><figure class="foto" data-foto="napoleonica|panorama|obelisco"></figure>
+    <div class="corpo">
+      <div class="testa"><span class="num">6</span><div><h3>Obelisco e Strada Napoleonica <span class="stelle" title="merita una sosta">★</span></h3><p class="ora">15:00 · 1 ora, tramonto verso le 16:30</p></div></div>
+      <p>L'obelisco ricorda la visita dell'imperatore Francesco I nel 1830. Da lì parte la Napoleonica, una strada bianca in piano a picco sulla città, chiusa alle auto: va bene anche con i bambini. Bastano dieci minuti di cammino per avere sotto di sé il golfo intero, da Miramare alla punta dell'Istria. Si torna indietro per la stessa via e si riprende il tram all'Obelisco.</p>
+      <dl class="scheda">
+        <div><dt>Con la bora</dt><dd>Il sentiero è esposto: si fa solo la corsa in tram, andata e ritorno</dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <article data-lat="45.65282" data-lng="13.78028" class="tappa" data-q="Caffè San Marco, via Battisti 18, Trieste"><figure class="foto" data-foto="sanmarco-interno|sanmarco"></figure>
+    <div class="corpo">
+      <div class="testa"><span class="num">7</span><div><h3>Caffè San Marco</h3><p class="ora">17:30</p></div></div>
+      <p>A cinque minuti a piedi dal capolinea del tram, in via Battisti 18. Aperto il 3 gennaio 1914, ha ancora la sala in stile Secessione viennese: tavolini di marmo con le gambe in ghisa, medaglioni dipinti alle pareti, foglie di caffè in bronzo sul soffitto. All'interno c'è una libreria. Ci sono passati Joyce, Svevo, Saba e, fino a oggi, Claudio Magris.</p>
+    </div>
+  </article>
+</section>
+
+<section id="dom" class="gruppo">
+  <p class="capitolo">Terzo giorno</p>
+  <h2>Domenica 3 gennaio</h2>
+  <p class="sommario">La Trieste ebraica la mattina, la Risiera prima di ripartire.</p>
+
+  <p>La mattina resta in centro, a piedi. Dopo pranzo si carica l'auto e si va alla Risiera, che è a un quarto d'ora di strada verso sud, accanto alla superstrada: da lì si sale direttamente all'autostrada. Partendo verso le 15 si arriva a Colorno per cena.</p>
+
+  <div class="mappa" data-carta="centro"></div>
+  <p class="didascalia">Il centro. La tappa 4, la Risiera di San Sabba, è fuori carta, cinque chilometri a sud.</p>
+
+  <article data-lat="45.65324" data-lng="13.78014" class="tappa" data-q="Sinagoga di Trieste, via San Francesco d'Assisi 19"><figure class="foto" data-foto="sinagoga"></figure>
+    <div class="corpo">
+      <div class="testa"><span class="num">1</span><div><h3>Sinagoga <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">10:00 oppure 11:30 · visita guidata</p></div></div>
+      <p>Costruita tra il 1908 e il 1912 dagli architetti Ruggero e Arduino Berlam, padre e figlio, al posto di quattro sinagoghe più piccole. È tra le più grandi d'Europa: una grande aula a cupola, con rosoni e decorazioni che si ispirano all'architettura siriaca antica. Racconta il peso che la comunità ebraica aveva nella Trieste dei commerci e delle assicurazioni. Fu chiusa dopo le leggi razziali del 1938 e devastata durante l'occupazione tedesca.</p>
+      <dl class="scheda">
+        <div><dt>Visite</dt><dd>La domenica alle 10:00 e alle 11:30, solo guidate. Chiusa il sabato e nelle festività ebraiche e civili</dd></div>
+        <div><dt>Biglietto</dt><dd>8 € intero, 5 € ridotto studenti, guida compresa</dd></div>
+        <div><dt>Indirizzo</dt><dd>Via San Francesco d'Assisi 19</dd></div>
+        <div><dt>Contatti</dt><dd><a href="https://www.triestebraica.it">triestebraica.it</a> · <a href="mailto:visit@triestebraica.it">visit@triestebraica.it</a></dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <article data-lat="45.65037" data-lng="13.77323" class="tappa" data-q="Libreria Antiquaria Umberto Saba, via San Nicolò 30, Trieste"><figure class="foto" data-foto="saba|tommaseo"></figure>
+    <div class="corpo">
+      <div class="testa"><span class="num">2</span><div><h3>Gli scrittori e l'ultimo caffè</h3><p class="ora">11:15 · 1 ora</p></div></div>
+      <p>Dalla sinagoga si torna verso il mare per le vie degli scrittori: la libreria di Umberto Saba in via San Nicolò, la sua statua lì davanti, il Caffè Tommaseo sulle Rive. Il percorso è nel capitolo "Passeggiate in centro".</p>
+      <div class="azioni"><a class="tasto chiaro" href="#giro-scrittori">Apri la passeggiata</a></div>
+    </div>
+  </article>
+
+  <article class="tappa" data-nomappa="1" data-q="Piazza della Borsa, Trieste">
+    <div class="corpo">
+      <div class="testa"><span class="num">3</span><div><h3>Pranzo e bagagli</h3><p class="ora">12:30</p></div></div>
+      <p>Ultimo pranzo in centro, poi si carica l'auto. In pasticceria si comprano presnitz e putizza da portare a casa.</p>
+    </div>
+  </article>
+
+  <article data-lat="45.62094" data-lng="13.78934" class="tappa" data-q="Risiera di San Sabba, via Palatucci 5, Trieste"><figure class="foto" data-foto="risiera-interno|risiera"></figure>
+    <div class="corpo">
+      <div class="testa"><span class="num">4</span><div><h3>Risiera di San Sabba <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">14:00 · 1 ora</p></div></div>
+      <p>Uno stabilimento per la pilatura del riso costruito nel 1898. Dopo l'8 settembre 1943 i nazisti lo trasformarono in campo di detenzione, di transito verso i lager del Reich e di eliminazione: è l'unico campo nazista in Italia che ebbe un forno crematorio, in funzione dal 6 aprile 1944. Vi furono uccisi partigiani, oppositori politici ed ebrei; le stime vanno da duemila a cinquemila vittime.</p>
+      <p>I tedeschi fecero saltare il forno nella notte tra il 29 e il 30 aprile 1945. Dal 1965 la Risiera è monumento nazionale. Si entra per uno stretto corridoio tra due muri di cemento alti undici metri, voluto dall'architetto Romano Boico; all'interno restano la cella della morte, le diciassette celle di detenzione e, sul cortile, l'impronta in metallo dell'edificio del forno.</p>
+      <dl class="scheda">
+        <div><dt>Orario</dt><dd>Tutti i giorni 9:00–17:00</dd></div>
+        <div><dt>Ingresso</dt><dd>Gratuito</dd></div>
+        <div><dt>Indirizzo</dt><dd>Via Palatucci 5, con parcheggio accanto</dd></div>
+        <div><dt>Con i ragazzi</dt><dd>Adatta dai 14 anni; è una visita che pesa, da non mettere a fine giornata di corsa</dd></div>
+      </dl>
+    </div>
+  </article>
+</section>
+
+<section id="passeggiate">
+  <p class="capitolo">A piedi</p>
+  <h2>Passeggiate in centro</h2>
+  <p class="sommario">Tre percorsi brevi, uno per giorno, con la mappa e il tasto per aprirli in Google Maps.</p>
+
+  <div class="giro gruppo" id="giro-rive">
+    <h3>1. Le Rive e il Borgo Teresiano</h3>
+    <p class="dati">Venerdì pomeriggio · 2 km in piano · 1 ora e un quarto</p>
+    <p>La Trieste del Settecento e dell'Ottocento: il quartiere dei mercanti, costruito a scacchiera sulle saline interrate, e il fronte dei palazzi sul mare.</p>
+    <div class="mappa" data-percorso="1" data-carta="centro"></div>
+    <p class="didascalia">La linea tratteggiata unisce le tappe nell'ordine di visita; non segue le strade.</p>
+
+    <article data-lat="45.65137" data-lng="13.77513" class="tappa breve" data-q="Chiesa di Sant'Antonio Nuovo, Trieste"><figure class="foto" data-foto="antonio"></figure><div class="corpo">
+      <div class="testa"><span class="num">1</span><div><h3>Sant'Antonio Nuovo</h3></div></div>
+      <p>La chiesa neoclassica che chiude il canale, di Pietro Nobile, finita nel 1849. Dalla scalinata si ha la vista classica: l'acqua, le barche, il mare in fondo.</p></div></article>
+    <article data-lat="45.65170" data-lng="13.77430" class="tappa breve" data-q="Chiesa di San Spiridione, Trieste"><figure class="foto" data-foto="spiridione"></figure><div class="corpo">
+      <div class="testa"><span class="num">2</span><div><h3>San Spiridione <span class="stelle">★</span></h3></div></div>
+      <p>Il tempio serbo-ortodosso di Carlo Maciachini (1869), con le cupole azzurre e l'interno coperto di mosaici, icone e lampade d'argento. Si entra in silenzio.</p></div></article>
+    <article data-lat="45.65219" data-lng="13.77220" class="tappa breve" data-q="Ponte Rosso, Trieste"><figure class="foto" data-foto="ponterosso|joyce"></figure><div class="corpo">
+      <div class="testa"><span class="num">3</span><div><h3>Canal Grande e Ponte Rosso <span class="stelle">★</span></h3></div></div>
+      <p>Il canale fu scavato tra il 1754 e il 1756 perché i velieri scaricassero davanti ai magazzini. Sul ponte, la statua in bronzo di James Joyce che cammina tra i passanti. Nella piazza accanto si teneva il mercato.</p></div></article>
+    <article data-lat="45.65231" data-lng="13.76984" class="tappa breve" data-q="Palazzo Carciotti, Trieste"><figure class="foto" data-foto="carciotti"></figure><div class="corpo">
+      <div class="testa"><span class="num">4</span><div><h3>Palazzo Carciotti</h3></div></div>
+      <p>All'imbocco del canale sul mare, il palazzo che il mercante greco Demetrio Carciotti si fece costruire nel 1805 dall'architetto Matteo Pertsch: colonne, statue e una cupola di rame. Dà la misura delle fortune fatte con il porto franco.</p></div></article>
+    <article data-lat="45.65155" data-lng="13.76943" class="tappa breve" data-q="Chiesa greco-ortodossa di San Nicolò, Trieste"><figure class="foto" data-foto="nicolo"></figure><div class="corpo">
+      <div class="testa"><span class="num">5</span><div><h3>San Nicolò dei Greci</h3></div></div>
+      <p>La chiesa della comunità greca, sulle Rive, di fine Settecento. All'interno un'iconostasi dorata. A fianco c'è il Caffè Tommaseo, del 1830, il più antico della città.</p></div></article>
+    <article data-lat="45.65229" data-lng="13.76608" class="tappa breve" data-q="Molo Audace, Trieste"><figure class="foto" data-foto="rive"></figure><div class="corpo">
+      <div class="testa"><span class="num">6</span><div><h3>Molo Audace <span class="stelle">★★</span></h3></div></div>
+      <p>Si cammina fino in punta, alla rosa dei venti, e ci si volta a guardare la città. Al tramonto è il posto giusto.</p></div></article>
+    <article data-lat="45.65010" data-lng="13.76770" class="tappa breve" data-q="Piazza Unità d'Italia, Trieste"><figure class="foto" data-foto="unita"></figure><div class="corpo">
+      <div class="testa"><span class="num">7</span><div><h3>Piazza Unità d'Italia <span class="stelle">★★</span></h3></div></div>
+      <p>La piazza aperta sul mare, con il Municipio sul fondo. Di sera si accendono le luci blu nel selciato.</p></div></article>
+    <article data-lat="45.65027" data-lng="13.77043" class="tappa breve" data-q="Piazza della Borsa, Trieste"><figure class="foto" data-foto="borsa"></figure><div class="corpo">
+      <div class="testa"><span class="num">8</span><div><h3>Piazza della Borsa</h3></div></div>
+      <p>Dietro piazza Unità. Il palazzo con il pronao a colonne è la Borsa Vecchia, del 1806; accanto il Tergesteo, con la galleria coperta a croce del 1842 dove si trattavano gli affari.</p></div></article>
+  </div>
+
+  <div class="giro gruppo" id="giro-colle">
+    <h3>2. Cittavecchia e il colle di San Giusto</h3>
+    <p class="dati">Sabato mattina · 2 km, salita e discesa · 2 ore e mezza con le visite</p>
+    <p>La Trieste romana e medievale. Si sale subito in cima e si scende a piedi, così le soste sono tutte in discesa.</p>
+    <div class="mappa" data-percorso="1" data-carta="centro"></div>
+    <p class="didascalia">La linea tratteggiata unisce le tappe nell'ordine di visita; non segue le strade.</p>
+
+    <article data-lat="45.64690" data-lng="13.77418" class="tappa breve" data-q="Castello di San Giusto, Trieste"><div class="corpo">
+      <div class="testa"><span class="num">1</span><div><h3>Castello di San Giusto <span class="stelle">★</span></h3></div></div>
+      <p>Il giro dei bastioni, con la vista sulla città e sul golfo. Apre alle 10.</p></div></article>
+    <article data-lat="45.64660" data-lng="13.77320" class="tappa breve" data-q="Foro romano di San Giusto, Trieste"><figure class="foto" data-foto="foro"></figure><div class="corpo">
+      <div class="testa"><span class="num">2</span><div><h3>Foro romano e Monumento ai Caduti</h3></div></div>
+      <p>Tra il castello e la cattedrale, le colonne rialzate della basilica civile romana, del II secolo. Poco oltre il monumento ai Caduti di Attilio Selva (1935) e il parco della Rimembranza.</p></div></article>
+    <article data-lat="45.64654" data-lng="13.77250" class="tappa breve" data-q="Cattedrale di San Giusto, Trieste"><div class="corpo">
+      <div class="testa"><span class="num">3</span><div><h3>Cattedrale di San Giusto <span class="stelle">★★</span></h3></div></div>
+      <p>Due chiese unite in una nel Trecento. Da vedere i mosaici delle absidi laterali e il rosone.</p></div></article>
+    <article data-lat="45.64774" data-lng="13.76876" class="tappa breve" data-q="Arco di Riccardo, Trieste"><figure class="foto" data-foto="arco"></figure><div class="corpo">
+      <div class="testa"><span class="num">4</span><div><h3>Arco di Riccardo</h3></div></div>
+      <p>Si scende per via della Cattedrale. L'arco è una porta delle mura romane del I secolo avanti Cristo, alta poco più di sette metri, rimasta incastrata tra le case.</p></div></article>
+    <article data-lat="45.64825" data-lng="13.76898" class="tappa breve" data-q="Basilica di San Silvestro, Trieste"><figure class="foto" data-foto="silvestro"></figure><div class="corpo">
+      <div class="testa"><span class="num">5</span><div><h3>San Silvestro e Santa Maria Maggiore</h3></div></div>
+      <p>Una accanto all'altra. San Silvestro, romanica, del XII secolo, è la chiesa più antica della città e oggi è il tempio valdese. Santa Maria Maggiore è la grande chiesa barocca dei gesuiti, del Seicento, in cima a una scalinata.</p></div></article>
+    <article data-lat="45.64921" data-lng="13.77167" class="tappa breve" data-q="Teatro Romano, Trieste"><div class="corpo">
+      <div class="testa"><span class="num">6</span><div><h3>Teatro Romano <span class="stelle">★</span></h3></div></div>
+      <p>Ai piedi del colle. Costruito tra il I e il II secolo, sepolto per secoli sotto le case e riportato alla luce nel 1938. Si vede bene dalla strada.</p></div></article>
+    <article data-lat="45.65010" data-lng="13.76770" class="tappa breve" data-q="Piazza Unità d'Italia, Trieste"><div class="corpo">
+      <div class="testa"><span class="num">7</span><div><h3>Piazza Unità d'Italia</h3></div></div>
+      <p>Cinque minuti in piano e si è di nuovo in piazza, questa volta di giorno, a due passi dal pranzo.</p></div></article>
+  </div>
+
+  <div class="giro gruppo" id="giro-scrittori">
+    <h3>3. Gli scrittori e i caffè</h3>
+    <p class="dati">Domenica mattina · 1,5 km in piano · 1 ora, più le soste</p>
+    <p>Svevo, Saba e Joyce hanno vissuto negli stessi isolati e frequentato gli stessi caffè. Il percorso parte dalla sinagoga e torna verso il mare.</p>
+    <div class="mappa" data-percorso="1" data-carta="centro"></div>
+    <p class="didascalia">La linea tratteggiata unisce le tappe nell'ordine di visita; non segue le strade.</p>
+
+    <article data-lat="45.65324" data-lng="13.78014" class="tappa breve" data-q="Sinagoga di Trieste"><div class="corpo">
+      <div class="testa"><span class="num">1</span><div><h3>Sinagoga <span class="stelle">★★</span></h3></div></div>
+      <p>La visita guidata della domenica, alle 10:00 o alle 11:30.</p></div></article>
+    <article data-lat="45.65282" data-lng="13.78028" class="tappa breve" data-q="Caffè San Marco, Trieste"><figure class="foto" data-foto="sanmarco"></figure><div class="corpo">
+      <div class="testa"><span class="num">2</span><div><h3>Caffè San Marco</h3></div></div>
+      <p>A cento metri dalla sinagoga. Se non ci siete stati sabato sera, è il momento.</p></div></article>
+    <article data-lat="45.65166" data-lng="13.77901" class="tappa breve" data-q="Viale XX Settembre, Trieste"><div class="corpo">
+      <div class="testa"><span class="num">3</span><div><h3>Viale XX Settembre</h3></div></div>
+      <p>I triestini lo chiamano "l'Acquedotto", perché sotto correva quello teresiano. È il viale alberato pedonale del passeggio, con teatri, gelaterie e caffè.</p></div></article>
+    <article data-lat="45.65037" data-lng="13.77323" class="tappa breve" data-q="Libreria Antiquaria Umberto Saba, Trieste"><figure class="foto" data-foto="saba"></figure><div class="corpo">
+      <div class="testa"><span class="num">4</span><div><h3>La libreria di Saba</h3></div></div>
+      <p>In via San Nicolò. Umberto Saba la comprò nel 1919 e ci lavorò per tutta la vita. Poco lontano, all'angolo con via Dante, c'è la sua statua in bronzo, con cappello e bastone.</p></div></article>
+    <article data-lat="45.65219" data-lng="13.77220" class="tappa breve" data-q="Statua di James Joyce, Ponte Rosso, Trieste"><figure class="foto" data-foto="joyce"></figure><div class="corpo">
+      <div class="testa"><span class="num">5</span><div><h3>Joyce sul Ponte Rosso</h3></div></div>
+      <p>A Trieste Joyce insegnò inglese, scrisse buona parte dei "Dubliners" e cominciò l'"Ulisse". Tra i suoi allievi c'era Italo Svevo, che lui incoraggiò a pubblicare.</p></div></article>
+    <article data-lat="45.65132" data-lng="13.76914" class="tappa breve" data-q="Caffè Tommaseo, Trieste"><figure class="foto" data-foto="tommaseo"></figure><div class="corpo">
+      <div class="testa"><span class="num">6</span><div><h3>Caffè Tommaseo</h3></div></div>
+      <p>Sulle Rive, aperto nel 1830: stucchi bianchi, specchi e tavolini di marmo. L'ultimo "capo in b" prima di ripartire.</p></div></article>
+  </div>
+</section>
+
+<section id="fuori" class="gruppo">
+  <p class="capitolo">A vostra scelta</p>
+  <h2>Fuori programma</h2>
+  <p class="sommario">Tre visite che non sono nel giro ma possono prendere il posto di una mezza giornata.</p>
+
+  <div class="mappa" data-carta="golfo"></div>
+  <p class="didascalia">Carta d'insieme.</p>
+
+  <article data-lat="45.70992" data-lng="13.76457" class="tappa" data-q="Grotta Gigante, Sgonico"><figure class="foto" data-foto="grotta"></figure>
+    <div class="corpo">
+      <div class="testa"><span class="num">1</span><div><h3>Grotta Gigante <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">Sul Carso · 1 ora di visita, mezza giornata in tutto</p></div></div>
+      <p>Una sola sala alta 98,5 metri, lunga 167 e larga 76: dal 1995 è nel Guinness dei primati come la più grande caverna turistica del mondo. Si scende con cinquecento gradini lungo la parete, si attraversa il fondo tra stalagmiti alte fino a dodici metri e si risale con altri cinquecento dalla parte opposta. Dentro ci sono 11 gradi tutto l'anno.</p>
+      <p>Da valutare voi: i mille gradini sono impegnativi e la visita porta via una mattina. Il momento possibile è domenica alle 10, al posto della sinagoga; la grotta è vicina all'autostrada, ma in quel caso si rinuncia alla Risiera oppure la si anticipa.</p>
+      <dl class="scheda">
+        <div><dt>Visite</dt><dd>Solo guidate, alle 10, 11, 12, 14, 15 e 16, da martedì a domenica. Chiusa il 1° gennaio. Prenotazione obbligatoria</dd></div>
+        <div><dt>Indirizzo</dt><dd>Borgo Grotta Gigante 42/A, Sgonico, 25 minuti di auto dal centro</dd></div>
+        <div><dt>Contatti</dt><dd><a href="https://www.grottagigante.it">grottagigante.it</a> · <a href="tel:+39040327312">040 327312</a></dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <article data-lat="45.64718" data-lng="13.76342" class="tappa" data-q="Museo Revoltella, via Diaz 27, Trieste"><figure class="foto" data-foto="revoltella"></figure>
+    <div class="corpo">
+      <div class="testa"><span class="num">2</span><div><h3>Museo Revoltella <span class="stelle" title="merita una sosta">★</span></h3><p class="ora">In centro · 1 ora e mezza</p></div></div>
+      <p>Il palazzo del barone Pasquale Revoltella, uno dei finanziatori del canale di Suez, con gli arredi di metà Ottocento, e accanto la galleria d'arte moderna sistemata da Carlo Scarpa. È la visita giusta con la pioggia o con la bora.</p>
+      <dl class="scheda">
+        <div><dt>Orario</dt><dd>10:00–19:00, ultimo ingresso alle 18. Chiuso il martedì e il 1° gennaio</dd></div>
+        <div><dt>Gratis</dt><dd>Domenica 3 gennaio, prima domenica del mese</dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <article class="tappa" data-lat="45.6668" data-lng="13.7570" data-nomappa="1" data-q="Immaginario Scientifico, Magazzino 26, Porto Vecchio, Trieste">
+    <div class="corpo">
+      <div class="testa"><span class="num">3</span><div><h3>Immaginario Scientifico</h3><p class="ora">Porto Vecchio · 1 ora e mezza</p></div></div>
+      <p>Un museo della scienza con esperimenti da fare, al Magazzino 26 del Porto Vecchio, il grande scalo asburgico in corso di recupero. Pensato per i ragazzi.</p>
+      <dl class="scheda">
+        <div><dt>Orario</dt><dd>Da verificare per il fine settimana</dd></div>
+      </dl>
+    </div>
+  </article>
+</section>
+
+<section id="tavola">
+  <p class="capitolo">Mangiare e bere</p>
+  <h2>A tavola</h2>
+  <p class="sommario">Bollito, minestre di confine e un modo tutto triestino di ordinare il caffè.</p>
+
+  <h4>Piatti</h4>
+  <dl class="glossario">
+    <div><dt>Caldaia</dt><dd>Il bollito del buffet: porzina (coppa di maiale), cotechino, lingua, pancetta, tagliati al momento e serviti con senape e kren, la radice di rafano grattugiata.</dd></div>
+    <div><dt>Jota</dt><dd>Minestra di fagioli, crauti e patate. È il piatto di casa dell'inverno.</dd></div>
+    <div><dt>Gnocchi di susine</dt><dd>Gnocchi di patate ripieni di una prugna, conditi con burro, pangrattato e cannella. Si mangiano come primo.</dd></div>
+    <div><dt>Presnitz e putizza</dt><dd>I dolci delle feste: due rotoli di pasta ripieni di noci, uvetta e frutta secca. Si comprano in pasticceria e reggono il viaggio di ritorno.</dd></div>
+  </dl>
+
+  <div class="coppia"><figure class="foto" data-foto="jota"></figure><figure class="foto" data-foto="presnitz"></figure></div>
+
+  <h4>Il caffè, in triestino</h4>
+  <dl class="glossario">
+    <div><dt>Nero</dt><dd>Espresso in tazzina.</dd></div>
+    <div><dt>Capo</dt><dd>Espresso macchiato.</dd></div>
+    <div><dt>Capo in b</dt><dd>Macchiato servito nel bicchiere di vetro.</dd></div>
+    <div><dt>Caffelatte</dt><dd>Quello che altrove si chiama cappuccino.</dd></div>
+  </dl>
+
+  <figure class="foto apertura" data-foto="specchi"></figure>
+
+  <h4>L'osmiza</h4>
+  <p>Sul Carso i contadini possono vendere in casa, per alcune settimane l'anno, il vino e i prodotti propri: salumi, formaggio, uova sode, pane. Le aperture vanno a rotazione e sono segnalate lungo la strada da una frasca appesa a un palo. L'elenco di quelle aperte giorno per giorno è su <a href="https://www.osmize.com">osmize.com</a>.</p>
+</section>
+
+<section id="muoversi">
+  <p class="capitolo">Trasporti</p>
+  <h2>Come muoversi</h2>
+  <p class="sommario">A piedi in centro, in tram a Opicina, in auto il primo e l'ultimo giorno.</p>
+
+  <div class="collegamenti">
+    <a target="_blank" rel="noopener" href="https://www.triestetrasporti.it/sites/default/files/attachments/orari_linea_2_tram.pdf">Tram di Opicina, orario<small>Linea 2, piazza Dalmazia – Opicina: una corsa ogni 28 minuti</small></a>
+    <a target="_blank" rel="noopener" href="https://www.triestetrasporti.it">Trieste Trasporti<small>Avvisi sul servizio: qui si vede se il tram è fermo</small></a>
+    <a target="_blank" rel="noopener" href="https://tplfvg.it">TPL FVG<small>Autobus urbani, biglietti e calcolo del percorso</small></a>
+    <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Colorno%2C+Parma&amp;destination=Castello+di+Miramare%2C+Trieste&amp;travelmode=driving">Andata in auto<small>Da Colorno al Castello di Miramare, con Google Maps</small></a>
+    <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Risiera+di+San+Sabba%2C+Trieste&amp;destination=Colorno%2C+Parma&amp;travelmode=driving">Ritorno in auto<small>Dalla Risiera di San Sabba a Colorno, con Google Maps</small></a>
+  </div>
+  <p style="font-size:15px">In centro l'auto resta ferma: molte strade sono pedonali o a traffico limitato e i parcheggi sono a pagamento. Per il parcheggio più comodo chiedere a chi vi ospita.</p>
+</section>
+
+<section id="pratica">
+  <p class="capitolo">Informazioni</p>
+  <h2>Orari e verifiche</h2>
+  <p class="sommario">Controllati il 29 dicembre 2026 sulle pagine indicate in fondo.</p>
+
+  <div class="orari"><table>
+    <thead><tr><th>Luogo</th><th>Ven 1</th><th>Sab 2</th><th>Dom 3</th></tr></thead>
+    <tbody>
+      <tr><td>Castello di Miramare</td><td>10–18</td><td>9–19</td><td>9–19 gratis</td></tr>
+      <tr><td>Parco di Miramare</td><td>8–16</td><td>8–16</td><td>8–16</td></tr>
+      <tr><td>Castello di S. Giusto</td><td>chiuso</td><td>10–17</td><td>10–17 gratis</td></tr>
+      <tr><td>Tram di Opicina</td><td colspan="3">ogni 28 minuti, ultima discesa 20:04</td></tr>
+      <tr><td>Sinagoga</td><td>chiusa</td><td>chiusa</td><td>10:00 e 11:30</td></tr>
+      <tr><td>Risiera di S. Sabba</td><td>chiusa</td><td>9–17</td><td>9–17</td></tr>
+      <tr><td>Museo Revoltella</td><td>chiuso</td><td>10–19</td><td>10–19 gratis</td></tr>
+      <tr><td>Grotta Gigante</td><td>chiusa</td><td colspan="2">visite 10, 11, 12, 14, 15, 16</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4>Da ricontrollare</h4>
+  <ul class="lista">
+    <li><label><input type="checkbox" data-k="v-tram"><span>Tram di Opicina in servizio sabato 2, la mattina stessa, sul sito di Trieste Trasporti.</span></label></li>
+    <li><label><input type="checkbox" data-k="v-sinagoga"><span>Visite della sinagoga confermate per domenica 3: l'orario pubblicato esclude le festività, e il calendario delle chiusure 2027 non è stato visto.</span></label></li>
+    <li><label><input type="checkbox" data-k="v-risiera"><span>Risiera chiusa il 1° gennaio: il dato viene dagli avvisi degli anni scorsi.</span></label></li>
+    <li><label><input type="checkbox" data-k="v-locali"><span>Apertura del 1° gennaio di buffet e caffè storici: i siti danno l'orario normale ma non dicono nulla delle festività.</span></label></li>
+    <li><label><input type="checkbox" data-k="v-revoltella"><span>Sale del Revoltella effettivamente visitabili: nel 2025 era aperta solo la parte del palazzo baronale.</span></label></li>
+    <li><label><input type="checkbox" data-k="v-strada"><span>Uscita di Sistiana e Costiera aperta, con il navigatore, il giorno della partenza.</span></label></li>
+  </ul>
+
+  <h4>Fonti degli orari</h4>
+  <p style="font-size:15px">
+    <a href="https://primafriuli.it/miramare-aquileia-orari-capodanno-musei-gratis-3-gennaio-2027">Miramare, 1° e 3 gennaio</a> ·
+    <a href="https://castellodisangiustotrieste.it/">Castello di San Giusto</a> ·
+    <a href="https://museorevoltella.it/">Museo Revoltella</a> ·
+    <a href="https://www.discover-trieste.it/vivi/arte-e-cultura/trieste-multireligiosa/sinagoga-tempio-israelitico">Sinagoga</a> ·
+    <a href="https://www.discover-trieste.it/discover/welcome-to-trieste/we-are-trieste/tram-di-opicina">Tram di Opicina</a> ·
+    <a href="https://www.il-meridiano.it/notizie/cronaca/29817-trieste-trasporti-tram-di-opicina-servizio-regolare-dal-26-dicembre-412167.html">Tram, ripresa del 26 dicembre</a> ·
+    <a href="https://www.italia.it/it/friuli-venezia-giulia/trieste/musei/risiera-di-san-sabba">Risiera di San Sabba</a> ·
+    <a href="https://risierasansabba.it/variazioni-di-orario-durante-le-festivita/">Risiera, festività</a> ·
+    <a href="https://explorerfvg.com/luoghi/grotte/grotta-gigante/">Grotta Gigante</a> ·
+    <a href="https://www.buffetdapepi1897.it/contatti">Buffet da Pepi</a>
+  </p>
+
+  <div class="riquadro">
+    <p><b>Sul telefono.</b> Per tenere la guida nella schermata Home: su iPhone, in Safari, tasto Condividi e poi "Aggiungi alla schermata Home"; su Android, in Chrome, menu con i tre puntini e poi "Aggiungi a schermata Home" o "Installa app". Dopo la prima apertura i testi si leggono anche senza rete; mappe e foto restano disponibili per le parti già viste.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="pagina">
+    <p>Fotografie da Wikimedia Commons, con autore e licenza indicati sotto ciascuna immagine e nell'elenco dei crediti. Mappe: dati © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> e contributori. Guida preparata il 30 dicembre 2026.</p>
+  </div>
+</footer>
+
+<script src="vendor/leaflet.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var MAPS = "https://www.google.com/maps/";
+  var tappe = document.querySelectorAll(".tappa");
+  var mappeFatte = [];
+  var alloggio = null;
+  var ARTEFATTO = !!document.getElementById("modo-artefatto");
+  var STAMPA = !!document.getElementById("modo-stampa");
+  /* Carte OpenStreetMap salvate come immagini: z = zoom, x0 e y0 = prima piastrella, w e h = pixel */
+  var CARTE = {
+    centro: { file: "mappe/centro.jpg", z: 17, x0: 70546, y0: 46810, w: 2304, h: 1536 },
+    golfo: { file: "mappe/golfo.jpg", z: 13, x0: 4407, y0: 2923, w: 1024, h: 1280 },
+    opicina: { file: "mappe/opicina.jpg", z: 15, x0: 17636, y0: 11694, w: 1280, h: 1792 },
+    miramare: { file: "mappe/miramare.jpg", z: 16, x0: 35262, y0: 23391, w: 1024, h: 1024 }
+  };
+
+  function ognuno(lista, fn) { Array.prototype.forEach.call(lista, fn); }
+  function leggi(chiave) {
+    try { return window.localStorage.getItem(chiave); } catch (e) { return null; }
+  }
+  function scrivi(chiave, valore) {
+    try {
+      if (valore === null) { window.localStorage.removeItem(chiave); } else { window.localStorage.setItem(chiave, valore); }
+    } catch (e) { /* senza memoria si prosegue */ }
+  }
+  function titoloDi(t) { return t.querySelector("h3").childNodes[0].textContent.trim(); }
+  function creaLink(testo, classe, href) {
+    var a = document.createElement("a");
+    a.className = classe;
+    a.textContent = testo;
+    a.href = href;
+    a.target = "_blank";
+    a.rel = "noopener";
+    return a;
+  }
+
+  /* Menu a scomparsa */
+  var apri = document.getElementById("apri-menu");
+  function menu(aperto) {
+    document.body.classList.toggle("menu-aperto", aperto);
+    apri.setAttribute("aria-expanded", aperto ? "true" : "false");
+  }
+  apri.addEventListener("click", function () { menu(!document.body.classList.contains("menu-aperto")); });
+  document.getElementById("chiudi-menu").addEventListener("click", function () { menu(false); });
+  document.getElementById("velo").addEventListener("click", function () { menu(false); });
+  ognuno(document.querySelectorAll(".cassetto a"), function (a) { a.addEventListener("click", function () { menu(false); }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { menu(false); } });
+
+  /* Tasto "Oggi": compare solo nei tre giorni del viaggio */
+  (function () {
+    var ora = new Date();
+    var giorni = { 1: "ven", 2: "sab", 3: "dom" };
+    if (ora.getFullYear() === 2027 && ora.getMonth() === 0 && giorni[ora.getDate()]) {
+      var tasto = document.getElementById("oggi");
+      tasto.hidden = false;
+      tasto.addEventListener("click", function () { document.getElementById(giorni[ora.getDate()]).scrollIntoView(); });
+    }
+  })();
+
+  /* Tasti di navigazione di ogni tappa */
+  ognuno(tappe, function (t) {
+    var q = t.getAttribute("data-q");
+    if (!q) { return; }
+    var riga = t.querySelector(".azioni");
+    if (!riga) {
+      riga = document.createElement("div");
+      riga.className = "azioni";
+      t.querySelector(".corpo").appendChild(riga);
+    }
+    riga.insertBefore(creaLink("Portami qui", "tasto", MAPS + "dir/?api=1&destination=" + encodeURIComponent(q)), riga.firstChild);
+    var daCasa = creaLink("Dall'alloggio", "tasto chiaro da-casa", "#");
+    daCasa.hidden = true;
+    daCasa.setAttribute("data-dest", q);
+    riga.appendChild(daCasa);
+  });
+
+  /* Ogni passeggiata si apre intera in Google Maps */
+  ognuno(document.querySelectorAll(".giro"), function (g) {
+    var nomi = [];
+    ognuno(g.querySelectorAll(".tappa"), function (t) { nomi.push(t.getAttribute("data-q")); });
+    if (nomi.length < 2) { return; }
+    var href = MAPS + "dir/?api=1&travelmode=walking&origin=" + encodeURIComponent(nomi[0]) +
+      "&destination=" + encodeURIComponent(nomi[nomi.length - 1]);
+    if (nomi.length > 2) { href += "&waypoints=" + encodeURIComponent(nomi.slice(1, -1).join("|")); }
+    var tasto = creaLink("Apri tutto il percorso in Google Maps", "tasto rosso largo", href);
+    g.insertBefore(tasto, g.querySelector(".mappa"));
+  });
+
+  /* Orari modificabili: ogni tappa dei tre giorni */
+  ognuno(document.querySelectorAll("#ven .tappa, #sab .tappa, #dom .tappa"), function (t) {
+    var riga = t.querySelector(".ora");
+    if (!riga) { return; }
+    var codice = t.closest("section").id + "-" + t.querySelector(".num").textContent;
+    var chiave = "trieste-ora-" + codice;
+    var originale = riga.textContent;
+    function applica(valore) {
+      riga.textContent = valore ? valore + " (modificato)" : originale;
+      riga.classList.toggle("modificata", !!valore);
+    }
+    applica(leggi(chiave));
+    var apri = document.createElement("button");
+    apri.type = "button";
+    apri.className = "cambia-ora";
+    apri.textContent = "Cambia orario";
+    var editor = document.createElement("div");
+    editor.className = "editor-ora";
+    editor.hidden = true;
+    var campoOra = document.createElement("input");
+    campoOra.type = "text";
+    campoOra.id = "ora-" + codice;
+    campoOra.setAttribute("aria-label", "Nuovo orario per " + titoloDi(t));
+    campoOra.placeholder = "Per esempio: 15:30, oppure Dom 3 alle 10";
+    var salva = document.createElement("button");
+    salva.type = "button";
+    salva.className = "tasto";
+    salva.textContent = "Salva";
+    var ripristina = document.createElement("button");
+    ripristina.type = "button";
+    ripristina.className = "tasto chiaro";
+    ripristina.textContent = "Ripristina";
+    editor.appendChild(campoOra);
+    editor.appendChild(salva);
+    editor.appendChild(ripristina);
+    riga.parentNode.appendChild(apri);
+    riga.parentNode.appendChild(editor);
+    function conferma() {
+      var valore = campoOra.value.replace(/\s+/g, " ").trim();
+      scrivi(chiave, valore || null);
+      applica(valore);
+      editor.hidden = true;
+    }
+    apri.addEventListener("click", function () {
+      editor.hidden = !editor.hidden;
+      if (!editor.hidden) { campoOra.value = leggi(chiave) || ""; campoOra.focus(); }
+    });
+    salva.addEventListener("click", conferma);
+    campoOra.addEventListener("keydown", function (e) { if (e.key === "Enter") { conferma(); } });
+    ripristina.addEventListener("click", function () { scrivi(chiave, null); applica(""); campoOra.value = ""; editor.hidden = true; });
+  });
+
+  /* Note, riepilogo delle modifiche e stampa */
+  (function () {
+    var campoNote = document.getElementById("note-campo");
+    var esitoR = document.getElementById("riepilogo-esito");
+    var testoR = document.getElementById("riepilogo-testo");
+    var wa = document.getElementById("riepilogo-whatsapp");
+    var nomiGiorni = { ven: "Ven 1", sab: "Sab 2", dom: "Dom 3" };
+    campoNote.value = leggi("trieste-note") || "";
+    function riepilogo() {
+      var righe = ["Trieste 1-3 gennaio 2027: modifiche alla guida", ""];
+      righe.push("Alloggio: " + (alloggio ? alloggio.testo : "non indicato"));
+      var cambi = [];
+      ognuno(document.querySelectorAll("#ven .tappa, #sab .tappa, #dom .tappa"), function (t) {
+        var sez = t.closest("section").id;
+        var valore = leggi("trieste-ora-" + sez + "-" + t.querySelector(".num").textContent);
+        if (valore) { cambi.push("- " + nomiGiorni[sez] + ", " + titoloDi(t) + ": " + valore); }
+      });
+      righe.push("", "Orari cambiati:");
+      righe = righe.concat(cambi.length ? cambi : ["- nessuno"]);
+      righe.push("", "Note:", campoNote.value.trim() || "nessuna");
+      return righe.join("\n");
+    }
+    function aggiornaWa() { wa.href = "https://wa.me/?text=" + encodeURIComponent(riepilogo()); }
+    campoNote.addEventListener("input", function () { scrivi("trieste-note", campoNote.value || null); });
+    wa.addEventListener("click", aggiornaWa);
+    wa.addEventListener("touchstart", aggiornaWa, { passive: true });
+    wa.addEventListener("mouseenter", aggiornaWa);
+    document.getElementById("riepilogo-copia").addEventListener("click", function () {
+      var testo = riepilogo();
+      function aMano() {
+        testoR.hidden = false;
+        testoR.value = testo;
+        testoR.focus();
+        testoR.select();
+        esitoR.textContent = "Riepilogo pronto qui sotto: selezionarlo e copiarlo.";
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(testo).then(function () { esitoR.textContent = "Riepilogo copiato: si incolla in un messaggio."; }).catch(aMano);
+      } else { aMano(); }
+    });
+    if (ARTEFATTO) { document.getElementById("stampa").hidden = true; }
+    if (STAMPA) {
+      var foglio = document.createElement("p");
+      foglio.className = "note-stampa";
+      foglio.textContent = campoNote.value.trim() ? "Note: " + campoNote.value.trim() : "Note:";
+      campoNote.parentNode.insertBefore(foglio, campoNote);
+      var riga = document.createElement("p");
+      riga.className = "note-stampa";
+      var casaSalvata = null;
+      try { casaSalvata = JSON.parse(leggi("trieste-alloggio-v1") || "null"); } catch (e) { casaSalvata = null; }
+      riga.textContent = "Alloggio: " + (casaSalvata && casaSalvata.testo ? casaSalvata.testo : "");
+      document.getElementById("alloggio").appendChild(riga);
+      var tastoStampa = document.getElementById("stampa-ora");
+      if (tastoStampa) { tastoStampa.addEventListener("click", function () { window.print(); }); }
+    }
+    aggiornaWa();
+  })();
+
+  /* Liste con le spunte */
+  ognuno(document.querySelectorAll(".lista input[type=checkbox]"), function (c) {
+    var chiave = "trieste-spunta-" + c.getAttribute("data-k");
+    c.checked = leggi(chiave) === "1";
+    c.addEventListener("change", function () { scrivi(chiave, c.checked ? "1" : "0"); });
+  });
+
+  /* Mappe: una per gruppo di tappe, create quando entrano nello schermo */
+  function segnoCasa(mappa) {
+    if (mappa._casa) { mappa.removeLayer(mappa._casa); mappa._casa = null; }
+    if (!alloggio || typeof alloggio.lat !== "number") { return; }
+    var icona = L.divIcon({ className: "", html: "<div class=\"segnaposto casa\">A</div>", iconSize: [28, 28], iconAnchor: [14, 14] });
+    mappa._casa = L.marker([alloggio.lat, alloggio.lng], { icon: icona, title: "Alloggio" }).addTo(mappa);
+    mappa._casa.bindPopup(document.createTextNode("Alloggio: " + alloggio.testo));
+  }
+  /* Carta statica con le tappe numerate: usata in stampa, nell'artefatto e quando manca la rete */
+  function cartaStatica(contenitore) {
+    var carta = CARTE[contenitore.getAttribute("data-carta") || "golfo"];
+    var gruppo = contenitore.closest(".gruppo");
+    var punti = [];
+    var n = Math.pow(2, carta.z);
+    ognuno(gruppo.querySelectorAll(".tappa"), function (t) {
+      if (t.getAttribute("data-nomappa") || !t.getAttribute("data-lat")) { return; }
+      var lat = parseFloat(t.getAttribute("data-lat")) * Math.PI / 180;
+      var lng = parseFloat(t.getAttribute("data-lng"));
+      var px = ((lng + 180) / 360 * n - carta.x0) * 256;
+      var py = ((1 - Math.log(Math.tan(lat) + 1 / Math.cos(lat)) / Math.PI) / 2 * n - carta.y0) * 256;
+      if (px < 0 || py < 0 || px > carta.w || py > carta.h) { return; }
+      punti.push({ x: px, y: py, n: t.querySelector(".num").textContent, el: t });
+    });
+    if (!punti.length) { contenitore.hidden = true; return; }
+    var cw = contenitore.clientWidth || 360, ch = contenitore.clientHeight || 320;
+    var xs = punti.map(function (p) { return p.x; }), ys = punti.map(function (p) { return p.y; });
+    var minX = Math.min.apply(null, xs), maxX = Math.max.apply(null, xs), minY = Math.min.apply(null, ys), maxY = Math.max.apply(null, ys);
+    var scala = Math.min((cw - 70) / Math.max(maxX - minX, 1), (ch - 70) / Math.max(maxY - minY, 1), 1.3);
+    scala = Math.max(scala, cw / carta.w, ch / carta.h);
+    var tx = cw / 2 - (minX + maxX) / 2 * scala, ty = ch / 2 - (minY + maxY) / 2 * scala;
+    tx = Math.min(0, Math.max(cw - carta.w * scala, tx));
+    ty = Math.min(0, Math.max(ch - carta.h * scala, ty));
+    var img = document.createElement("img");
+    img.className = "carta";
+    img.alt = "Carta con le tappe numerate";
+    img.src = carta.file;
+    img.style.width = (carta.w * scala) + "px";
+    img.style.left = tx + "px";
+    img.style.top = ty + "px";
+    contenitore.appendChild(img);
+    if (contenitore.getAttribute("data-percorso") && punti.length > 1) {
+      var NS = "http://www.w3.org/2000/svg";
+      var svg = document.createElementNS(NS, "svg");
+      var linea = document.createElementNS(NS, "polyline");
+      linea.setAttribute("points", punti.map(function (p) { return (p.x * scala + tx).toFixed(1) + "," + (p.y * scala + ty).toFixed(1); }).join(" "));
+      linea.setAttribute("fill", "none");
+      linea.setAttribute("stroke", "#a3241c");
+      linea.setAttribute("stroke-width", "3");
+      linea.setAttribute("stroke-dasharray", "6 7");
+      svg.appendChild(linea);
+      contenitore.appendChild(svg);
+    }
+    punti.forEach(function (p) {
+      var segno = document.createElement("div");
+      segno.className = "segnaposto";
+      segno.textContent = p.n;
+      segno.style.left = (p.x * scala + tx) + "px";
+      segno.style.top = (p.y * scala + ty) + "px";
+      segno.addEventListener("click", function () { p.el.scrollIntoView({ behavior: "smooth", block: "center" }); });
+      contenitore.appendChild(segno);
+    });
+    var osm = document.createElement("span");
+    osm.className = "osm";
+    osm.textContent = "\u00a9 OpenStreetMap";
+    contenitore.appendChild(osm);
+    contenitore.classList.add("statica");
+  }
+  function creaMappa(contenitore) {
+    if (contenitore.getAttribute("data-fatta")) { return; }
+    contenitore.setAttribute("data-fatta", "1");
+    if (ARTEFATTO || STAMPA || !window.L) { cartaStatica(contenitore); return; }
+    var gruppo = contenitore.closest(".gruppo");
+    var punti = [];
+    var mappa = L.map(contenitore, { scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false });
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
+    }).addTo(mappa);
+    ognuno(gruppo.querySelectorAll(".tappa"), function (t) {
+      if (t.getAttribute("data-nomappa") || !t.getAttribute("data-lat")) { return; }
+      var lat = parseFloat(t.getAttribute("data-lat"));
+      var lng = parseFloat(t.getAttribute("data-lng"));
+      var numero = t.querySelector(".num").textContent;
+      var icona = L.divIcon({ className: "", html: "<div class=\"segnaposto\">" + numero + "</div>", iconSize: [28, 28], iconAnchor: [14, 14] });
+      var segno = L.marker([lat, lng], { icon: icona, title: titoloDi(t) }).addTo(mappa);
+      segno.bindPopup(document.createTextNode(numero + ". " + titoloDi(t)));
+      segno.on("click", function () { t.scrollIntoView({ behavior: "smooth", block: "center" }); });
+      punti.push([lat, lng]);
+    });
+    if (contenitore.getAttribute("data-percorso") && punti.length > 1) {
+      L.polyline(punti, { color: "#a3241c", weight: 3, opacity: 0.85, dashArray: "6 8" }).addTo(mappa);
+    }
+    if (punti.length > 1) { mappa.fitBounds(punti, { padding: [34, 34], maxZoom: 16 }); }
+    else if (punti.length === 1) { mappa.setView(punti[0], 14); }
+    if (L.Browser.mobile) {
+      /* sul telefono la mappa si sposta con due dita, per non bloccare lo scorrimento della pagina */
+      contenitore.addEventListener("touchstart", function (e) {
+        if (e.touches.length > 1) { mappa.dragging.enable(); } else { mappa.dragging.disable(); }
+      }, { passive: true });
+    }
+    segnoCasa(mappa);
+    mappeFatte.push(mappa);
+  }
+  var mappe = document.querySelectorAll(".mappa");
+  if (STAMPA) {
+    ognuno(mappe, creaMappa);
+  } else if ("IntersectionObserver" in window) {
+    var vedetta = new IntersectionObserver(function (voci) {
+      voci.forEach(function (v) { if (v.isIntersecting) { creaMappa(v.target); vedetta.unobserve(v.target); } });
+    }, { rootMargin: "300px" });
+    ognuno(mappe, function (m) { vedetta.observe(m); });
+  } else {
+    ognuno(mappe, creaMappa);
+  }
+
+  /* Alloggio: punto fisso per la navigazione */
+  var CHIAVE_CASA = "trieste-alloggio-v1";
+  var campo = document.getElementById("alloggio-campo");
+  var esito = document.getElementById("alloggio-esito");
+  var casaRapida = document.getElementById("casa-rapida");
+
+  function linkGuidaConAlloggio() {
+    return window.location.origin + window.location.pathname + "?alloggio=" + encodeURIComponent(alloggio.testo);
+  }
+  function mostraAlloggio() {
+    var pieno = !!alloggio;
+    document.getElementById("alloggio-vuoto").hidden = pieno;
+    document.getElementById("alloggio-pieno").hidden = !pieno;
+    casaRapida.hidden = !pieno;
+    if (pieno) { casaRapida.href = MAPS + "dir/?api=1&destination=" + encodeURIComponent(alloggio.testo); }
+    ognuno(document.querySelectorAll(".da-casa"), function (a) {
+      a.hidden = !pieno;
+      if (pieno) {
+        a.href = MAPS + "dir/?api=1&origin=" + encodeURIComponent(alloggio.testo) + "&destination=" + encodeURIComponent(a.getAttribute("data-dest"));
+      }
+    });
+    if (pieno) {
+      document.getElementById("alloggio-testo").textContent = alloggio.testo;
+      document.getElementById("alloggio-vai").href = MAPS + "dir/?api=1&destination=" + encodeURIComponent(alloggio.testo);
+    }
+    mappeFatte.forEach(segnoCasa);
+  }
+  function cercaPosizione() {
+    if (ARTEFATTO || !window.fetch || !alloggio) { return; }
+    var cercato = alloggio.testo;
+    fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" + encodeURIComponent(cercato))
+      .then(function (r) { return r.json(); })
+      .then(function (esiti) {
+        if (!alloggio || alloggio.testo !== cercato) { return; }
+        if (esiti && esiti.length) {
+          alloggio.lat = parseFloat(esiti[0].lat);
+          alloggio.lng = parseFloat(esiti[0].lon);
+          scrivi(CHIAVE_CASA, JSON.stringify(alloggio));
+          esito.textContent = "Alloggio salvato e segnato sulle mappe con la lettera A.";
+          mappeFatte.forEach(segnoCasa);
+        } else {
+          esito.textContent = "Alloggio salvato. Sulle mappe non compare perché l'indirizzo non è stato riconosciuto: i tasti di navigazione funzionano lo stesso.";
+        }
+      })
+      .catch(function () {
+        esito.textContent = "Alloggio salvato. Senza rete non compare sulle mappe; i tasti di navigazione funzionano lo stesso.";
+      });
+  }
+  function salvaAlloggio(testo) {
+    testo = (testo || "").replace(/\s+/g, " ").trim();
+    if (!testo) { esito.textContent = "Scrivere l'indirizzo, per esempio: via Roma 10, Trieste."; return; }
+    if (!/trieste/i.test(testo)) { testo += ", Trieste"; }
+    alloggio = { testo: testo };
+    scrivi(CHIAVE_CASA, JSON.stringify(alloggio));
+    esito.textContent = "Alloggio salvato.";
+    mostraAlloggio();
+    cercaPosizione();
+  }
+  document.getElementById("alloggio-salva").addEventListener("click", function () { salvaAlloggio(campo.value); });
+  campo.addEventListener("keydown", function (e) { if (e.key === "Enter") { salvaAlloggio(campo.value); } });
+  document.getElementById("alloggio-cambia").addEventListener("click", function () {
+    campo.value = alloggio ? alloggio.testo : "";
+    alloggio = null;
+    scrivi(CHIAVE_CASA, null);
+    esito.textContent = "Scrivere il nuovo indirizzo e salvare.";
+    mostraAlloggio();
+    campo.focus();
+  });
+  document.getElementById("alloggio-condividi").addEventListener("click", function () {
+    var link = linkGuidaConAlloggio();
+    if (navigator.share) {
+      navigator.share({ title: "Trieste in tre giorni", text: "La guida di Trieste, con il nostro alloggio già impostato", url: link }).catch(function () { /* annullato */ });
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(function () { esito.textContent = "Link copiato: si può incollare in un messaggio."; })
+        .catch(function () { esito.textContent = link; });
+    } else {
+      esito.textContent = link;
+    }
+  });
+  if (ARTEFATTO) {
+    document.getElementById("alloggio-condividi").hidden = true;
+    esito.textContent = "L\u2019indirizzo resta salvato su questo telefono: ognuno lo imposta sul proprio.";
+  }
+  (function () {
+    var daLink = null;
+    try { daLink = new URLSearchParams(window.location.search).get("alloggio"); } catch (e) { daLink = null; }
+    if (daLink) { salvaAlloggio(daLink); return; }
+    try { alloggio = JSON.parse(leggi(CHIAVE_CASA) || "null"); } catch (e) { alloggio = null; }
+    if (alloggio && !alloggio.testo) { alloggio = null; }
+    mostraAlloggio();
+    if (alloggio && typeof alloggio.lat !== "number") { cercaPosizione(); }
+  })();
+
+  /* Uso senza rete */
+  if (!ARTEFATTO && !STAMPA && "serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () { /* non essenziale */ });
+    });
+  }
+})();
+</script>
+</body>
+</html>

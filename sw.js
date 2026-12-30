@@ -1,16 +1,53 @@
 /* Guida di Trieste: uso senza rete.
    I file della guida vengono salvati all'installazione; mappe e foto
    vengono salvate man mano che si vedono. */
-var VERSIONE = "trieste-v4";
+var VERSIONE = "trieste-v5";
 var BASE = [
   "./",
   "index.html",
+  "stampa.html",
   "manifest.webmanifest",
   "vendor/leaflet.js",
   "vendor/leaflet.css",
   "icons/icon-192.png",
   "icons/icon-512.png",
-  "icons/apple-touch-icon.png"
+  "icons/apple-touch-icon.png",
+  "fonts/source-sans-3-latin-400-normal.woff2",
+  "fonts/source-sans-3-latin-600-normal.woff2",
+  "fonts/source-sans-3-latin-700-normal.woff2",
+  "fonts/source-serif-4-latin-400-italic.woff2",
+  "fonts/source-serif-4-latin-400-normal.woff2",
+  "fonts/source-serif-4-latin-600-normal.woff2",
+  "fonts/source-serif-4-latin-700-normal.woff2",
+  "img/antonio.jpg",
+  "img/arco.jpg",
+  "img/borsa.jpg",
+  "img/canale.jpg",
+  "img/carciotti.jpg",
+  "img/castello.jpg",
+  "img/cattedrale.jpg",
+  "img/grotta.jpg",
+  "img/jota.jpg",
+  "img/miramare.jpg",
+  "img/molo.jpg",
+  "img/nicolo.jpg",
+  "img/panorama.jpg",
+  "img/presnitz.jpg",
+  "img/revoltella.jpg",
+  "img/risiera.jpg",
+  "img/rive.jpg",
+  "img/sanmarco.jpg",
+  "img/silvestro.jpg",
+  "img/sinagoga.jpg",
+  "img/specchi.jpg",
+  "img/spiridione.jpg",
+  "img/teatro.jpg",
+  "img/tram-funicolare.jpg",
+  "img/tram.jpg",
+  "img/unita-sera.jpg",
+  "img/unita.jpg",
+  "mappe/centro.jpg",
+  "mappe/golfo.jpg"
 ];
 
 self.addEventListener("install", function (evento) {
