@@ -16,7 +16,17 @@
   "locale": "foto/miramare.jpg"
  },
  "parco": {
-  "origine": null
+  "origine": "ricerca",
+  "file": "Im Park von Schloss Miramare bei Tiest 06.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Im_Park_von_Schloss_Miramare_bei_Tiest_06.jpg/1920px-Im_Park_von_Schloss_Miramare_bei_Tiest_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Im_Park_von_Schloss_Miramare_bei_Tiest_06.jpg",
+  "mime": "image/jpeg",
+  "w": 3913,
+  "h": 2673,
+  "autore": "JensKunstfreund",
+  "licenza": "CC BY-SA 4.0",
+  "licenza_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "locale": "foto/parco.jpg"
  },
  "unita": {
   "origine": "voce",
@@ -206,7 +216,17 @@
   "origine": null
  },
  "obelisco": {
-  "origine": null
+  "origine": "ricerca",
+  "file": "Opicina - Obelisco - panoramio.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Opicina_-_Obelisco_-_panoramio.jpg/1920px-Opicina_-_Obelisco_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Opicina_-_Obelisco_-_panoramio.jpg",
+  "mime": "image/jpeg",
+  "w": 2048,
+  "h": 1371,
+  "autore": "why 137",
+  "licenza": "CC BY 3.0",
+  "licenza_url": "https://creativecommons.org/licenses/by/3.0",
+  "locale": "foto/obelisco.jpg"
  },
  "sanmarco": {
   "origine": "voce",
@@ -347,14 +367,44 @@
   "locale": "foto/silvestro.jpg"
  },
  "joyce": {
-  "origine": null
+  "origine": "ricerca",
+  "file": "Kip Jamesa Joycea u Trstu - informativni pano.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Kip_Jamesa_Joycea_u_Trstu_-_informativni_pano.jpg/1920px-Kip_Jamesa_Joycea_u_Trstu_-_informativni_pano.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Kip_Jamesa_Joycea_u_Trstu_-_informativni_pano.jpg",
+  "mime": "image/jpeg",
+  "w": 3777,
+  "h": 5035,
+  "autore": "Silverije",
+  "licenza": "CC BY-SA 4.0",
+  "licenza_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "locale": "foto/joyce.jpg"
  },
  "saba": {
-  "origine": null
+  "origine": "ricerca",
+  "file": "Umberto Saba - panoramio.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Umberto_Saba_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Umberto_Saba_-_panoramio.jpg",
+  "mime": "image/jpeg",
+  "w": 1536,
+  "h": 2048,
+  "autore": "ucsendre",
+  "licenza": "CC BY-SA 3.0",
+  "licenza_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "locale": "foto/saba.jpg"
  },
  "tommaseo": {
-  "origine": null,
-  "voce": "https://it.wikipedia.org/wiki/Caff%C3%A8_Tommaseo"
+  "origine": "ricerca",
+  "voce": "https://it.wikipedia.org/wiki/Caff%C3%A8_Tommaseo",
+  "file": "San Nicolo dei Greci Trieste.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/San_Nicolo_dei_Greci_Trieste.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "pagina": "https://commons.wikimedia.org/wiki/File:San_Nicolo_dei_Greci_Trieste.jpg",
+  "mime": "image/jpeg",
+  "w": 1888,
+  "h": 1327,
+  "autore": "Triestino",
+  "licenza": "Public domain",
+  "licenza_url": "",
+  "locale": "foto/tommaseo.jpg"
  },
  "specchi": {
   "origine": "voce",
@@ -399,8 +449,18 @@
   "locale": "foto/presnitz.jpg"
  },
  "bora": {
-  "origine": null,
-  "voce": "https://it.wikipedia.org/wiki/Bora"
+  "origine": "ricerca",
+  "voce": "https://it.wikipedia.org/wiki/Bora",
+  "file": "Porto di Trieste con la bora - panoramio.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Porto_di_Trieste_con_la_bora_-_panoramio.jpg/1920px-Porto_di_Trieste_con_la_bora_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Porto_di_Trieste_con_la_bora_-_panoramio.jpg",
+  "mime": "image/jpeg",
+  "w": 3072,
+  "h": 2304,
+  "autore": "gian luca bucci",
+  "licenza": "CC BY 3.0",
+  "licenza_url": "https://creativecommons.org/licenses/by/3.0",
+  "locale": "foto/bora.jpg"
  },
  "golfo": {
   "origine": "voce",
@@ -448,7 +508,17 @@
   "origine": null
  },
  "foro": {
-  "origine": null
+  "origine": "ricerca",
+  "file": "Basilica forense romana San Giusto Trieste 2026-01-23 09.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Basilica_forense_romana_San_Giusto_Trieste_2026-01-23_09.jpg/1920px-Basilica_forense_romana_San_Giusto_Trieste_2026-01-23_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Basilica_forense_romana_San_Giusto_Trieste_2026-01-23_09.jpg",
+  "mime": "image/jpeg",
+  "w": 8144,
+  "h": 5424,
+  "autore": "Leonhard Lenz",
+  "licenza": "CC0",
+  "licenza_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "locale": "foto/foro.jpg"
  },
  "miramare-interno": {
   "origine": "ricerca",
