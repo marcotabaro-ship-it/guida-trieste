@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pillow
-      - run: python strumenti/scarica.py foto
+      - run: python strumenti/scarica.py scelte
       - name: Salva nel repository
         run: |
           git config user.name "github-actions[bot]"

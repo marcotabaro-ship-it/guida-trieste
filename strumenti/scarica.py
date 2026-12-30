@@ -152,6 +152,82 @@ def foto():
     with open("foto/dati.json", "w", encoding="utf-8") as f:
         json.dump(esito, f, ensure_ascii=False, indent=1)
 
+# --- foto scelte a mano (nome esatto del file su Commons) e ricerche con piu' candidati
+def da_ricerca_piu(testo, quanti=3):
+    j = api("commons.wikimedia.org", generator="search", gsrnamespace="6", gsrsearch=testo + " filetype:bitmap", gsrlimit="12",
+            prop="imageinfo", iiprop="size|mime")
+    pagine = sorted((j.get("query", {}).get("pages", {}) or {}).values(), key=lambda p: p.get("index", 99))
+    nomi = []
+    for p in pagine:
+        ii = (p.get("imageinfo") or [{}])[0]
+        if ii.get("mime") == "image/jpeg" and ii.get("width", 0) >= 900:
+            nomi.append(p["title"].split(":", 1)[1])
+        if len(nomi) >= quanti:
+            break
+    return nomi
+
+def scelte():
+    os.makedirs("foto/alt", exist_ok=True)
+    esito = {}
+    if os.path.exists("foto/dati.json"):
+        esito = json.load(open("foto/dati.json", encoding="utf-8"))
+    sc = json.load(open("strumenti/foto-scelte.json", encoding="utf-8"))
+    for chiave, file in sc.get("file", {}).items():
+        v = esito.get(chiave, {})
+        if v.get("file") == file and v.get("locale") and os.path.exists(v["locale"]):
+            continue
+        print("SCELTA", chiave, file, flush=True)
+        c = crediti("commons.wikimedia.org", file)
+        if not c or not c.get("url"):
+            print("  non trovata", flush=True)
+            continue
+        dati = scarica(c["url"], binario=True)
+        if not dati or len(dati) < 5000:
+            print("  scaricamento fallito", flush=True)
+            continue
+        with open("foto/%s.jpg" % chiave, "wb") as f:
+            f.write(dati)
+        c["locale"] = "foto/%s.jpg" % chiave
+        c["origine"] = "scelta"
+        for k in ("lat", "lon", "voce"):
+            if k in v:
+                c[k] = v[k]
+        esito[chiave] = c
+        print("  salvata", c["locale"], len(dati), c["autore"], c["licenza"], flush=True)
+        time.sleep(0.6)
+    with open("foto/dati.json", "w", encoding="utf-8") as f:
+        json.dump(esito, f, ensure_ascii=False, indent=1)
+    alt = {}
+    if os.path.exists("foto/alt/dati.json"):
+        alt = json.load(open("foto/alt/dati.json", encoding="utf-8"))
+    for chiave, ricerche in sc.get("cerca", {}).items():
+        if any(k.startswith(chiave + "-") for k in alt):
+            continue
+        nomi = []
+        for testo in ricerche:
+            for nome in da_ricerca_piu(testo, 3):
+                if nome not in nomi:
+                    nomi.append(nome)
+            time.sleep(0.4)
+        print("CERCA", chiave, nomi[:4], flush=True)
+        for n, nome in enumerate(nomi[:4], 1):
+            c = crediti("commons.wikimedia.org", nome)
+            if not c or not c.get("url"):
+                continue
+            dati = scarica(c["url"], binario=True)
+            if not dati or len(dati) < 5000:
+                continue
+            locale = "foto/alt/%s-%d.jpg" % (chiave, n)
+            with open(locale, "wb") as f:
+                f.write(dati)
+            c["locale"] = locale
+            alt["%s-%d" % (chiave, n)] = c
+            print("  salvata", locale, len(dati), c["autore"], c["licenza"], flush=True)
+            time.sleep(0.6)
+    with open("foto/alt/dati.json", "w", encoding="utf-8") as f:
+        json.dump(alt, f, ensure_ascii=False, indent=1)
+
+
 # --- cartine
 MAPPE = {  # nome: (zoom, lat sud, lat nord, lon ovest, lon est)
  "centro": (17, 45.6452, 45.6562, 13.7615, 13.7835),
@@ -224,6 +300,6 @@ if __name__ == "__main__":
     cosa = sys.argv[1:] or ["foto", "luoghi", "mappe"]
     for c in cosa:
         try:
-            {"foto": foto, "luoghi": luoghi, "mappe": mappe}[c]()
+            {"foto": foto, "luoghi": luoghi, "mappe": mappe, "scelte": scelte}[c]()
         except Exception as e:
             print("FALLITO", c, repr(e), flush=True)
