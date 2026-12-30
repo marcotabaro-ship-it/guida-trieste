@@ -209,6 +209,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
 .alloggio select:disabled{opacity:.5}
 .campi{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 .campo{min-width:0}
+.campo.largo{grid-column:1 / -1}
 .pren-testo{font-family:var(--serif);font-size:17px;margin:0 0 14px}
 .avvisi{list-style:none;padding:0;margin:12px 0 0;font-size:14px}
 .avvisi li{border-top:1px solid var(--riga);padding:8px 0 0;margin:8px 0 0}
@@ -233,13 +234,13 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
 <nav class="cassetto" id="cassetto" aria-label="Indice della guida">
   <button type="button" class="chiudi" id="chiudi-menu" aria-label="Chiudi il menu">&times;</button>
   <h2>I tre giorni</h2>
-  <a class="voce" href="#ven">Venerdì 1 gennaio<small id="menu-1">Le Rive e San Giusto</small></a>
-  <a class="voce" href="#sab">Sabato 2 gennaio<small id="menu-2">La Risiera e il tram</small></a>
+  <a class="voce" href="#ven">Venerdì 1 gennaio<small id="menu-1">Le Rive e gli scrittori</small></a>
+  <a class="voce" href="#sab">Sabato 2 gennaio<small id="menu-2">San Giusto e il tram</small></a>
   <a class="voce" href="#dom">Domenica 3 gennaio<small id="menu-3">Miramare e la grotta</small></a>
   <h2>La guida</h2>
   <a class="voce" href="#programma">Programma e alloggio<small>Prenotazioni, indirizzo, modifiche</small></a>
   <a class="voce" href="#passeggiate">Passeggiate in centro<small>Tre percorsi a piedi con mappa</small></a>
-  <a class="voce" href="#fuori">Fuori programma<small>Sinagoga, Revoltella, Immaginario</small></a>
+  <a class="voce" href="#fuori">Fuori programma<small>Risiera, sinagoga, Revoltella</small></a>
   <h2>Capire Trieste</h2>
   <a class="voce" href="#citta">La città in breve</a>
   <a class="voce" href="#storia">La storia<small>Da Tergeste al ritorno all'Italia</small></a>
@@ -259,8 +260,8 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     <p class="sotto">Tre giorni, la prima volta</p>
     <p class="date">Venerdì 1, sabato 2 e domenica 3 gennaio 2027</p>
     <div class="giorni">
-      <a href="#ven"><b>Ven 1</b><span id="cop-1">Le Rive e San Giusto</span></a>
-      <a href="#sab"><b>Sab 2</b><span id="cop-2">La Risiera e il tram</span></a>
+      <a href="#ven"><b>Ven 1</b><span id="cop-1">Le Rive e gli scrittori</span></a>
+      <a href="#sab"><b>Sab 2</b><span id="cop-2">San Giusto e il tram</span></a>
       <a href="#dom"><b>Dom 3</b><span id="cop-3">Miramare e la grotta</span></a>
     </div>
   </div>
@@ -416,8 +417,8 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
   <div class="orari"><table>
     <thead><tr><th>Giorno</th><th>Mattina</th><th>Pomeriggio</th></tr></thead>
     <tbody>
-      <tr><td>Ven 1</td><td id="cella-1a">Arrivo, le Rive e il Borgo Teresiano</td><td id="cella-1p">Cittavecchia e colle di San Giusto, tramonto dal Molo Audace</td></tr>
-      <tr><td>Sab 2</td><td id="cella-2a">Risiera di San Sabba</td><td id="cella-2p">Tram di Opicina e Strada Napoleonica</td></tr>
+      <tr><td>Ven 1</td><td id="cella-1a">Arrivo, le Rive e il Borgo Teresiano</td><td id="cella-1p">Passeggiata degli scrittori, tramonto dal Molo Audace</td></tr>
+      <tr><td>Sab 2</td><td id="cella-2a">Cittavecchia e colle di San Giusto</td><td id="cella-2p">Tram di Opicina e Strada Napoleonica</td></tr>
       <tr><td>Dom 3</td><td id="cella-3a">Castello e parco di Miramare, ingresso alle 10:00</td><td id="cella-3p">Grotta Gigante, visita delle 14:00, poi autostrada</td></tr>
     </tbody>
   </table></div>
@@ -461,6 +462,13 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
           <option value="960">16:00</option>
         </select>
       </div>
+      <div class="campo largo">
+        <label for="pren-r">Risiera di San Sabba</label>
+        <select id="pren-r">
+          <option value="b" selected>Piano B, fuori programma</option>
+          <option value="si">Nel programma</option>
+        </select>
+      </div>
     </div>
     <div class="azioni">
       <button type="button" class="tasto" id="pren-salva">Aggiorna il programma</button>
@@ -470,6 +478,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     <ul class="avvisi" id="piano-avvisi">
       <li>Grotta Gigante: l'orario non è ancora indicato, il programma usa la visita delle 14:00 di domenica 3. La prenotazione è obbligatoria: appena c'è l'orario vero, va scritto qui sopra.</li>
       <li>Sinagoga: si visita solo la domenica, alle 10:00 e alle 11:30. Con questo programma la visita interna non entra: la scheda passa nel capitolo "Fuori programma" e l'edificio si vede da fuori nella passeggiata degli scrittori.</li>
+      <li>Risiera di San Sabba: è il piano B, nel capitolo "Fuori programma". Per rimetterla nel giro basta scegliere "Nel programma" qui sopra.</li>
     </ul>
   </div>
 
@@ -519,7 +528,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
 <section id="ven" class="gruppo">
   <p class="capitolo">Primo giorno</p>
   <h2>Venerdì 1 gennaio</h2>
-  <p class="sommario">Le Rive la mattina, San Giusto il pomeriggio.</p>
+  <p class="sommario">Le Rive la mattina, gli scrittori il pomeriggio.</p>
 
   <p>Si arriva da Colorno in mattinata, per l'autostrada A4. La sera si rientra in albergo a Santa Croce, sull'altopiano.</p>
   <a class="tasto chiaro largo" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Colorno%2C+Parma&amp;destination=Trieste&amp;travelmode=driving">Percorso in auto da Colorno a Trieste</a>
@@ -565,150 +574,18 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     </div>
   </article>
 
-  <article data-piano="1" id="scheda-castello" data-lat="45.64690" data-lng="13.77418" class="tappa" data-q="Castello di San Giusto, Trieste"><figure class="foto pronta"><img src="img/castello.jpg" alt="Il castello di San Giusto" width="960" height="701" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Castello_di_San_Giusto_01.jpg" target="_blank" rel="noopener">Foto: Marchetto da Trieste, CC BY-SA 4.0</a></figcaption></figure>
+  <article data-piano="1" id="scheda-scrittori" data-lat="45.65037" data-lng="13.77323" class="tappa" data-q="Libreria Antiquaria Umberto Saba, via San Nicolò 30, Trieste"><figure class="foto pronta"><img src="img/saba.jpg" alt="La statua di Umberto Saba" width="720" height="960" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Umberto_Saba_-_panoramio.jpg" target="_blank" rel="noopener">Foto: ucsendre, CC BY-SA 3.0</a></figcaption></figure>
     <div class="corpo">
-      <div class="testa"><span class="num">3</span><div><h3>Castello di San Giusto <span class="stelle" title="merita una sosta">★</span></h3><p class="ora">14:00 · chiuso il 1° gennaio: mura e panorama</p></div></div>
-      <p class="nota-piano">Il 1° gennaio il castello è chiuso. Si fa il giro delle mura e si guarda la città dal piazzale della cattedrale; l'interno riapre sabato 2 alle 10:00.</p>
-      <p>La fortezza in cima al colle, cresciuta per aggiunte dal Quattrocento fino all'ultimo bastione, del 1630. Si viene soprattutto per il giro dei bastioni: da lassù si vedono i tetti della città, il porto e, con l'aria limpida, la costa istriana e le Alpi. All'interno ci sono il museo delle armi e il Lapidario Tergestino, con iscrizioni e sculture della città romana.</p>
-      <dl class="scheda">
-        <div><dt>Orario</dt><dd>Da martedì a domenica 10:00–17:00, ultimo ingresso 16:30. Chiuso il 1° gennaio</dd></div>
-        <div><dt>Biglietto</dt><dd>Gratuito domenica 3 gennaio, prima domenica del mese; a pagamento gli altri giorni</dd></div>
-        <div><dt>Salita</dt><dd>A piedi da piazza Unità, un quarto d'ora ripido. Chi lascia l'auto al Park San Giusto sale con gli ascensori del parcheggio</dd></div>
-      </dl>
+      <div class="testa"><span class="num">3</span><div><h3>Gli scrittori e i caffè</h3><p class="ora">14:30 · 1 ora e mezza</p></div></div>
+      <p class="nota-piano">Il 1° gennaio libreria e caffè possono essere chiusi: il giro si fa comunque, da fuori.</p>
+      <p>Il giro degli scrittori parte dalla sinagoga e scende verso il mare: il Caffè San Marco, la libreria di Umberto Saba in via San Nicolò, la sua statua lì davanti, il Caffè Tommaseo sulle Rive. Il percorso è nel capitolo "Passeggiate in centro".</p>
+      <div class="azioni"><a class="tasto chiaro" href="#giro-scrittori">Apri la passeggiata</a><a class="tasto chiaro" href="#scrittori">Capitolo sugli scrittori</a></div>
     </div>
-  <details class="approfondimento" id="piu-castello"><summary><span class="apri">Leggi di più</span><span class="chiudi">Chiudi l'approfondimento</span></summary><div class="testo-lungo">
-<h4>Una fortezza costruita in due secoli</h4>
-<p>La cima del colle è fortificata dalla preistoria: si pensa che qui ci fosse un castelliere. Il primo castello documentato è veneziano. Venezia occupa Trieste nel 1369, rade al suolo la contrada di Caboro, con la residenza del vescovo e un monastero, e nel 1371 ha finito il suo «castrum Sancti Iusti». Dura pochi anni: nel 1380 viene distrutto.</p>
-<p>La fortezza di oggi è asburgica, e nasce per tenere a bada la città quanto per difenderla. Sono gli anni in cui Trieste, lacerata dalle lotte tra fazioni, viene ridotta all'obbedienza con la forza: il 1469 è ricordato come l'anno della distruzione. Federico III ordina un castello sulle rovine di quello veneziano. Si costruisce in quattro tempi.</p>
-<dl>
-<dt>1468-1471, la Casa del Capitano</dt>
-<dd>È il nucleo più antico: un edificio a due piani con una torre, residenza del capitano imperiale che governava la città. Ne fanno parte l'atrio, i corpi di guardia e la cappella gotica di San Giorgio. Sull'ingresso della cappella ci sono lo stemma d'Austria, la data 1471 e il motto di Federico III, A.E.I.O.U.</dd>
-<dt>1508-1509, il bastione Veneto</dt>
-<dd>Venezia riprende Trieste per pochi mesi e progetta una fortezza triangolare con tre bastioni rotondi. Fa in tempo a cominciarne uno. Lo finiscono gli austriaci.</dd>
-<dt>1553-1561, il bastione Lalio</dt>
-<dd>Lo vuole il capitano Giovanni de Hoyos e lo disegna Domenico dell'Allio, architetto militare degli Asburgo. È poligonale e non rotondo: con le artiglierie le mura curve non reggevano più.</dd>
-<dt>1615-1630, il bastione Pomis</dt>
-<dd>Detto anche bastione Fiorito, è di Giovanni Pietro de Pomis, architetto e pittore di corte. Con questo il triangolo è chiuso.</dd>
-</dl>
-<p>Nel Seicento si pensa di ingrandire la fortezza fino a coprire tutta la cima, cosa che avrebbe richiesto di abbattere la cattedrale. Dietro la chiesa sono state trovate le fondamenta di un quarto bastione mai costruito. Il progetto fu abbandonato dopo il 1702, quando le navi francesi bombardarono la città dal mare e fu chiaro che una fortezza in cima al colle non serviva più.</p>
-
-<h4>Due sole battaglie</h4>
-<p>Il castello ha combattuto due volte. Nel 1813 una guarnigione napoleonica vi resistette per due settimane all'assedio di austriaci e inglesi; una lapide sulla cattedrale ricorda i colpi caduti sul campanile. Tra la fine di aprile e i primi di maggio del 1945 vi si asserragliarono i soldati tedeschi, che si arresero alle truppe neozelandesi. Per il resto è stato residenza del capitano fino al Settecento, poi caserma. Il Comune lo possiede dagli anni Trenta, quando fu restaurato e aperto al pubblico.</p>
-
-<h4>Cosa si visita</h4>
-<figure class="foto dida verticale pronta"><img src="img/melone.jpg" alt="Il «melone» che stava in cima al campanile" width="664" height="960" loading="lazy"><figcaption><span class="cosa">Il «melone» che stava in cima al campanile</span><a href="https://commons.wikimedia.org/wiki/File:San_Giusto_18.jpg" target="_blank" rel="noopener">Foto: Tiesse, pubblico dominio</a></figcaption></figure>
-<ul>
-<li>Il vestibolo, dopo il piccolo ponte levatoio, con gli stemmi delle famiglie patrizie. Qui stanno gli originali di Micheze e Jacheze, gli automi di bronzo della torre del municipio.</li>
-<li>Il cortile delle Milizie, la piazza d'armi, dove d'estate si tengono spettacoli e concerti.</li>
-<li>I camminamenti di ronda, da percorrere per intero: la vista gira dal porto nuovo alle Rive, al Carso, a Miramare.</li>
-<li>La Casa del Capitano, con la cappella di San Giorgio, la sala Caprin, in stile veneto, e l'armeria, con armi bianche e da fuoco.</li>
-<li>Il Lapidario Tergestino, aperto nel 2001 nei sotterranei del bastione Lalio. Raccoglie 130 pezzi della Tergeste romana: iscrizioni, rilievi, le statue che decoravano la scena del teatro, i mosaici della villa di Barcola.</li>
-<li>Il «melone», una scultura in pietra a spicchi, alta più di un metro, con sopra l'alabarda di ferro. Stava in cima al campanile della cattedrale finché un fulmine, nel 1421 o 1422, distrusse il tetto. È uno dei simboli della città.</li>
-</ul>
-<p>Per la visita completa serve un'ora abbondante. In inverno il castello chiude alle 17 e il lunedì resta chiuso.</p>
-</div></details></article>
-
-  <article data-piano="1" id="scheda-cattedrale" data-lat="45.64654" data-lng="13.77250" class="tappa" data-q="Cattedrale di San Giusto, Trieste"><figure class="foto pronta"><img src="img/cattedrale.jpg" alt="La cattedrale di San Giusto" width="960" height="667" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Cattedrale_di_San_Giusto_01.jpg" target="_blank" rel="noopener">Foto: FrancescoRSchillaci, CC BY-SA 4.0</a></figcaption></figure>
-    <div class="corpo">
-      <div class="testa"><span class="num">4</span><div><h3>Cattedrale di San Giusto <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">14:25 · 30 minuti</p></div></div>
-      <p>Nel Trecento due chiese affiancate, quella di Santa Maria e il sacello di San Giusto, furono unite in un solo edificio: per questo la pianta è larga e irregolare. Nelle absidi laterali restano i mosaici del XII e XIII secolo. In facciata c'è un grande rosone gotico; il campanile ingloba i resti di un tempio romano, visibili alla base.</p>
-      <p>Sul piazzale, accanto alla chiesa, le colonne della basilica del foro romano.</p>
-      <dl class="scheda">
-        <div><dt>Ingresso</dt><dd>Gratuito; durante le funzioni non si visita</dd></div>
-      </dl>
-    </div>
-  <details class="approfondimento" id="piu-cattedrale"><summary><span class="apri">Leggi di più</span><span class="chiudi">Chiudi l'approfondimento</span></summary><div class="testo-lungo">
-<h4>Il santo</h4>
-<p>Giusto era un cristiano di Trieste noto per le sue elemosine. Durante la persecuzione di Diocleziano fu denunciato, rifiutò di sacrificare agli dèi e fu condannato all'annegamento. Lo gettarono nel golfo con dei pesi legati al corpo. La data tradizionale è il 2 novembre 303. Il corpo, secondo il racconto, tornò a riva sciolto dalle corde, dove oggi è Riva Grumula, e un prete di nome Sebastiano lo seppellì. La città lo festeggia il 3 novembre, perché il 2 è il giorno dei defunti.</p>
-
-<h4>Due chiese sotto un tetto</h4>
-<figure class="foto dida pronta"><img src="img/cattedrale-interno.jpg" alt="L&#x27;interno della cattedrale" width="960" height="720" loading="lazy"><figcaption><span class="cosa">L&#x27;interno della cattedrale</span><a href="https://commons.wikimedia.org/wiki/File:Interno_San_Giusto_020.jpg" target="_blank" rel="noopener">Foto: Tiesse, pubblico dominio</a></figcaption></figure>
-<p>Qui sorgeva il centro religioso della città romana. A metà del V secolo sulle sue rovine fu costruita una prima basilica cristiana, di cui restano tratti di mosaico sotto il pavimento; un'iscrizione ricorda un restauro del 547, al tempo del vescovo Frugifero, il primo di cui si conosca il nome.</p>
-<p>Nell'XI secolo al suo posto ci sono due edifici affiancati: a sinistra la chiesa di Santa Maria Assunta, a destra un sacello quadrato con la cupola, costruito per le reliquie di san Giusto e poi allungato in una piccola chiesa. Tra il 1302 e il 1320 il vescovo Rodolfo Pedrazzani, cremonese di Robecco, le unisce: fa abbattere le due navate che si toccavano e al loro posto alza una grande navata centrale, con il soffitto di legno a carena di nave.</p>
-<p>Per questo la cattedrale ha cinque navate ed è asimmetrica. Le due di sinistra sono quelle di Santa Maria, le due di destra quelle di San Giusto, e quella di mezzo è la giunta trecentesca. L'altare maggiore fu consacrato il 27 novembre 1385, tre anni dopo la dedizione all'Austria, da Enrico di Wildenstein, il primo vescovo tedesco della città.</p>
-
-<h4>La facciata</h4>
-<p>È una parete di arenaria quasi nuda, con un grande rosone gotico in pietra bianca del Carso. Lo scolpirono sul posto scalpellini chiamati da Soncino, nel Cremonese, la terra del vescovo: a Trieste c'è ancora una via dei Soncini.</p>
-<p>Il resto è fatto con pezzi romani. Gli stipiti del portale, alti 3,30 metri, sono un monumento funebre della famiglia Barbia, dell'inizio del I secolo dopo Cristo, segato a metà nel senso dell'altezza: si vedono i busti dei sei defunti, tre per parte. A uno di loro furono aggiunti l'aureola e l'alabarda per farne san Sergio.</p>
-<p>I tre busti di bronzo, del 1862, sono di vescovi triestini: Enea Silvio Piccolomini, vescovo dal 1447 al 1450 e poi papa Pio II, che nel 1463 salvò la città dall'assedio veneziano; Andrea Rapicio, umanista del Cinquecento; Rinaldo Scarlicchio, che ritrovò le reliquie del patrono. Nel 2020 si è aggiunto Antonio Santin, vescovo dal 1938 al 1975.</p>
-
-<h4>Il campanile</h4>
-<p>Fu costruito tra il 1337 e il 1343 attorno al campanile romanico di Santa Maria, che a sua volta poggiava sul propileo romano. Per questo alla base, dietro le arcate, si vedono colonne e trabeazioni antiche: le strutture furono rimesse in vista da Pietro Nobile nel 1816. In una nicchia gotica c'è la statua di san Giusto, con il modellino della città in una mano e la palma del martirio nell'altra.</p>
-<p>Era più alto: dopo il fulmine fu ridotto all'altezza attuale. Le campane sono cinque. La più piccola è del Quattrocento. La maggiore, il «campanon», fu fusa nel 1829 con il bronzo dei cannoni lasciati da Napoleone: è quella della «Campana di San Giusto», canzone patriottica del 1915.</p>
-
-<h4>I mosaici</h4>
-<figure class="foto dida pronta"><img src="img/cattedrale-mosaico.jpg" alt="San Giusto, il mosaico dell&#x27;abside destra" width="960" height="640" loading="lazy"><figcaption><span class="cosa">San Giusto, il mosaico dell&#x27;abside destra</span><a href="https://commons.wikimedia.org/wiki/File:Kathedrale_von_Triest,_rechter_Altar.JPG" target="_blank" rel="noopener">Foto: User:A,Ocram, pubblico dominio</a></figcaption></figure>
-<p>Sono la cosa da non perdere, e stanno nelle due absidi laterali.</p>
-<p>Nell'abside di sinistra, quella di Santa Maria, la Madonna siede in trono su fondo oro con il Bambino in braccio, tra due arcangeli. È lavoro di mosaicisti di scuola costantinopolitana, della prima metà del XII secolo. Sotto, in fila su un prato fiorito, stanno i dodici apostoli, attribuiti a maestranze veneziane formate nel cantiere di San Marco.</p>
-<p>Nell'abside di destra, quella di San Giusto, Cristo benedicente sta tra i santi Giusto e Servolo. Il mosaico è dell'inizio del XIII secolo. In una cappella laterale cinque affreschi duecenteschi raccontano la storia del patrono.</p>
-
-<h4>Altre cose da cercare</h4>
-<ul>
-<li>La cappella del Tesoro, chiusa da una cancellata barocca, con i reliquiari d'argento e la punta dell'alabarda di san Sergio, da cui viene lo stemma di Trieste. Nessuno sa dire con certezza dove e quando sia stata forgiata.</li>
-<li>Il battistero di San Giovanni, a sinistra del campanile, del 1380, con una vasca battesimale esagonale del IX secolo.</li>
-<li>Un polittico trecentesco di Paolo Veneziano.</li>
-<li>Una cappella a destra della navata, con le tombe dei pretendenti carlisti al trono di Spagna. Sconfitti in patria, vissero in esilio a Trieste nell'Ottocento: per questo San Giusto è chiamata a volte l'«Escorial carlista».</li>
-<li>Fuori, a destra della cattedrale, la chiesetta di San Michele al Carnale, documentata dal 1338: era la cappella del cimitero, che stava dove ora c'è l'Orto Lapidario.</li>
-</ul>
-<p>La cattedrale è basilica minore dal 1899 e monumento nazionale dal 1940.</p>
-</div></details></article>
-
-  <article data-piano="1" id="scheda-cittavecchia" data-lat="45.64921" data-lng="13.77167" class="tappa" data-q="Teatro Romano, Trieste"><figure class="foto pronta"><img src="img/teatro.jpg" alt="Il Teatro Romano" width="960" height="720" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Teatro_Romano_di_Trieste_4.jpg" target="_blank" rel="noopener">Foto: Tiesse, pubblico dominio</a></figcaption></figure>
-    <div class="corpo">
-      <div class="testa"><span class="num">5</span><div><h3>Discesa per Cittavecchia <span class="stelle" title="merita una sosta">★</span></h3><p class="ora">15:00 · 45 minuti</p></div></div>
-      <p>Si scende a piedi per le vie strette del quartiere medievale: l'Arco di Riccardo, porta romana del I secolo avanti Cristo rimasta tra le case, le chiese di San Silvestro e di Santa Maria Maggiore, e in fondo il Teatro Romano. Il percorso tappa per tappa è nel capitolo "Passeggiate in centro".</p>
-      <div class="azioni"><a class="tasto chiaro" href="#giro-colle">Apri la passeggiata</a></div>
-    </div>
-  <details class="approfondimento" id="piu-cittavecchia"><summary><span class="apri">Leggi di più</span><span class="chiudi">Chiudi l'approfondimento</span></summary><div class="testo-lungo">
-<h4>Dove ci si trova</h4>
-<p>Città Vecchia è il versante del colle di San Giusto che scende a piazza Unità: sessanta metri di dislivello e, oggi, circa duemila abitanti. Qui stavano la Tergeste romana e tutta la Trieste medievale. Fino al 1749, quando Maria Teresa fece abbattere le mura, la città finiva dove finisce questo quartiere.</p>
-
-<h4>Le contrade medievali</h4>
-<p>I documenti del Due e Trecento dividono l'abitato in contrade. I nomi sopravvivono in parte nelle vie.</p>
-<dl>
-<dt>Caboro</dt><dd>La cima del colle. Vi stavano la residenza del vescovo, il monastero di Santa Maria della Cella e la chiesa di San Sergio. Fu rasa al suolo nel 1369, quando i veneziani vollero lassù un castello.</dd>
-<dt>Rena</dt><dd>Documentata nel 1326, cresciuta sopra e attorno al teatro romano. Il nome viene da «Rena vecia», arena vecchia: è il toponimo che nel 1814 mise l'architetto Pietro Nobile sulle tracce del teatro sepolto.</dd>
-<dt>Riborgo</dt><dd>Attorno a piazza Vecchia, con le case-torri delle famiglie maggiori. Nel 1696 vi fu chiuso il ghetto.</dd>
-<dt>Crosada</dt><dd>L'incrocio tra via di Crosada e via dei Capitelli, con case del Quattrocento.</dd>
-<dt>Cavana</dt><dd>Un recinto murato nella prima metà del Trecento, con i magazzini del sale. La torre-porta è del 1321.</dd>
-<dt>Santi Martiri</dt><dd>Fuori porta Cavana, la zona di chiese e conventi sorta tra metà Duecento e inizio Trecento. La chiesa fu fondata nel 1114 dai benedettini di San Giorgio Maggiore di Venezia.</dd>
-</dl>
-
-<h4>Mura, porte, torri</h4>
-<figure class="foto dida verticale pronta"><img src="img/cucherna.jpg" alt="La Tor Cucherna" width="639" height="960" loading="lazy"><figcaption><span class="cosa">La Tor Cucherna</span><a href="https://commons.wikimedia.org/wiki/File:Tor_Cucherna_Trieste_2026-01-22_02.jpg" target="_blank" rel="noopener">Foto: Leonhard Lenz, CC0</a></figcaption></figure>
-<p>La cinta saliva dal porto al castello. Le porte erano torri: Donota, quadrata, tra le entrate principali; Riborgo, poligonale, demolita a metà Ottocento; Cavana, in parte abbattuta a metà Settecento; Mandracchio, sul porto, demolita nell'Ottocento; San Servolo, verso la cattedrale; e la Portizza, un varco minore. Le torri avevano nomi propri: Tiepolo, Fradella, della Beccheria, Rampana, del Canton.</p>
-<p>Ne resta in piedi una, la Tor Cucherna, del Trecento: pianta poligonale, aperta sul lato interno, inserita nel tratto orientale delle mura. Alcune fonti la chiamano «Chiauchiara». La merlatura è un restauro del Novecento.</p>
-
-<h4>Il ghetto</h4>
-<p>Il 28 novembre 1696 l'imperatore Leopoldo I istituisce il ghetto con un decreto. Doveva sorgere in periferia; dopo le proteste dei cittadini finisce in pieno centro, a Riborgo, a pochi passi dalla piazza. Nel 1697 vi entrano un centinaio di ebrei. Il recinto ha mura alte e tre accessi: Beccherie, Riborgo e piazza del Rosario.</p>
-<p>Dura meno di un secolo. Nel 1784, con le patenti di tolleranza di Giuseppe II, le porte si aprono; l'anno dopo la segregazione è abolita. Le sinagoghe del quartiere, le «scuole», scompaiono con le demolizioni degli anni Trenta. Gli arredi rituali sono oggi al Museo ebraico Carlo e Vera Wagner, in via del Monte 5.</p>
-
-<h4>Lo sventramento del 1934</h4>
-<figure class="foto dida pronta"><img src="img/questura.jpg" alt="La Questura, già Casa del Fascio, sopra il teatro romano" width="960" height="638" loading="lazy"><figcaption><span class="cosa">La Questura, già Casa del Fascio, sopra il teatro romano</span><a href="https://commons.wikimedia.org/wiki/File:Questura_di_Trieste_3.jpg" target="_blank" rel="noopener">Foto: GeoFede88, CC BY-SA 4.0</a></figcaption></figure>
-<p>Di abbattere le case più vecchie e malsane si discuteva dal 1885. Nel 1932 l'ingegnere Paolo Grassi firma un «Progetto di sventramento di Cittavecchia»; il piano regolatore che lo comprende, redatto con Camillo Jona sotto la supervisione di Marcello Piacentini, è approvato nel luglio 1934, con il podestà Enrico Paolo Salem. Le demolizioni cominciano subito.</p>
-<p>Prima dei lavori le case di Città Vecchia erano 562. All'inizio del 1935 ne erano già cadute una sessantina. Spariscono Riborgo, la contrada del Rosario e il vecchio ghetto, con strade intere: via delle Beccherie, via dell'Altana, via dei Vitelli, via delle Scuole israelitiche, via del Volto. Già allora ci fu chi protestò, osservando che un monumento vincolato ha poco senso senza il tessuto di case che lo circonda.</p>
-<p>Al posto del quartiere si apre il corso del Littorio, oggi via del Teatro Romano. Vi sorgono il palazzo delle Assicurazioni Generali, con un fronte di 87 metri, e la Casa del Fascio. Per quest'ultima il concorso del 1934 è vinto da Raffaello Battigelli e Ferruccio Spangaro; il progetto di Umberto Nordio e Giuseppe Pagano viene scartato. Mussolini posa la prima pietra nel settembre 1938, i lavori vanno dal 1940 al 1942. Dal 1945 al 1954 l'edificio è il comando del Governo militare alleato; dalla fine del 1955 è la Questura.</p>
-<p>Le macerie finiscono in parte nel Canal Grande, per interrarne l'ultimo tratto. Le demolizioni fanno riaffiorare resti romani e medievali: nel 1937 una torre con loggia pubblica del Due-Trecento, nel 1938 il teatro.</p>
-
-<h4>Quello che resta di romano</h4>
-<p>La colonia è della metà del I secolo avanti Cristo; le mura sono del 33-32 a.C. Persero presto la funzione di difesa e servirono a terrazzare il pendio. Oltre al teatro e all'Arco di Riccardo, lungo la discesa si incontrano:</p>
-<ul>
-<li>in via dei Capitelli, la base di un portale monumentale a quattro pilastri in calcare di Aurisina, che segnava il passaggio dal porto al quartiere residenziale, e al numero 8 un frantoio per olive del V secolo;</li>
-<li>in via del Seminario, un tratto delle mura largo 2,40 metri e alto 4, visibile nell'antiquarium;</li>
-<li>in via Donota, dentro la torre medievale, i resti di una casa romana a più livelli, poi usata come sepolcreto fino al VI secolo;</li>
-<li>in via Madonna del Mare 11, una basilica paleocristiana con due pavimenti a mosaico sovrapposti, uno della fine del IV secolo e uno del VI. Nelle iscrizioni compare per la prima volta la formula «Sancta Ecclesia Tergestina».</li>
-</ul>
-<p>Le banchine del porto romano, in lastre di arenaria, sono sotto i pavimenti di negozi e alberghi di via del Teatro Romano e via Cavana: il mare arrivava fin lì.</p>
-<p>Secondo il sito del Comune l'antiquarium di via del Seminario apre il sabato dalle 10 alle 12, quello di via Donota il giovedì e la basilica paleocristiana il mercoledì, sempre dalle 10 alle 12; per altri orari si chiede allo 040 4261411. Sono aperture ridotte e vanno confermate.</p>
-
-<h4>Cavana oggi</h4>
-<figure class="foto dida verticale pronta"><img src="img/cavana.jpg" alt="Piazza Cavana" width="822" height="960" loading="lazy"><figcaption><span class="cosa">Piazza Cavana</span><a href="https://commons.wikimedia.org/wiki/File:Trieste,_Italia_Sept_2026_-_12.jpg" target="_blank" rel="noopener">Foto: Sharon Hahn Darlin, CC BY 4.0</a></figcaption></figure>
-<p>La parte bassa, verso il mare, è tutta pedonale: vicoli stretti, a tratti ripidi, attorno alla via e alla piazza Cavana. Per decenni è stata il quartiere dei rigattieri e delle case chiuse. Con il restauro degli edifici è diventata una zona residenziale ricercata, piena di bar e gelaterie.</p>
-</div></details></article>
+  </article>
 
   <article data-piano="1" id="scheda-molo" data-lat="45.65229" data-lng="13.76608" class="tappa" data-q="Molo Audace, Trieste"><figure class="foto pronta"><img src="img/molo.jpg" alt="Il Molo Audace" width="960" height="740" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Molo_Audace_16-12-2007_001.jpg" target="_blank" rel="noopener">Foto: Tiesse, pubblico dominio</a></figcaption></figure>
     <div class="corpo">
-      <div class="testa"><span class="num">6</span><div><h3>Molo Audace al tramonto <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">16:15 · il sole tramonta verso le 16:30</p></div></div>
+      <div class="testa"><span class="num">4</span><div><h3>Molo Audace al tramonto <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">16:15 · il sole tramonta verso le 16:30</p></div></div>
       <p>Una passeggiata di pietra lunga 246 metri dentro il mare, costruita tra il 1743 e il 1751 sopra il relitto del vascello San Carlo, affondato in porto nel 1740. Si chiama così dal cacciatorpediniere Audace, la prima nave italiana ad attraccare a Trieste, il 3 novembre 1918. In punta c'è una rosa dei venti in bronzo, del 1925. Voltandosi si ha tutta la città di fronte.</p>
     </div>
   <details class="approfondimento" id="piu-molo"><summary><span class="apri">Leggi di più</span><span class="chiudi">Chiudi l'approfondimento</span></summary><div class="testo-lungo">
@@ -732,7 +609,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
 
   <article data-piano="1" id="scheda-unita" data-lat="45.65010" data-lng="13.76770" class="tappa" data-q="Piazza Unità d'Italia, Trieste"><figure class="foto pronta"><img src="img/unita-sera.jpg" alt="Piazza Unità d&#x27;Italia di sera" width="1200" height="900" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Veduta_notturna_di_Piazza_Unit%C3%A0_d%27Italia_a_Trieste.jpg" target="_blank" rel="noopener">Foto: Meri Valenti (TCI), CC BY 4.0</a></figcaption></figure>
     <div class="corpo">
-      <div class="testa"><span class="num">7</span><div><h3>Piazza Unità d'Italia, di sera <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">Dalle 17:00</p></div></div>
+      <div class="testa"><span class="num">5</span><div><h3>Piazza Unità d'Italia, di sera <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">Dalle 17:00</p></div></div>
       <p>Tre lati di palazzi e il quarto aperto sul mare. In fondo il Municipio di Giuseppe Bruni (1875), a destra guardando il mare il palazzo del Lloyd Triestino, a sinistra il palazzo del Governo con i mosaici dorati. Davanti al Municipio la fontana dei Quattro Continenti, di metà Settecento.</p>
       <p>Con il buio le facciate sono illuminate e nel selciato si accendono file di luci blu: segnano il punto in cui arrivava il mare prima che il vecchio porto interno venisse interrato. Sulla piazza c'è il Caffè degli Specchi, aperto nel 1839.</p>
     </div>
@@ -784,7 +661,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
 <section id="sab" class="gruppo">
   <p class="capitolo">Secondo giorno</p>
   <h2>Sabato 2 gennaio</h2>
-  <p class="sommario">La Risiera la mattina, il tram il pomeriggio.</p>
+  <p class="sommario">San Giusto la mattina, il tram il pomeriggio.</p>
 
   <p>È la giornata che passiamo insieme.</p>
 
@@ -792,66 +669,149 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
   <p class="didascalia">I numeri corrispondono alle tappe.</p>
 
   <div class="tappe" id="tappe-sab">
-  <article data-piano="1" id="scheda-risiera" data-lat="45.62094" data-lng="13.78934" class="tappa" data-q="Risiera di San Sabba, via Palatucci 5, Trieste"><figure class="foto pronta"><img src="img/risiera-interno.jpg" alt="L&#x27;interno della Risiera" width="960" height="720" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Risiera_di_San_Sabba_-_Le_celle.JPG" target="_blank" rel="noopener">Foto: autore indicato su Wikimedia Commons, CC BY 2.5</a></figcaption></figure>
+  <article data-piano="1" id="scheda-castello" data-lat="45.64690" data-lng="13.77418" class="tappa" data-q="Castello di San Giusto, Trieste"><figure class="foto pronta"><img src="img/castello.jpg" alt="Il castello di San Giusto" width="960" height="701" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Castello_di_San_Giusto_01.jpg" target="_blank" rel="noopener">Foto: Marchetto da Trieste, CC BY-SA 4.0</a></figcaption></figure>
     <div class="corpo">
-      <div class="testa"><span class="num">1</span><div><h3>Risiera di San Sabba <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">10:00 · 1 ora e un quarto</p></div></div>
-      <p>Uno stabilimento per la pilatura del riso costruito nel 1898. Dopo l'8 settembre 1943 i nazisti lo trasformarono in campo di detenzione, di transito verso i lager del Reich e di eliminazione: è l'unico campo nazista in Italia che ebbe un forno crematorio, in funzione dai primi di aprile del 1944. Vi furono uccisi partigiani, oppositori politici ed ebrei; le stime vanno da duemila a cinquemila vittime.</p>
-      <p>I tedeschi fecero saltare il forno nella notte tra il 29 e il 30 aprile 1945. Dal 1965 la Risiera è monumento nazionale. Si entra per uno stretto corridoio tra due muri di cemento alti undici metri, voluto dall'architetto Romano Boico; all'interno restano la cella della morte, le diciassette celle di detenzione e, sul cortile, l'impronta in metallo dell'edificio del forno.</p>
+      <div class="testa"><span class="num">1</span><div><h3>Castello di San Giusto <span class="stelle" title="merita una sosta">★</span></h3><p class="ora">10:00 · 1 ora</p></div></div>
+      <p>La fortezza in cima al colle, cresciuta per aggiunte dal Quattrocento fino all'ultimo bastione, del 1630. Si viene soprattutto per il giro dei bastioni: da lassù si vedono i tetti della città, il porto e, con l'aria limpida, la costa istriana e le Alpi. All'interno ci sono il museo delle armi e il Lapidario Tergestino, con iscrizioni e sculture della città romana.</p>
       <dl class="scheda">
-        <div><dt>Orario</dt><dd>Tutti i giorni 9:00–17:00, ultimo ingresso alle 16:30</dd></div>
-        <div><dt>Ingresso</dt><dd>Gratuito</dd></div>
-        <div><dt>Indirizzo</dt><dd>Via Palatucci 5, con parcheggio accanto. A fine dicembre 2026 il sito del museo avvisa che si entra temporaneamente da piazzale De Simone e che la sala delle Croci è visitabile solo in parte</dd></div>
-        <div><dt>Audioguida</dt><dd>4 € dal 1° gennaio 2027, 40 minuti, dai 12 anni; c'è anche come web app</dd></div>
-        <div><dt>Con i ragazzi</dt><dd>Adatta dai 14 anni; è una visita che pesa, da non mettere a fine giornata di corsa</dd></div>
+        <div><dt>Orario</dt><dd>Da martedì a domenica 10:00–17:00, ultimo ingresso 16:30. Chiuso il 1° gennaio</dd></div>
+        <div><dt>Biglietto</dt><dd>Gratuito domenica 3 gennaio, prima domenica del mese; a pagamento gli altri giorni</dd></div>
+        <div><dt>Salita</dt><dd>A piedi da piazza Unità, un quarto d'ora ripido. Chi lascia l'auto al Park San Giusto sale con gli ascensori del parcheggio</dd></div>
       </dl>
     </div>
-  <details class="approfondimento" id="piu-risiera"><summary><span class="apri">Leggi di più</span><span class="chiudi">Chiudi l'approfondimento</span></summary><div class="testo-lungo">
-<h4>Una fabbrica alla periferia</h4>
-<figure class="foto dida pronta"><img src="img/risiera.jpg" alt="La Risiera di San Sabba: l&#x27;edificio centrale" width="960" height="720" loading="lazy"><figcaption><span class="cosa">La Risiera di San Sabba: l&#x27;edificio centrale</span><a href="https://commons.wikimedia.org/wiki/File:Trieste-Risiera_di_San_Sabba-DSCF1482.JPG" target="_blank" rel="noopener">Foto: Twice25 &amp; Rinina25, CC BY 2.5</a></figcaption></figure>
-<p>La Risiera è uno stabilimento per la pilatura del riso costruito a partire dal 1898 nel rione di San Sabba, a sud della città, e fermo dal 1929. Dopo l'armistizio dell'8 settembre 1943 i tedeschi lo usano per qualche settimana come campo per i soldati italiani catturati, lo Stalag 339. Alla fine di ottobre diventa un «Polizeihaftlager», campo di detenzione di polizia.</p>
-<p>Trieste in quei mesi non è più Italia. Le province di Udine, Gorizia, Trieste, Pola, Fiume e Lubiana formano la Zona d'operazioni del Litorale adriatico, governata dal Gauleiter della Carinzia Friedrich Rainer e di fatto annessa al Reich. È una terra di confine dove la Resistenza italiana, slovena e croata è forte, e i tedeschi vi mandano uomini con un'esperienza precisa.</p>
+  <details class="approfondimento" id="piu-castello"><summary><span class="apri">Leggi di più</span><span class="chiudi">Chiudi l'approfondimento</span></summary><div class="testo-lungo">
+<h4>Una fortezza costruita in due secoli</h4>
+<p>La cima del colle è fortificata dalla preistoria: si pensa che qui ci fosse un castelliere. Il primo castello documentato è veneziano. Venezia occupa Trieste nel 1369, rade al suolo la contrada di Caboro, con la residenza del vescovo e un monastero, e nel 1371 ha finito il suo «castrum Sancti Iusti». Dura pochi anni: nel 1380 viene distrutto.</p>
+<p>La fortezza di oggi è asburgica, e nasce per tenere a bada la città quanto per difenderla. Sono gli anni in cui Trieste, lacerata dalle lotte tra fazioni, viene ridotta all'obbedienza con la forza: il 1469 è ricordato come l'anno della distruzione. Federico III ordina un castello sulle rovine di quello veneziano. Si costruisce in quattro tempi.</p>
+<dl>
+<dt>1468-1471, la Casa del Capitano</dt>
+<dd>È il nucleo più antico: un edificio a due piani con una torre, residenza del capitano imperiale che governava la città. Ne fanno parte l'atrio, i corpi di guardia e la cappella gotica di San Giorgio. Sull'ingresso della cappella ci sono lo stemma d'Austria, la data 1471 e il motto di Federico III, A.E.I.O.U.</dd>
+<dt>1508-1509, il bastione Veneto</dt>
+<dd>Venezia riprende Trieste per pochi mesi e progetta una fortezza triangolare con tre bastioni rotondi. Fa in tempo a cominciarne uno. Lo finiscono gli austriaci.</dd>
+<dt>1553-1561, il bastione Lalio</dt>
+<dd>Lo vuole il capitano Giovanni de Hoyos e lo disegna Domenico dell'Allio, architetto militare degli Asburgo. È poligonale e non rotondo: con le artiglierie le mura curve non reggevano più.</dd>
+<dt>1615-1630, il bastione Pomis</dt>
+<dd>Detto anche bastione Fiorito, è di Giovanni Pietro de Pomis, architetto e pittore di corte. Con questo il triangolo è chiuso.</dd>
+</dl>
+<p>Nel Seicento si pensa di ingrandire la fortezza fino a coprire tutta la cima, cosa che avrebbe richiesto di abbattere la cattedrale. Dietro la chiesa sono state trovate le fondamenta di un quarto bastione mai costruito. Il progetto fu abbandonato dopo il 1702, quando le navi francesi bombardarono la città dal mare e fu chiaro che una fortezza in cima al colle non serviva più.</p>
 
-<h4>Gli uomini di Treblinka</h4>
-<p>Il capo delle SS e della polizia del Litorale è Odilo Globočnik, nato a Trieste nel 1904. Arriva dalla Polonia, dove ha diretto l'operazione Reinhard: i campi di Belzec, Sobibor e Treblinka. Si porta dietro il suo personale. Christian Wirth, che di quei campi era stato l'ispettore, comanda il reparto fino a quando i partigiani lo uccidono, nella primavera del 1944; gli succede Dietrich Allers. Tra i comandanti della Risiera ci sono Gottlieb Hering e Josef Oberhauser.</p>
-<p>Quasi tutti avevano cominciato in Germania con l'Aktion T4, l'uccisione dei disabili fisici e mentali. A San Sabba applicano quello che sanno fare.</p>
+<h4>Due sole battaglie</h4>
+<p>Il castello ha combattuto due volte. Nel 1813 una guarnigione napoleonica vi resistette per due settimane all'assedio di austriaci e inglesi; una lapide sulla cattedrale ricorda i colpi caduti sul campanile. Tra la fine di aprile e i primi di maggio del 1945 vi si asserragliarono i soldati tedeschi, che si arresero alle truppe neozelandesi. Per il resto è stato residenza del capitano fino al Settecento, poi caserma. Il Comune lo possiede dagli anni Trenta, quando fu restaurato e aperto al pubblico.</p>
 
-<h4>Che cosa fu</h4>
-<p>Gli storici lo definiscono un campo misto. Ebbe tre funzioni.</p>
+<h4>Cosa si visita</h4>
+<figure class="foto dida verticale pronta"><img src="img/melone.jpg" alt="Il «melone» che stava in cima al campanile" width="664" height="960" loading="lazy"><figcaption><span class="cosa">Il «melone» che stava in cima al campanile</span><a href="https://commons.wikimedia.org/wiki/File:San_Giusto_18.jpg" target="_blank" rel="noopener">Foto: Tiesse, pubblico dominio</a></figcaption></figure>
 <ul>
-<li>Fu un luogo di detenzione, tortura ed eliminazione per partigiani, oppositori politici e ostaggi: italiani, sloveni, croati. Le uccisioni avvenivano con i gas di scarico di automezzi attrezzati, con un colpo di mazza alla nuca, più di rado con armi da fuoco.</li>
-<li>Fu un campo di transito. Vi passarono più di 8.000 persone, poi deportate a Dachau, Auschwitz, Mauthausen, Bergen-Belsen. Tra loro circa 1.450 ebrei del Friuli, della Venezia Giulia, del Veneto e della Croazia: ne tornarono una ventina. Almeno 28 ebrei, vecchi o malati, giudicati non trasportabili, furono uccisi sul posto.</li>
-<li>Fu il magazzino dei beni sequestrati ai deportati e ai condannati.</li>
+<li>Il vestibolo, dopo il piccolo ponte levatoio, con gli stemmi delle famiglie patrizie. Qui stanno gli originali di Micheze e Jacheze, gli automi di bronzo della torre del municipio.</li>
+<li>Il cortile delle Milizie, la piazza d'armi, dove d'estate si tengono spettacoli e concerti.</li>
+<li>I camminamenti di ronda, da percorrere per intero: la vista gira dal porto nuovo alle Rive, al Carso, a Miramare.</li>
+<li>La Casa del Capitano, con la cappella di San Giorgio, la sala Caprin, in stile veneto, e l'armeria, con armi bianche e da fuoco.</li>
+<li>Il Lapidario Tergestino, aperto nel 2001 nei sotterranei del bastione Lalio. Raccoglie 130 pezzi della Tergeste romana: iscrizioni, rilievi, le statue che decoravano la scena del teatro, i mosaici della villa di Barcola.</li>
+<li>Il «melone», una scultura in pietra a spicchi, alta più di un metro, con sopra l'alabarda di ferro. Stava in cima al campanile della cattedrale finché un fulmine, nel 1421 o 1422, distrusse il tetto. È uno dei simboli della città.</li>
 </ul>
-<p>All'inizio del 1944 l'essiccatoio del riso viene trasformato in forno crematorio, su progetto di Erwin Lambert, che aveva costruito gli impianti dei campi polacchi. Entra in funzione ai primi di aprile: i primi corpi bruciati sono quelli di una settantina di ostaggi fucilati a Opicina. È l'unico forno crematorio in un campo nazista sul territorio italiano.</p>
-<p>Il numero delle vittime non si conosce. Le stime vanno da duemila a cinquemila; il museo parla di oltre duemila-tremila. Il vescovo di Trieste, Antonio Santin, intervenne più volte presso i comandi tedeschi per singoli prigionieri, e in qualche caso li fece liberare: tra questi lo scrittore Giani Stuparich con la famiglia.</p>
+<p>Per la visita completa serve un'ora abbondante. In inverno il castello chiude alle 17 e il lunedì resta chiuso.</p>
+</div></details></article>
 
-<h4>La fine e il processo</h4>
-<p>Nella notte tra il 29 e il 30 aprile 1945, con i partigiani jugoslavi alle porte, i tedeschi fanno saltare con l'esplosivo il forno e la ciminiera, alta 40 metri, per cancellare le prove. Tra le macerie si troveranno ossa e ceneri.</p>
-<p>Negli anni seguenti gli edifici servono da campo per i profughi, in gran parte esuli dall'Istria e dalla Dalmazia. Nel 1965 il presidente della Repubblica dichiara la Risiera monumento nazionale.</p>
-<p>Il processo arriva dopo trent'anni di istruttoria. Si apre il 16 febbraio 1976 davanti alla Corte d'assise di Trieste, con 60 parti civili. Allers è morto l'anno prima. Il 29 aprile Josef Oberhauser viene condannato in contumacia. Non sconterà un giorno: gli accordi tra Italia e Germania permettono l'estradizione solo per i reati commessi dopo il 1948. Muore nel 1979 a Monaco di Baviera, dove lavorava in una birreria.</p>
+  <article data-piano="1" id="scheda-cattedrale" data-lat="45.64654" data-lng="13.77250" class="tappa" data-q="Cattedrale di San Giusto, Trieste"><figure class="foto pronta"><img src="img/cattedrale.jpg" alt="La cattedrale di San Giusto" width="960" height="667" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Cattedrale_di_San_Giusto_01.jpg" target="_blank" rel="noopener">Foto: FrancescoRSchillaci, CC BY-SA 4.0</a></figcaption></figure>
+    <div class="corpo">
+      <div class="testa"><span class="num">2</span><div><h3>Cattedrale di San Giusto <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">11:05 · 30 minuti</p></div></div>
+      <p>Nel Trecento due chiese affiancate, quella di Santa Maria e il sacello di San Giusto, furono unite in un solo edificio: per questo la pianta è larga e irregolare. Nelle absidi laterali restano i mosaici del XII e XIII secolo. In facciata c'è un grande rosone gotico; il campanile ingloba i resti di un tempio romano, visibili alla base.</p>
+      <p>Sul piazzale, accanto alla chiesa, le colonne della basilica del foro romano.</p>
+      <dl class="scheda">
+        <div><dt>Ingresso</dt><dd>Gratuito; durante le funzioni non si visita</dd></div>
+      </dl>
+    </div>
+  <details class="approfondimento" id="piu-cattedrale"><summary><span class="apri">Leggi di più</span><span class="chiudi">Chiudi l'approfondimento</span></summary><div class="testo-lungo">
+<h4>Il santo</h4>
+<p>Giusto era un cristiano di Trieste noto per le sue elemosine. Durante la persecuzione di Diocleziano fu denunciato, rifiutò di sacrificare agli dèi e fu condannato all'annegamento. Lo gettarono nel golfo con dei pesi legati al corpo. La data tradizionale è il 2 novembre 303. Il corpo, secondo il racconto, tornò a riva sciolto dalle corde, dove oggi è Riva Grumula, e un prete di nome Sebastiano lo seppellì. La città lo festeggia il 3 novembre, perché il 2 è il giorno dei defunti.</p>
 
-<h4>Il monumento di Romano Boico</h4>
-<figure class="foto dida verticale pronta"><img src="img/risiera-ingresso.jpg" alt="L&#x27;ingresso tra i muri di cemento" width="720" height="960" loading="lazy"><figcaption><span class="cosa">L&#x27;ingresso tra i muri di cemento</span><a href="https://commons.wikimedia.org/wiki/File:Trieste-Risiera_di_San_Sabba-DSCF1481.JPG" target="_blank" rel="noopener">Foto: Twice25 &amp; Rinina25, CC BY 2.5</a></figcaption></figure>
-<p>Il concorso per trasformare la Risiera in memoriale è vinto negli anni Sessanta dall'architetto triestino Romano Boico (1910-1985). I lavori vanno dal 1972 al 1975; l'inaugurazione è del 24 aprile 1975. Boico toglie gli edifici in rovina e chiude lo spazio con alte mura di cemento armato a vista.</p>
-<p>Il percorso, nell'ordine in cui lo si fa:</p>
+<h4>Due chiese sotto un tetto</h4>
+<figure class="foto dida pronta"><img src="img/cattedrale-interno.jpg" alt="L&#x27;interno della cattedrale" width="960" height="720" loading="lazy"><figcaption><span class="cosa">L&#x27;interno della cattedrale</span><a href="https://commons.wikimedia.org/wiki/File:Interno_San_Giusto_020.jpg" target="_blank" rel="noopener">Foto: Tiesse, pubblico dominio</a></figcaption></figure>
+<p>Qui sorgeva il centro religioso della città romana. A metà del V secolo sulle sue rovine fu costruita una prima basilica cristiana, di cui restano tratti di mosaico sotto il pavimento; un'iscrizione ricorda un restauro del 547, al tempo del vescovo Frugifero, il primo di cui si conosca il nome.</p>
+<p>Nell'XI secolo al suo posto ci sono due edifici affiancati: a sinistra la chiesa di Santa Maria Assunta, a destra un sacello quadrato con la cupola, costruito per le reliquie di san Giusto e poi allungato in una piccola chiesa. Tra il 1302 e il 1320 il vescovo Rodolfo Pedrazzani, cremonese di Robecco, le unisce: fa abbattere le due navate che si toccavano e al loro posto alza una grande navata centrale, con il soffitto di legno a carena di nave.</p>
+<p>Per questo la cattedrale ha cinque navate ed è asimmetrica. Le due di sinistra sono quelle di Santa Maria, le due di destra quelle di San Giusto, e quella di mezzo è la giunta trecentesca. L'altare maggiore fu consacrato il 27 novembre 1385, tre anni dopo la dedizione all'Austria, da Enrico di Wildenstein, il primo vescovo tedesco della città.</p>
+
+<h4>La facciata</h4>
+<p>È una parete di arenaria quasi nuda, con un grande rosone gotico in pietra bianca del Carso. Lo scolpirono sul posto scalpellini chiamati da Soncino, nel Cremonese, la terra del vescovo: a Trieste c'è ancora una via dei Soncini.</p>
+<p>Il resto è fatto con pezzi romani. Gli stipiti del portale, alti 3,30 metri, sono un monumento funebre della famiglia Barbia, dell'inizio del I secolo dopo Cristo, segato a metà nel senso dell'altezza: si vedono i busti dei sei defunti, tre per parte. A uno di loro furono aggiunti l'aureola e l'alabarda per farne san Sergio.</p>
+<p>I tre busti di bronzo, del 1862, sono di vescovi triestini: Enea Silvio Piccolomini, vescovo dal 1447 al 1450 e poi papa Pio II, che nel 1463 salvò la città dall'assedio veneziano; Andrea Rapicio, umanista del Cinquecento; Rinaldo Scarlicchio, che ritrovò le reliquie del patrono. Nel 2020 si è aggiunto Antonio Santin, vescovo dal 1938 al 1975.</p>
+
+<h4>Il campanile</h4>
+<p>Fu costruito tra il 1337 e il 1343 attorno al campanile romanico di Santa Maria, che a sua volta poggiava sul propileo romano. Per questo alla base, dietro le arcate, si vedono colonne e trabeazioni antiche: le strutture furono rimesse in vista da Pietro Nobile nel 1816. In una nicchia gotica c'è la statua di san Giusto, con il modellino della città in una mano e la palma del martirio nell'altra.</p>
+<p>Era più alto: dopo il fulmine fu ridotto all'altezza attuale. Le campane sono cinque. La più piccola è del Quattrocento. La maggiore, il «campanon», fu fusa nel 1829 con il bronzo dei cannoni lasciati da Napoleone: è quella della «Campana di San Giusto», canzone patriottica del 1915.</p>
+
+<h4>I mosaici</h4>
+<figure class="foto dida pronta"><img src="img/cattedrale-mosaico.jpg" alt="San Giusto, il mosaico dell&#x27;abside destra" width="960" height="640" loading="lazy"><figcaption><span class="cosa">San Giusto, il mosaico dell&#x27;abside destra</span><a href="https://commons.wikimedia.org/wiki/File:Kathedrale_von_Triest,_rechter_Altar.JPG" target="_blank" rel="noopener">Foto: User:A,Ocram, pubblico dominio</a></figcaption></figure>
+<p>Sono la cosa da non perdere, e stanno nelle due absidi laterali.</p>
+<p>Nell'abside di sinistra, quella di Santa Maria, la Madonna siede in trono su fondo oro con il Bambino in braccio, tra due arcangeli. È lavoro di mosaicisti di scuola costantinopolitana, della prima metà del XII secolo. Sotto, in fila su un prato fiorito, stanno i dodici apostoli, attribuiti a maestranze veneziane formate nel cantiere di San Marco.</p>
+<p>Nell'abside di destra, quella di San Giusto, Cristo benedicente sta tra i santi Giusto e Servolo. Il mosaico è dell'inizio del XIII secolo. In una cappella laterale cinque affreschi duecenteschi raccontano la storia del patrono.</p>
+
+<h4>Altre cose da cercare</h4>
 <ul>
-<li>L'ingresso è un corridoio stretto tra due muri di cemento. Porta a un sottoportico e poi al cortile.</li>
-<li>A sinistra del sottoportico c'è la cella della morte: uno stanzone dove venivano chiusi i prigionieri destinati a essere uccisi entro poche ore.</li>
-<li>Al piano terra dell'edificio vicino stanno le 17 celle, costruite nella primavera del 1944. In ognuna, strettissima, stavano fino a sei persone. Le prime due servivano per le torture e per ammassare gli oggetti tolti ai prigionieri: vi sono stati trovati migliaia di documenti d'identità. Su alcune pareti si leggono ancora le scritte.</li>
-<li>La sala delle Croci era un edificio di quattro piani, con le camerate di chi aspettava la deportazione: uomini, donne e bambini. Boico ha tolto i solai dei piani superiori. Il nome viene dall'intreccio di pilastri e travi di legno della struttura.</li>
-<li>Nel cortile una piastra d'acciaio segna sul terreno l'impronta del forno crematorio. Al posto della ciminiera c'è una stele.</li>
-<li>L'edificio centrale, di sei piani, era la caserma. Una nicchia custodisce le ceneri delle vittime, con un'iscrizione in quattro lingue. Al piano terra c'è il museo, rinnovato nel 2016.</li>
-<li>La sala delle Commemorazioni, l'ex sala macchine, ospita dal 1975 il gruppo in bronzo «I Martiri», dello scultore triestino Marcello Mascherini.</li>
+<li>La cappella del Tesoro, chiusa da una cancellata barocca, con i reliquiari d'argento e la punta dell'alabarda di san Sergio, da cui viene lo stemma di Trieste. Nessuno sa dire con certezza dove e quando sia stata forgiata.</li>
+<li>Il battistero di San Giovanni, a sinistra del campanile, del 1380, con una vasca battesimale esagonale del IX secolo.</li>
+<li>Un polittico trecentesco di Paolo Veneziano.</li>
+<li>Una cappella a destra della navata, con le tombe dei pretendenti carlisti al trono di Spagna. Sconfitti in patria, vissero in esilio a Trieste nell'Ottocento: per questo San Giusto è chiamata a volte l'«Escorial carlista».</li>
+<li>Fuori, a destra della cattedrale, la chiesetta di San Michele al Carnale, documentata dal 1338: era la cappella del cimitero, che stava dove ora c'è l'Orto Lapidario.</li>
 </ul>
-<p>Le scritte lasciate dai prigionieri sui muri delle camerate sono scomparse. Le aveva ricopiate nei suoi diari il collezionista triestino Diego de Henriquez: si possono leggere su uno schermo nel museo.</p>
+<p>La cattedrale è basilica minore dal 1899 e monumento nazionale dal 1940.</p>
+</div></details></article>
 
-<h4>Per la visita</h4>
-<p>L'ingresso è gratuito. Serve un'ora. Buona parte del percorso è all'aperto: a gennaio ci si copre. L'audioguida dura 40 minuti ed è disponibile in sette lingue, dai 12 anni. A fine dicembre 2026 il sito del museo segnala un ingresso provvisorio da piazzale De Simone e la sala delle Croci visitabile solo in parte.</p>
+  <article data-piano="1" id="scheda-cittavecchia" data-lat="45.64921" data-lng="13.77167" class="tappa" data-q="Teatro Romano, Trieste"><figure class="foto pronta"><img src="img/teatro.jpg" alt="Il Teatro Romano" width="960" height="720" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Teatro_Romano_di_Trieste_4.jpg" target="_blank" rel="noopener">Foto: Tiesse, pubblico dominio</a></figcaption></figure>
+    <div class="corpo">
+      <div class="testa"><span class="num">3</span><div><h3>Discesa per Cittavecchia <span class="stelle" title="merita una sosta">★</span></h3><p class="ora">11:45 · 45 minuti</p></div></div>
+      <p>Si scende a piedi per le vie strette del quartiere medievale: l'Arco di Riccardo, porta romana del I secolo avanti Cristo rimasta tra le case, le chiese di San Silvestro e di Santa Maria Maggiore, e in fondo il Teatro Romano. Il percorso tappa per tappa è nel capitolo "Passeggiate in centro".</p>
+      <div class="azioni"><a class="tasto chiaro" href="#giro-colle">Apri la passeggiata</a></div>
+    </div>
+  <details class="approfondimento" id="piu-cittavecchia"><summary><span class="apri">Leggi di più</span><span class="chiudi">Chiudi l'approfondimento</span></summary><div class="testo-lungo">
+<h4>Dove ci si trova</h4>
+<p>Città Vecchia è il versante del colle di San Giusto che scende a piazza Unità: sessanta metri di dislivello e, oggi, circa duemila abitanti. Qui stavano la Tergeste romana e tutta la Trieste medievale. Fino al 1749, quando Maria Teresa fece abbattere le mura, la città finiva dove finisce questo quartiere.</p>
+
+<h4>Le contrade medievali</h4>
+<p>I documenti del Due e Trecento dividono l'abitato in contrade. I nomi sopravvivono in parte nelle vie.</p>
+<dl>
+<dt>Caboro</dt><dd>La cima del colle. Vi stavano la residenza del vescovo, il monastero di Santa Maria della Cella e la chiesa di San Sergio. Fu rasa al suolo nel 1369, quando i veneziani vollero lassù un castello.</dd>
+<dt>Rena</dt><dd>Documentata nel 1326, cresciuta sopra e attorno al teatro romano. Il nome viene da «Rena vecia», arena vecchia: è il toponimo che nel 1814 mise l'architetto Pietro Nobile sulle tracce del teatro sepolto.</dd>
+<dt>Riborgo</dt><dd>Attorno a piazza Vecchia, con le case-torri delle famiglie maggiori. Nel 1696 vi fu chiuso il ghetto.</dd>
+<dt>Crosada</dt><dd>L'incrocio tra via di Crosada e via dei Capitelli, con case del Quattrocento.</dd>
+<dt>Cavana</dt><dd>Un recinto murato nella prima metà del Trecento, con i magazzini del sale. La torre-porta è del 1321.</dd>
+<dt>Santi Martiri</dt><dd>Fuori porta Cavana, la zona di chiese e conventi sorta tra metà Duecento e inizio Trecento. La chiesa fu fondata nel 1114 dai benedettini di San Giorgio Maggiore di Venezia.</dd>
+</dl>
+
+<h4>Mura, porte, torri</h4>
+<figure class="foto dida verticale pronta"><img src="img/cucherna.jpg" alt="La Tor Cucherna" width="639" height="960" loading="lazy"><figcaption><span class="cosa">La Tor Cucherna</span><a href="https://commons.wikimedia.org/wiki/File:Tor_Cucherna_Trieste_2026-01-22_02.jpg" target="_blank" rel="noopener">Foto: Leonhard Lenz, CC0</a></figcaption></figure>
+<p>La cinta saliva dal porto al castello. Le porte erano torri: Donota, quadrata, tra le entrate principali; Riborgo, poligonale, demolita a metà Ottocento; Cavana, in parte abbattuta a metà Settecento; Mandracchio, sul porto, demolita nell'Ottocento; San Servolo, verso la cattedrale; e la Portizza, un varco minore. Le torri avevano nomi propri: Tiepolo, Fradella, della Beccheria, Rampana, del Canton.</p>
+<p>Ne resta in piedi una, la Tor Cucherna, del Trecento: pianta poligonale, aperta sul lato interno, inserita nel tratto orientale delle mura. Alcune fonti la chiamano «Chiauchiara». La merlatura è un restauro del Novecento.</p>
+
+<h4>Il ghetto</h4>
+<p>Il 28 novembre 1696 l'imperatore Leopoldo I istituisce il ghetto con un decreto. Doveva sorgere in periferia; dopo le proteste dei cittadini finisce in pieno centro, a Riborgo, a pochi passi dalla piazza. Nel 1697 vi entrano un centinaio di ebrei. Il recinto ha mura alte e tre accessi: Beccherie, Riborgo e piazza del Rosario.</p>
+<p>Dura meno di un secolo. Nel 1784, con le patenti di tolleranza di Giuseppe II, le porte si aprono; l'anno dopo la segregazione è abolita. Le sinagoghe del quartiere, le «scuole», scompaiono con le demolizioni degli anni Trenta. Gli arredi rituali sono oggi al Museo ebraico Carlo e Vera Wagner, in via del Monte 5.</p>
+
+<h4>Lo sventramento del 1934</h4>
+<figure class="foto dida pronta"><img src="img/questura.jpg" alt="La Questura, già Casa del Fascio, sopra il teatro romano" width="960" height="638" loading="lazy"><figcaption><span class="cosa">La Questura, già Casa del Fascio, sopra il teatro romano</span><a href="https://commons.wikimedia.org/wiki/File:Questura_di_Trieste_3.jpg" target="_blank" rel="noopener">Foto: GeoFede88, CC BY-SA 4.0</a></figcaption></figure>
+<p>Di abbattere le case più vecchie e malsane si discuteva dal 1885. Nel 1932 l'ingegnere Paolo Grassi firma un «Progetto di sventramento di Cittavecchia»; il piano regolatore che lo comprende, redatto con Camillo Jona sotto la supervisione di Marcello Piacentini, è approvato nel luglio 1934, con il podestà Enrico Paolo Salem. Le demolizioni cominciano subito.</p>
+<p>Prima dei lavori le case di Città Vecchia erano 562. All'inizio del 1935 ne erano già cadute una sessantina. Spariscono Riborgo, la contrada del Rosario e il vecchio ghetto, con strade intere: via delle Beccherie, via dell'Altana, via dei Vitelli, via delle Scuole israelitiche, via del Volto. Già allora ci fu chi protestò, osservando che un monumento vincolato ha poco senso senza il tessuto di case che lo circonda.</p>
+<p>Al posto del quartiere si apre il corso del Littorio, oggi via del Teatro Romano. Vi sorgono il palazzo delle Assicurazioni Generali, con un fronte di 87 metri, e la Casa del Fascio. Per quest'ultima il concorso del 1934 è vinto da Raffaello Battigelli e Ferruccio Spangaro; il progetto di Umberto Nordio e Giuseppe Pagano viene scartato. Mussolini posa la prima pietra nel settembre 1938, i lavori vanno dal 1940 al 1942. Dal 1945 al 1954 l'edificio è il comando del Governo militare alleato; dalla fine del 1955 è la Questura.</p>
+<p>Le macerie finiscono in parte nel Canal Grande, per interrarne l'ultimo tratto. Le demolizioni fanno riaffiorare resti romani e medievali: nel 1937 una torre con loggia pubblica del Due-Trecento, nel 1938 il teatro.</p>
+
+<h4>Quello che resta di romano</h4>
+<p>La colonia è della metà del I secolo avanti Cristo; le mura sono del 33-32 a.C. Persero presto la funzione di difesa e servirono a terrazzare il pendio. Oltre al teatro e all'Arco di Riccardo, lungo la discesa si incontrano:</p>
+<ul>
+<li>in via dei Capitelli, la base di un portale monumentale a quattro pilastri in calcare di Aurisina, che segnava il passaggio dal porto al quartiere residenziale, e al numero 8 un frantoio per olive del V secolo;</li>
+<li>in via del Seminario, un tratto delle mura largo 2,40 metri e alto 4, visibile nell'antiquarium;</li>
+<li>in via Donota, dentro la torre medievale, i resti di una casa romana a più livelli, poi usata come sepolcreto fino al VI secolo;</li>
+<li>in via Madonna del Mare 11, una basilica paleocristiana con due pavimenti a mosaico sovrapposti, uno della fine del IV secolo e uno del VI. Nelle iscrizioni compare per la prima volta la formula «Sancta Ecclesia Tergestina».</li>
+</ul>
+<p>Le banchine del porto romano, in lastre di arenaria, sono sotto i pavimenti di negozi e alberghi di via del Teatro Romano e via Cavana: il mare arrivava fin lì.</p>
+<p>Secondo il sito del Comune l'antiquarium di via del Seminario apre il sabato dalle 10 alle 12, quello di via Donota il giovedì e la basilica paleocristiana il mercoledì, sempre dalle 10 alle 12; per altri orari si chiede allo 040 4261411. Sono aperture ridotte e vanno confermate.</p>
+
+<h4>Cavana oggi</h4>
+<figure class="foto dida verticale pronta"><img src="img/cavana.jpg" alt="Piazza Cavana" width="822" height="960" loading="lazy"><figcaption><span class="cosa">Piazza Cavana</span><a href="https://commons.wikimedia.org/wiki/File:Trieste,_Italia_Sept_2026_-_12.jpg" target="_blank" rel="noopener">Foto: Sharon Hahn Darlin, CC BY 4.0</a></figcaption></figure>
+<p>La parte bassa, verso il mare, è tutta pedonale: vicoli stretti, a tratti ripidi, attorno alla via e alla piazza Cavana. Per decenni è stata il quartiere dei rigattieri e delle case chiuse. Con il restauro degli edifici è diventata una zona residenziale ricercata, piena di bar e gelaterie.</p>
 </div></details></article>
 
   <article data-piano="1" id="scheda-buffet" data-lat="45.65078" data-lng="13.77034" class="tappa" data-q="Buffet da Pepi, Trieste"><figure class="foto pronta"><img src="img/kren.jpg" alt="Salsiccia con senape e kren" width="915" height="960" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Knacker_mit_Senf_und_Kren.jpg" target="_blank" rel="noopener">Foto: Christian Michelides, CC BY-SA 4.0</a></figcaption></figure>
     <div class="corpo">
-      <div class="testa"><span class="num">2</span><div><h3>Pranzo in un buffet</h3><p class="ora">12:15 · 1 ora e un quarto</p></div></div>
+      <div class="testa"><span class="num">4</span><div><h3>Pranzo in un buffet</h3><p class="ora">12:30 · 1 ora e un quarto</p></div></div>
       <p class="nota-piano">È l'ultimo passaggio in centro: in pasticceria si comprano presnitz e putizza da portare a casa.</p>
       <p>Il buffet è la trattoria triestina del bollito di maiale. Il più noto è il Buffet da Pepi, in via Cassa di Risparmio 3, aperto nel 1897, a due passi da piazza della Borsa: orario continuato dalle 8:30 alle 22 da lunedì a sabato, la domenica dalle 10 alle 16. Non accetta prenotazioni, quindi con un gruppo numeroso conviene sedersi prima delle 12:30. Cosa ordinare è spiegato nel capitolo "A tavola".</p>
     </div>
@@ -889,7 +849,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
 
   <article data-piano="1" id="scheda-tram" data-lat="45.65505" data-lng="13.77534" class="tappa" data-q="Piazza Dalmazia, Trieste"><figure class="foto pronta"><img src="img/tram.jpg" alt="Il tram di Opicina" width="960" height="640" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Trieste-Tram-Opicina-91.jpg" target="_blank" rel="noopener">Foto: Nol Aders, CC BY-SA 4.0</a></figcaption></figure>
     <div class="corpo">
-      <div class="testa"><span class="num">3</span><div><h3>Il tram di Opicina <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">14:15 circa, da piazza Dalmazia · 25 minuti di corsa</p></div></div>
+      <div class="testa"><span class="num">5</span><div><h3>Il tram di Opicina <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">14:15 circa, da piazza Dalmazia · 25 minuti di corsa</p></div></div>
       <p>È in servizio dal 9 settembre 1902 e collega il centro con Opicina, sull'altopiano: 5,2 chilometri per salire da 3 a 329 metri di quota. Non esiste un'altra linea così: per metà è un tram normale, per metà una funicolare.</p>
       <p>Nel tratto più ripido, tra piazza Scorcola e Vetta Scorcola, ottocento metri in cui la pendenza arriva al 26 per cento, nessun tram ce la farebbe da solo. All'inizio c'era una cremagliera con una piccola locomotiva di spinta. Dal 1928 c'è una fune: la vettura si appoggia a un carro spintore agganciato al cavo, che la spinge in salita e la trattiene in discesa, mentre sull'altro binario scende il carro gemello a fare da contrappeso. In cima il tram si stacca e prosegue da solo, con i suoi motori, tra le ville e i boschi di Cologna e Conconello.</p>
       <p>Le vetture in servizio sono del 1935 e del 1942. Il tram ha una sua canzone popolare, "El tram de Opcina", nata dopo un deragliamento dei primi mesi. La storia recente è fatta di lunghe soste: fermo dal 16 agosto 2016 dopo uno scontro tra due vetture, è ripartito il 1° febbraio 2025, si è fermato di nuovo nell'autunno 2025 ed è tornato in servizio nell'estate 2026.</p>
@@ -952,7 +912,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
 
   <article data-piano="1" id="scheda-napoleonica" data-lat="45.68000" data-lng="13.78110" class="tappa" data-q="Obelisco di Opicina, Trieste"><figure class="foto pronta"><img src="img/napoleonica.jpg" alt="Il golfo dalla strada Napoleonica, durante la Barcolana del 2010" width="960" height="720" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Barcolana_2010_075.jpg" target="_blank" rel="noopener">Foto: Tiesse, pubblico dominio</a></figcaption></figure>
     <div class="corpo">
-      <div class="testa"><span class="num">4</span><div><h3>Obelisco e Strada Napoleonica <span class="stelle" title="merita una sosta">★</span></h3><p class="ora">14:45 · 1 ora, tramonto verso le 16:30</p></div></div>
+      <div class="testa"><span class="num">6</span><div><h3>Obelisco e Strada Napoleonica <span class="stelle" title="merita una sosta">★</span></h3><p class="ora">14:45 · 1 ora, tramonto verso le 16:30</p></div></div>
       <p>L'obelisco ricorda la visita dell'imperatore Francesco I nel 1830. Da lì parte la Napoleonica, una strada bianca in piano a picco sulla città, chiusa alle auto: va bene anche con i bambini. Bastano dieci minuti di cammino per avere sotto di sé il golfo intero, da Miramare alla punta dell'Istria. Si torna indietro per la stessa via e si riprende il tram all'Obelisco.</p>
       <dl class="scheda">
         <div><dt>Con la bora</dt><dd>Il sentiero è esposto: si fa solo la corsa in tram, andata e ritorno</dd></div>
@@ -980,7 +940,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
 
   <article data-piano="1" id="scheda-sanmarco" data-lat="45.65282" data-lng="13.78028" class="tappa" data-q="Caffè San Marco, via Battisti 18, Trieste"><figure class="foto pronta"><img src="img/sanmarco.jpg" alt="L&#x27;ingresso del Caffè San Marco" width="720" height="960" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Ingresso_Antico_Caff%C3%A8_San_Marco.jpg" target="_blank" rel="noopener">Foto: Alexandros Delithanassis, CC BY-SA 4.0</a></figcaption></figure>
     <div class="corpo">
-      <div class="testa"><span class="num">5</span><div><h3>Caffè San Marco</h3><p class="ora">16:40 · al ritorno, a cinque minuti dal capolinea</p></div></div>
+      <div class="testa"><span class="num">7</span><div><h3>Caffè San Marco</h3><p class="ora">16:40 · al ritorno, a cinque minuti dal capolinea</p></div></div>
       <p>A cinque minuti a piedi dal capolinea del tram, in via Battisti 18. Aperto il 3 gennaio 1914, ha ancora la sala in stile Secessione viennese: tavolini di marmo con le gambe in ghisa, medaglioni dipinti alle pareti, foglie di caffè in bronzo sul soffitto. All'interno c'è una libreria. Ci sono passati Joyce, Svevo, Saba e, fino a oggi, Claudio Magris.</p>
     </div>
   <details class="approfondimento" id="piu-sanmarco"><summary><span class="apri">Leggi di più</span><span class="chiudi">Chiudi l'approfondimento</span></summary><div class="testo-lungo">
@@ -1506,9 +1466,67 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
   <p class="didascalia">Carta d'insieme.</p>
 
   <div class="tappe" id="tappe-fuori">
+  <article data-piano="1" id="scheda-risiera" data-lat="45.62094" data-lng="13.78934" class="tappa" data-q="Risiera di San Sabba, via Palatucci 5, Trieste"><figure class="foto pronta"><img src="img/risiera-interno.jpg" alt="L&#x27;interno della Risiera" width="960" height="720" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Risiera_di_San_Sabba_-_Le_celle.JPG" target="_blank" rel="noopener">Foto: autore indicato su Wikimedia Commons, CC BY 2.5</a></figcaption></figure>
+    <div class="corpo">
+      <div class="testa"><span class="num">1</span><div><h3>Risiera di San Sabba <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">Piano B · 1 ora e un quarto, più mezz'ora d'auto dall'albergo</p></div></div>
+      <p class="nota-piano">Piano B. Può prendere il posto di una mezza giornata di sabato, per esempio con il brutto tempo: è aperta tutti i giorni dalle 9 alle 17 ed è chiusa il 1° gennaio. Per rimetterla nel giro si sceglie "Nel programma" nel riquadro delle prenotazioni.</p>
+      <p>Uno stabilimento per la pilatura del riso costruito nel 1898. Dopo l'8 settembre 1943 i nazisti lo trasformarono in campo di detenzione, di transito verso i lager del Reich e di eliminazione: è l'unico campo nazista in Italia che ebbe un forno crematorio, in funzione dai primi di aprile del 1944. Vi furono uccisi partigiani, oppositori politici ed ebrei; le stime vanno da duemila a cinquemila vittime.</p>
+      <p>I tedeschi fecero saltare il forno nella notte tra il 29 e il 30 aprile 1945. Dal 1965 la Risiera è monumento nazionale. Si entra per uno stretto corridoio tra due muri di cemento alti undici metri, voluto dall'architetto Romano Boico; all'interno restano la cella della morte, le diciassette celle di detenzione e, sul cortile, l'impronta in metallo dell'edificio del forno.</p>
+      <dl class="scheda">
+        <div><dt>Orario</dt><dd>Tutti i giorni 9:00–17:00, ultimo ingresso alle 16:30</dd></div>
+        <div><dt>Ingresso</dt><dd>Gratuito</dd></div>
+        <div><dt>Indirizzo</dt><dd>Via Palatucci 5, con parcheggio accanto. A fine dicembre 2026 il sito del museo avvisa che si entra temporaneamente da piazzale De Simone e che la sala delle Croci è visitabile solo in parte</dd></div>
+        <div><dt>Audioguida</dt><dd>4 € dal 1° gennaio 2027, 40 minuti, dai 12 anni; c'è anche come web app</dd></div>
+        <div><dt>Con i ragazzi</dt><dd>Adatta dai 14 anni; è una visita che pesa, da non mettere a fine giornata di corsa</dd></div>
+      </dl>
+    </div>
+  <details class="approfondimento" id="piu-risiera"><summary><span class="apri">Leggi di più</span><span class="chiudi">Chiudi l'approfondimento</span></summary><div class="testo-lungo">
+<h4>Una fabbrica alla periferia</h4>
+<figure class="foto dida pronta"><img src="img/risiera.jpg" alt="La Risiera di San Sabba: l&#x27;edificio centrale" width="960" height="720" loading="lazy"><figcaption><span class="cosa">La Risiera di San Sabba: l&#x27;edificio centrale</span><a href="https://commons.wikimedia.org/wiki/File:Trieste-Risiera_di_San_Sabba-DSCF1482.JPG" target="_blank" rel="noopener">Foto: Twice25 &amp; Rinina25, CC BY 2.5</a></figcaption></figure>
+<p>La Risiera è uno stabilimento per la pilatura del riso costruito a partire dal 1898 nel rione di San Sabba, a sud della città, e fermo dal 1929. Dopo l'armistizio dell'8 settembre 1943 i tedeschi lo usano per qualche settimana come campo per i soldati italiani catturati, lo Stalag 339. Alla fine di ottobre diventa un «Polizeihaftlager», campo di detenzione di polizia.</p>
+<p>Trieste in quei mesi non è più Italia. Le province di Udine, Gorizia, Trieste, Pola, Fiume e Lubiana formano la Zona d'operazioni del Litorale adriatico, governata dal Gauleiter della Carinzia Friedrich Rainer e di fatto annessa al Reich. È una terra di confine dove la Resistenza italiana, slovena e croata è forte, e i tedeschi vi mandano uomini con un'esperienza precisa.</p>
+
+<h4>Gli uomini di Treblinka</h4>
+<p>Il capo delle SS e della polizia del Litorale è Odilo Globočnik, nato a Trieste nel 1904. Arriva dalla Polonia, dove ha diretto l'operazione Reinhard: i campi di Belzec, Sobibor e Treblinka. Si porta dietro il suo personale. Christian Wirth, che di quei campi era stato l'ispettore, comanda il reparto fino a quando i partigiani lo uccidono, nella primavera del 1944; gli succede Dietrich Allers. Tra i comandanti della Risiera ci sono Gottlieb Hering e Josef Oberhauser.</p>
+<p>Quasi tutti avevano cominciato in Germania con l'Aktion T4, l'uccisione dei disabili fisici e mentali. A San Sabba applicano quello che sanno fare.</p>
+
+<h4>Che cosa fu</h4>
+<p>Gli storici lo definiscono un campo misto. Ebbe tre funzioni.</p>
+<ul>
+<li>Fu un luogo di detenzione, tortura ed eliminazione per partigiani, oppositori politici e ostaggi: italiani, sloveni, croati. Le uccisioni avvenivano con i gas di scarico di automezzi attrezzati, con un colpo di mazza alla nuca, più di rado con armi da fuoco.</li>
+<li>Fu un campo di transito. Vi passarono più di 8.000 persone, poi deportate a Dachau, Auschwitz, Mauthausen, Bergen-Belsen. Tra loro circa 1.450 ebrei del Friuli, della Venezia Giulia, del Veneto e della Croazia: ne tornarono una ventina. Almeno 28 ebrei, vecchi o malati, giudicati non trasportabili, furono uccisi sul posto.</li>
+<li>Fu il magazzino dei beni sequestrati ai deportati e ai condannati.</li>
+</ul>
+<p>All'inizio del 1944 l'essiccatoio del riso viene trasformato in forno crematorio, su progetto di Erwin Lambert, che aveva costruito gli impianti dei campi polacchi. Entra in funzione ai primi di aprile: i primi corpi bruciati sono quelli di una settantina di ostaggi fucilati a Opicina. È l'unico forno crematorio in un campo nazista sul territorio italiano.</p>
+<p>Il numero delle vittime non si conosce. Le stime vanno da duemila a cinquemila; il museo parla di oltre duemila-tremila. Il vescovo di Trieste, Antonio Santin, intervenne più volte presso i comandi tedeschi per singoli prigionieri, e in qualche caso li fece liberare: tra questi lo scrittore Giani Stuparich con la famiglia.</p>
+
+<h4>La fine e il processo</h4>
+<p>Nella notte tra il 29 e il 30 aprile 1945, con i partigiani jugoslavi alle porte, i tedeschi fanno saltare con l'esplosivo il forno e la ciminiera, alta 40 metri, per cancellare le prove. Tra le macerie si troveranno ossa e ceneri.</p>
+<p>Negli anni seguenti gli edifici servono da campo per i profughi, in gran parte esuli dall'Istria e dalla Dalmazia. Nel 1965 il presidente della Repubblica dichiara la Risiera monumento nazionale.</p>
+<p>Il processo arriva dopo trent'anni di istruttoria. Si apre il 16 febbraio 1976 davanti alla Corte d'assise di Trieste, con 60 parti civili. Allers è morto l'anno prima. Il 29 aprile Josef Oberhauser viene condannato in contumacia. Non sconterà un giorno: gli accordi tra Italia e Germania permettono l'estradizione solo per i reati commessi dopo il 1948. Muore nel 1979 a Monaco di Baviera, dove lavorava in una birreria.</p>
+
+<h4>Il monumento di Romano Boico</h4>
+<figure class="foto dida verticale pronta"><img src="img/risiera-ingresso.jpg" alt="L&#x27;ingresso tra i muri di cemento" width="720" height="960" loading="lazy"><figcaption><span class="cosa">L&#x27;ingresso tra i muri di cemento</span><a href="https://commons.wikimedia.org/wiki/File:Trieste-Risiera_di_San_Sabba-DSCF1481.JPG" target="_blank" rel="noopener">Foto: Twice25 &amp; Rinina25, CC BY 2.5</a></figcaption></figure>
+<p>Il concorso per trasformare la Risiera in memoriale è vinto negli anni Sessanta dall'architetto triestino Romano Boico (1910-1985). I lavori vanno dal 1972 al 1975; l'inaugurazione è del 24 aprile 1975. Boico toglie gli edifici in rovina e chiude lo spazio con alte mura di cemento armato a vista.</p>
+<p>Il percorso, nell'ordine in cui lo si fa:</p>
+<ul>
+<li>L'ingresso è un corridoio stretto tra due muri di cemento. Porta a un sottoportico e poi al cortile.</li>
+<li>A sinistra del sottoportico c'è la cella della morte: uno stanzone dove venivano chiusi i prigionieri destinati a essere uccisi entro poche ore.</li>
+<li>Al piano terra dell'edificio vicino stanno le 17 celle, costruite nella primavera del 1944. In ognuna, strettissima, stavano fino a sei persone. Le prime due servivano per le torture e per ammassare gli oggetti tolti ai prigionieri: vi sono stati trovati migliaia di documenti d'identità. Su alcune pareti si leggono ancora le scritte.</li>
+<li>La sala delle Croci era un edificio di quattro piani, con le camerate di chi aspettava la deportazione: uomini, donne e bambini. Boico ha tolto i solai dei piani superiori. Il nome viene dall'intreccio di pilastri e travi di legno della struttura.</li>
+<li>Nel cortile una piastra d'acciaio segna sul terreno l'impronta del forno crematorio. Al posto della ciminiera c'è una stele.</li>
+<li>L'edificio centrale, di sei piani, era la caserma. Una nicchia custodisce le ceneri delle vittime, con un'iscrizione in quattro lingue. Al piano terra c'è il museo, rinnovato nel 2016.</li>
+<li>La sala delle Commemorazioni, l'ex sala macchine, ospita dal 1975 il gruppo in bronzo «I Martiri», dello scultore triestino Marcello Mascherini.</li>
+</ul>
+<p>Le scritte lasciate dai prigionieri sui muri delle camerate sono scomparse. Le aveva ricopiate nei suoi diari il collezionista triestino Diego de Henriquez: si possono leggere su uno schermo nel museo.</p>
+
+<h4>Per la visita</h4>
+<p>L'ingresso è gratuito. Serve un'ora. Buona parte del percorso è all'aperto: a gennaio ci si copre. L'audioguida dura 40 minuti ed è disponibile in sette lingue, dai 12 anni. A fine dicembre 2026 il sito del museo segnala un ingresso provvisorio da piazzale De Simone e la sala delle Croci visitabile solo in parte.</p>
+</div></details></article>
+
   <article data-piano="1" id="scheda-sinagoga" data-lat="45.65324" data-lng="13.78014" class="tappa" data-q="Sinagoga di Trieste, via San Francesco d'Assisi 19"><figure class="foto pronta"><img src="img/sinagoga.jpg" alt="La sinagoga di Trieste" width="960" height="728" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Sinagoga-Trieste.jpg" target="_blank" rel="noopener">Foto: Tiesse, pubblico dominio</a></figcaption></figure>
     <div class="corpo">
-      <div class="testa"><span class="num">1</span><div><h3>Sinagoga <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">Solo la domenica, alle 10:00 e alle 11:30 · visita guidata</p></div></div>
+      <div class="testa"><span class="num">2</span><div><h3>Sinagoga <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">Solo la domenica, alle 10:00 e alle 11:30 · visita guidata</p></div></div>
       <p class="nota-piano">Con il programma attuale la visita interna non entra: si fa solo la domenica, alle 10:00 e alle 11:30. L'edificio si vede da fuori nella passeggiata degli scrittori.</p>
       <p>Costruita tra il 1908 e il 1912 dagli architetti Ruggero e Arduino Berlam, padre e figlio, al posto di quattro sinagoghe più piccole. È tra le più grandi d'Europa: una grande aula a cupola, con rosoni e decorazioni che si ispirano all'architettura siriaca antica. Racconta il peso che la comunità ebraica aveva nella Trieste dei commerci e delle assicurazioni. Dopo le leggi razziali del 1938 fu chiusa, nel 1942 devastata da squadre fasciste, e sotto l'occupazione tedesca ridotta a deposito di beni sequestrati.</p>
       <dl class="scheda">
@@ -1557,7 +1575,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
 
   <article id="scheda-revoltella" data-lat="45.64718" data-lng="13.76342" class="tappa" data-q="Museo Revoltella, via Diaz 27, Trieste"><figure class="foto pronta"><img src="img/revoltella.jpg" alt="Palazzo Revoltella in un dipinto di Albert Rieger" width="713" height="663" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Painting_Palazzo_Revoltella.jpg" target="_blank" rel="noopener">Immagine: Albert Rieger, pubblico dominio</a></figcaption></figure>
     <div class="corpo">
-      <div class="testa"><span class="num">2</span><div><h3>Museo Revoltella <span class="stelle" title="merita una sosta">★</span></h3><p class="ora">In centro · 1 ora e mezza</p></div></div>
+      <div class="testa"><span class="num">3</span><div><h3>Museo Revoltella <span class="stelle" title="merita una sosta">★</span></h3><p class="ora">In centro · 1 ora e mezza</p></div></div>
       <p>Il palazzo del barone Pasquale Revoltella, uno dei finanziatori del canale di Suez, con gli arredi di metà Ottocento, e accanto la galleria d'arte moderna sistemata da Carlo Scarpa. È la visita giusta con la pioggia o con la bora.</p>
       <dl class="scheda">
         <div><dt>Orario</dt><dd>10:00–19:00, ultimo ingresso alle 18. Chiuso il martedì e il 1° gennaio</dd></div>
@@ -1592,19 +1610,11 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
 
   <article class="tappa" data-lat="45.6668" data-lng="13.7570" data-nomappa="1" data-q="Immaginario Scientifico, Magazzino 26, Porto Vecchio, Trieste">
     <div class="corpo">
-      <div class="testa"><span class="num">3</span><div><h3>Immaginario Scientifico</h3><p class="ora">Porto Vecchio · 1 ora e mezza</p></div></div>
+      <div class="testa"><span class="num">4</span><div><h3>Immaginario Scientifico</h3><p class="ora">Porto Vecchio · 1 ora e mezza</p></div></div>
       <p>Un museo della scienza con esperimenti da fare, al Magazzino 26 del Porto Vecchio, il grande scalo asburgico in corso di recupero. Pensato per i ragazzi.</p>
       <dl class="scheda">
         <div><dt>Orario</dt><dd>Da verificare per il fine settimana</dd></div>
       </dl>
-    </div>
-  </article>
-
-  <article data-piano="1" id="scheda-scrittori" hidden data-lat="45.65037" data-lng="13.77323" class="tappa" data-q="Libreria Antiquaria Umberto Saba, via San Nicolò 30, Trieste"><figure class="foto pronta"><img src="img/saba.jpg" alt="La statua di Umberto Saba" width="720" height="960" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Umberto_Saba_-_panoramio.jpg" target="_blank" rel="noopener">Foto: ucsendre, CC BY-SA 3.0</a></figcaption></figure>
-    <div class="corpo">
-      <div class="testa"><span class="num">9</span><div><h3>Gli scrittori e i caffè</h3><p class="ora">10:00 · 1 ora e mezza</p></div></div>
-      <p>Il giro degli scrittori parte dalla sinagoga e scende verso il mare: il Caffè San Marco, la libreria di Umberto Saba in via San Nicolò, la sua statua lì davanti, il Caffè Tommaseo sulle Rive. Il percorso è nel capitolo "Passeggiate in centro".</p>
-      <div class="azioni"><a class="tasto chiaro" href="#giro-scrittori">Apri la passeggiata</a><a class="tasto chiaro" href="#scrittori">Capitolo sugli scrittori</a></div>
     </div>
   </article>
   </div>
@@ -1908,15 +1918,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     <li>Il Teatro Verdi: <a href="https://commons.wikimedia.org/wiki/File:Trieste_-_Teatro_Lirico_Giuseppe_Verdi_(24827397298).jpg" target="_blank" rel="noopener">Fred Romero from Paris, France</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li>
     <li>Palazzo Aedes, il «grattacielo rosso», all&#x27;imbocco del canale: <a href="https://commons.wikimedia.org/wiki/File:Trieste-DSCF1414.JPG" target="_blank" rel="noopener">Twice25 &amp; Rinina25</a>, <a href="https://creativecommons.org/licenses/by/2.5" target="_blank" rel="noopener">CC BY 2.5</a></li>
     <li>La fontana del Giovannin in piazza Ponterosso: <a href="https://commons.wikimedia.org/wiki/File:Ponterosso_2008-02_1.jpg" target="_blank" rel="noopener">Tiesse</a>, pubblico dominio</li>
-    <li>Il castello di San Giusto: <a href="https://commons.wikimedia.org/wiki/File:Castello_di_San_Giusto_01.jpg" target="_blank" rel="noopener">Marchetto da Trieste</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
-    <li>Il «melone» che stava in cima al campanile: <a href="https://commons.wikimedia.org/wiki/File:San_Giusto_18.jpg" target="_blank" rel="noopener">Tiesse</a>, pubblico dominio</li>
-    <li>La cattedrale di San Giusto: <a href="https://commons.wikimedia.org/wiki/File:Cattedrale_di_San_Giusto_01.jpg" target="_blank" rel="noopener">FrancescoRSchillaci</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
-    <li>L&#x27;interno della cattedrale: <a href="https://commons.wikimedia.org/wiki/File:Interno_San_Giusto_020.jpg" target="_blank" rel="noopener">Tiesse</a>, pubblico dominio</li>
-    <li>San Giusto, il mosaico dell&#x27;abside destra: <a href="https://commons.wikimedia.org/wiki/File:Kathedrale_von_Triest,_rechter_Altar.JPG" target="_blank" rel="noopener">User:A,Ocram</a>, pubblico dominio</li>
-    <li>Il Teatro Romano: <a href="https://commons.wikimedia.org/wiki/File:Teatro_Romano_di_Trieste_4.jpg" target="_blank" rel="noopener">Tiesse</a>, pubblico dominio</li>
-    <li>La Tor Cucherna: <a href="https://commons.wikimedia.org/wiki/File:Tor_Cucherna_Trieste_2026-01-22_02.jpg" target="_blank" rel="noopener">Leonhard Lenz</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a></li>
-    <li>La Questura, già Casa del Fascio, sopra il teatro romano: <a href="https://commons.wikimedia.org/wiki/File:Questura_di_Trieste_3.jpg" target="_blank" rel="noopener">GeoFede88</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
-    <li>Piazza Cavana: <a href="https://commons.wikimedia.org/wiki/File:Trieste,_Italia_Sept_2026_-_12.jpg" target="_blank" rel="noopener">Sharon Hahn Darlin</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li>La statua di Umberto Saba: <a href="https://commons.wikimedia.org/wiki/File:Umberto_Saba_-_panoramio.jpg" target="_blank" rel="noopener">ucsendre</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></li>
     <li>Il Molo Audace: <a href="https://commons.wikimedia.org/wiki/File:Molo_Audace_16-12-2007_001.jpg" target="_blank" rel="noopener">Tiesse</a>, pubblico dominio</li>
     <li>Un piroscafo al molo San Carlo, ai primi del Novecento: <a href="https://commons.wikimedia.org/wiki/File:19090108_trieste_molo_san_carlo.jpg" target="_blank" rel="noopener">autore sconosciuto</a>, pubblico dominio</li>
     <li>L&#x27;epigrafe al centro della rosa dei venti: <a href="https://commons.wikimedia.org/wiki/File:Molo_audace_06.jpg" target="_blank" rel="noopener">Tiesse</a>, pubblico dominio</li>
@@ -1928,9 +1930,15 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     <li>Micheze e Jacheze: gli automi originali, oggi al castello di San Giusto: <a href="https://commons.wikimedia.org/wiki/File:San_Giusto_Automi.jpg" target="_blank" rel="noopener">Tiesse</a>, pubblico dominio</li>
     <li>Il palazzo del Lloyd, oggi sede della Regione: <a href="https://commons.wikimedia.org/wiki/File:Trieste_(28947281422).jpg" target="_blank" rel="noopener">Nick Savchenko from Kiev, Ukraine</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a></li>
     <li>La fontana dei Quattro Continenti: <a href="https://commons.wikimedia.org/wiki/File:Fontana_Mazzoleni.jpg" target="_blank" rel="noopener">Tiesse</a>, pubblico dominio</li>
-    <li>L&#x27;interno della Risiera: <a href="https://commons.wikimedia.org/wiki/File:Risiera_di_San_Sabba_-_Le_celle.JPG" target="_blank" rel="noopener">autore indicato su Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.5" target="_blank" rel="noopener">CC BY 2.5</a></li>
-    <li>La Risiera di San Sabba: l&#x27;edificio centrale: <a href="https://commons.wikimedia.org/wiki/File:Trieste-Risiera_di_San_Sabba-DSCF1482.JPG" target="_blank" rel="noopener">Twice25 &amp; Rinina25</a>, <a href="https://creativecommons.org/licenses/by/2.5" target="_blank" rel="noopener">CC BY 2.5</a></li>
-    <li>L&#x27;ingresso tra i muri di cemento: <a href="https://commons.wikimedia.org/wiki/File:Trieste-Risiera_di_San_Sabba-DSCF1481.JPG" target="_blank" rel="noopener">Twice25 &amp; Rinina25</a>, <a href="https://creativecommons.org/licenses/by/2.5" target="_blank" rel="noopener">CC BY 2.5</a></li>
+    <li>Il castello di San Giusto: <a href="https://commons.wikimedia.org/wiki/File:Castello_di_San_Giusto_01.jpg" target="_blank" rel="noopener">Marchetto da Trieste</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+    <li>Il «melone» che stava in cima al campanile: <a href="https://commons.wikimedia.org/wiki/File:San_Giusto_18.jpg" target="_blank" rel="noopener">Tiesse</a>, pubblico dominio</li>
+    <li>La cattedrale di San Giusto: <a href="https://commons.wikimedia.org/wiki/File:Cattedrale_di_San_Giusto_01.jpg" target="_blank" rel="noopener">FrancescoRSchillaci</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+    <li>L&#x27;interno della cattedrale: <a href="https://commons.wikimedia.org/wiki/File:Interno_San_Giusto_020.jpg" target="_blank" rel="noopener">Tiesse</a>, pubblico dominio</li>
+    <li>San Giusto, il mosaico dell&#x27;abside destra: <a href="https://commons.wikimedia.org/wiki/File:Kathedrale_von_Triest,_rechter_Altar.JPG" target="_blank" rel="noopener">User:A,Ocram</a>, pubblico dominio</li>
+    <li>Il Teatro Romano: <a href="https://commons.wikimedia.org/wiki/File:Teatro_Romano_di_Trieste_4.jpg" target="_blank" rel="noopener">Tiesse</a>, pubblico dominio</li>
+    <li>La Tor Cucherna: <a href="https://commons.wikimedia.org/wiki/File:Tor_Cucherna_Trieste_2026-01-22_02.jpg" target="_blank" rel="noopener">Leonhard Lenz</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a></li>
+    <li>La Questura, già Casa del Fascio, sopra il teatro romano: <a href="https://commons.wikimedia.org/wiki/File:Questura_di_Trieste_3.jpg" target="_blank" rel="noopener">GeoFede88</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+    <li>Piazza Cavana: <a href="https://commons.wikimedia.org/wiki/File:Trieste,_Italia_Sept_2026_-_12.jpg" target="_blank" rel="noopener">Sharon Hahn Darlin</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></li>
     <li>Salsiccia con senape e kren: <a href="https://commons.wikimedia.org/wiki/File:Knacker_mit_Senf_und_Kren.jpg" target="_blank" rel="noopener">Christian Michelides</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
     <li>Il tram di Opicina: <a href="https://commons.wikimedia.org/wiki/File:Trieste-Tram-Opicina-91.jpg" target="_blank" rel="noopener">Nol Aders</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
     <li>Il tram di Opicina nel tratto in città: <a href="https://commons.wikimedia.org/wiki/File:Trieste-Tram-Opicina-46.jpg" target="_blank" rel="noopener">Nol Aders</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
@@ -1980,12 +1988,14 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     <li>La statua di James Joyce sul Ponte Rosso: <a href="https://commons.wikimedia.org/wiki/File:James_Joyce_Statue,_Canale_Grande,_Trieste_(IT).jpg" target="_blank" rel="noopener">Naturpuur</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
     <li>Il Caffè Stella Polare: <a href="https://commons.wikimedia.org/wiki/File:Caffe-stella-polare-trieste-2020.jpg" target="_blank" rel="noopener">Kaethe17</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
     <li>La lapide sul palazzo del Caffè Tommaseo: <a href="https://commons.wikimedia.org/wiki/File:Cafe_Tommaseo_Plaque_(Trieste).jpg" target="_blank" rel="noopener">Guido Linke, Freiburg</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+    <li>L&#x27;interno della Risiera: <a href="https://commons.wikimedia.org/wiki/File:Risiera_di_San_Sabba_-_Le_celle.JPG" target="_blank" rel="noopener">autore indicato su Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.5" target="_blank" rel="noopener">CC BY 2.5</a></li>
+    <li>La Risiera di San Sabba: l&#x27;edificio centrale: <a href="https://commons.wikimedia.org/wiki/File:Trieste-Risiera_di_San_Sabba-DSCF1482.JPG" target="_blank" rel="noopener">Twice25 &amp; Rinina25</a>, <a href="https://creativecommons.org/licenses/by/2.5" target="_blank" rel="noopener">CC BY 2.5</a></li>
+    <li>L&#x27;ingresso tra i muri di cemento: <a href="https://commons.wikimedia.org/wiki/File:Trieste-Risiera_di_San_Sabba-DSCF1481.JPG" target="_blank" rel="noopener">Twice25 &amp; Rinina25</a>, <a href="https://creativecommons.org/licenses/by/2.5" target="_blank" rel="noopener">CC BY 2.5</a></li>
     <li>La sinagoga di Trieste: <a href="https://commons.wikimedia.org/wiki/File:Sinagoga-Trieste.jpg" target="_blank" rel="noopener">Tiesse</a>, pubblico dominio</li>
     <li>L&#x27;interno della sinagoga: <a href="https://commons.wikimedia.org/wiki/File:Front_part_of_Synagogue_II.jpg" target="_blank" rel="noopener">Cymelo</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
     <li>Una menorah della sinagoga: <a href="https://commons.wikimedia.org/wiki/File:Menorah_in_the_Synagogue.jpg" target="_blank" rel="noopener">Cymelo</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
     <li>Palazzo Revoltella in un dipinto di Albert Rieger: <a href="https://commons.wikimedia.org/wiki/File:Painting_Palazzo_Revoltella.jpg" target="_blank" rel="noopener">Albert Rieger</a>, pubblico dominio</li>
     <li>Pasquale Revoltella, ritratto di Tito Agujari: <a href="https://commons.wikimedia.org/wiki/File:Barone_Pasquale_Revoltella.jpg" target="_blank" rel="noopener">Tito Aguiari</a>, pubblico dominio</li>
-    <li>La statua di Umberto Saba: <a href="https://commons.wikimedia.org/wiki/File:Umberto_Saba_-_panoramio.jpg" target="_blank" rel="noopener">ucsendre</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></li>
     <li>La statua di Italo Svevo in piazza Hortis: <a href="https://commons.wikimedia.org/wiki/File:Italo_Svevo,_Piazza_Attilio_Hortis.jpg" target="_blank" rel="noopener">Amrei-Marie</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
     <li>Umberto Saba nel 1950, con Trieste sullo sfondo: <a href="https://commons.wikimedia.org/wiki/File:Photo_Portrait_of_the_Italian_poet_Umberto_Saba,_In_the_background,_the_city_of_Trieste_1950_-_Touring_Club_Italiano_11_5510.jpg" target="_blank" rel="noopener">autore sconosciuto</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
     <li>La targa ai piedi della statua di Joyce: <a href="https://commons.wikimedia.org/wiki/File:Kip_Jamesa_Joycea_u_Trstu_-_informativni_pano.jpg" target="_blank" rel="noopener">Silverije</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
@@ -2049,7 +2059,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
   }
 
   /* PIANO-INIZIO: calcolo del programma a partire dalle prenotazioni. Questa parte non tocca la pagina. */
-  var PREN_BASE = { m: { g: 3, o: 600 }, gr: { s: "auto", g: 3, o: 840 } };
+  var PREN_BASE = { m: { g: 3, o: 600 }, gr: { s: "auto", g: 3, o: 840 }, ri: "b" };
   var CORSE_GROTTA = [600, 660, 720, 840, 900, 960];
   var NOME_GIORNO = { 1: "venerdì 1", 2: "sabato 2", 3: "domenica 3" };
   var ZONA = { miramare: "M", grotta: "G", rive: "C", colle: "C", tram: "C", risiera: "R", sinagoga: "C", scrittori: "C" };
@@ -2122,7 +2132,8 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     return r;
   }
   function normalizza(pren) {
-    var p = { m: { g: 3, o: 600 }, gr: { s: "auto", g: 3, o: 840 } };
+    var p = { m: { g: 3, o: 600 }, gr: { s: "auto", g: 3, o: 840 }, ri: "b" };
+    if (pren && pren.ri === "si") { p.ri = "si"; }
     if (pren && pren.m) {
       if (pren.m.g === 1 || pren.m.g === 2 || pren.m.g === 3) { p.m.g = pren.m.g; }
       if (typeof pren.m.o === "number" && pren.m.o >= 480 && pren.m.o <= 1140) { p.m.o = Math.round(pren.m.o); }
@@ -2158,7 +2169,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
       rive: ["1a", "1p", "2a", "2p", "3a", "3p"],
       tram: ["2p", "2a", "1p", "3a"],
       risiera: ["3p", "2a", "2p", "3a"],
-      colle: ["1p", "2a", "2p", "3a", "1a"],
+      colle: ["2a", "1p", "2p", "3a", "1a"],
       sinagoga: ["3a"],
       scrittori: ["2a", "2p", "1p", "3a"]
     };
@@ -2175,7 +2186,10 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     }
     /* Domenica con Miramare tra le 12:30 e le 13:45 non resta il tempo per una visita la mattina in centro */
     var domenicaStretta = m.g === 3 && m.o >= 750 && m.o < 825;
-    ["rive", "tram", "risiera", "colle", "sinagoga"].forEach(function (b) {
+    /* La Risiera entra nel giro solo se è stato scelto; altrimenti resta come piano B nel capitolo "Fuori programma" */
+    var daMettere = pren.ri === "si" ? ["rive", "tram", "risiera", "colle", "sinagoga"] : ["rive", "tram", "colle", "sinagoga"];
+    if (pren.ri !== "si") { esclusi.push("risiera"); }
+    daMettere.forEach(function (b) {
       if (b === "sinagoga" && domenicaStretta) { esclusi.push(b); return; }
       if (!assegna(b)) { esclusi.push(b); }
     });
@@ -2292,7 +2306,11 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
         } else {
           var nominale = { rive: 585, colle: 585, tram: 570, risiera: 600, scrittori: 600 }[b];
           var minimo = { rive: 540, colle: 585, tram: 540, risiera: 540, scrittori: 540 }[b];
-          if (pranzato) { s = b === "tram" ? Math.max(arrivo, 855) : arrivo; }
+          if (pranzato) {
+            s = arrivo;
+            if (b === "tram") { s = Math.max(arrivo, 855); }
+            if (b === "scrittori" && r.sera) { s = Math.max(arrivo, 870); }
+          }
           else if (g === 1) { s = arrivo; }
           else { s = Math.max(arrivo, presto ? minimo : nominale); }
           if (presto && !pranzato && g !== 1) { r.pena += 30; }
@@ -2344,7 +2362,8 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
             r.righe.push({ id: "scheda-risiera", ora: s, testo: hm(s) + " · 1 ora e un quarto" });
             fine = s + 75;
           } else if (b === "scrittori") {
-            r.righe.push({ id: "scheda-scrittori", ora: s, testo: hm(s) + " · 1 ora e mezza" });
+            r.righe.push({ id: "scheda-scrittori", ora: s, testo: hm(s) + " · 1 ora e mezza",
+              nota: g === 1 ? "Il 1° gennaio libreria e caffè possono essere chiusi: il giro si fa comunque, da fuori." : "" });
             fine = s + 90;
           }
         }
@@ -2445,6 +2464,9 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     });
     if (esclusi.indexOf("sinagoga") >= 0) {
       avvisi.push("Sinagoga: si visita solo la domenica, alle 10:00 e alle 11:30. Con questo programma la visita interna non entra: la scheda passa nel capitolo \"Fuori programma\" e l'edificio si vede da fuori nella passeggiata degli scrittori.");
+    }
+    if (pren.ri !== "si") {
+      avvisi.push("Risiera di San Sabba: è il piano B, nel capitolo \"Fuori programma\". Per rimetterla nel giro basta scegliere \"Nel programma\" qui sopra.");
     }
     if (caselle["1p"].indexOf("tram") >= 0) {
       avvisi.push("Il tram è in programma il 1° gennaio: l'orario pubblicato vale per tutti i giorni, ma conviene controllare gli avvisi di Trieste Trasporti.");
@@ -2644,6 +2666,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
   var campoMO = document.getElementById("pren-m-ora");
   var campoGG = document.getElementById("pren-g-giorno");
   var campoGO = document.getElementById("pren-g-ora");
+  var campoR = document.getElementById("pren-r");
   var esitoPren = document.getElementById("pren-esito");
 
   function inCentro(t) {
@@ -2681,7 +2704,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
   }
   function codicePren() {
     var p = piano.pren;
-    return "m=" + p.m.g + "-" + p.m.o + "&g=" + (p.gr.s === "fissa" ? p.gr.g + "-" + p.gr.o : p.gr.s);
+    return "m=" + p.m.g + "-" + p.m.o + "&g=" + (p.gr.s === "fissa" ? p.gr.g + "-" + p.gr.o : p.gr.s) + "&r=" + p.ri;
   }
   function mostraCampi(pren) {
     campoMG.value = String(pren.m.g);
@@ -2689,6 +2712,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     campoGG.value = pren.gr.s === "fissa" ? String(pren.gr.g) : pren.gr.s;
     campoGO.value = String(pren.gr.o);
     campoGO.disabled = pren.gr.s !== "fissa";
+    campoR.value = pren.ri;
   }
   function applicaPiano(nuovo) {
     piano = nuovo;
@@ -2700,12 +2724,15 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     /* Schede che con queste prenotazioni restano fuori dal giro */
     var scrittori = document.getElementById("scheda-scrittori");
     if (!usate["scheda-scrittori"]) { scrittori.hidden = true; fuori.appendChild(scrittori); }
-    ["scheda-sinagoga", "scheda-grotta"].forEach(function (id) {
+    ["scheda-sinagoga", "scheda-risiera", "scheda-grotta"].forEach(function (id) {
       var t = document.getElementById(id);
       if (usate[id]) { return; }
       if (id === "scheda-grotta") {
         t.querySelector(".ora").setAttribute("data-testo", "Sul Carso · 1 ora di visita, mezza giornata in tutto");
         notaScheda(t, "");
+      } else if (id === "scheda-risiera") {
+        t.querySelector(".ora").setAttribute("data-testo", "Piano B · 1 ora e un quarto, più mezz'ora d'auto dall'albergo");
+        notaScheda(t, "Piano B. Può prendere il posto di una mezza giornata di sabato, per esempio con il brutto tempo: è aperta tutti i giorni dalle 9 alle 17 ed è chiusa il 1° gennaio. Per rimetterla nel giro si sceglie \"Nel programma\" nel riquadro delle prenotazioni.");
       } else {
         t.querySelector(".ora").setAttribute("data-testo", "Solo la domenica, alle 10:00 e alle 11:30 · visita guidata");
         notaScheda(t, "Con il programma attuale la visita interna non entra: si fa solo la domenica, alle 10:00 e alle 11:30. L'edificio si vede da fuori nella passeggiata degli scrittori.");
@@ -2791,7 +2818,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
       esitoPren.textContent = "Scrivere l'ora d'ingresso al castello, tra le 8:00 e le 19:00.";
       return;
     }
-    var p = { m: { g: parseInt(campoMG.value, 10), o: minuti }, gr: { s: campoGG.value, g: 3, o: parseInt(campoGO.value, 10) } };
+    var p = { m: { g: parseInt(campoMG.value, 10), o: minuti }, gr: { s: campoGG.value, g: 3, o: parseInt(campoGO.value, 10) }, ri: campoR.value };
     if (campoGG.value === "2" || campoGG.value === "3") { p.gr.s = "fissa"; p.gr.g = parseInt(campoGG.value, 10); }
     p = normalizza(p);
     scrivi(CHIAVE_PREN, JSON.stringify(p));
@@ -2811,7 +2838,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
       /* link condiviso: m = giorno-minuti, g = giorno-minuti oppure auto oppure no */
       a = qs.get("m").split("-");
       b = (qs.get("g") || "auto").split("-");
-      pren = { m: { g: parseInt(a[0], 10), o: parseInt(a[1], 10) }, gr: b.length === 2 ? { s: "fissa", g: parseInt(b[0], 10), o: parseInt(b[1], 10) } : { s: b[0] } };
+      pren = { m: { g: parseInt(a[0], 10), o: parseInt(a[1], 10) }, gr: b.length === 2 ? { s: "fissa", g: parseInt(b[0], 10), o: parseInt(b[1], 10) } : { s: b[0] }, ri: qs.get("r") };
       scrivi(CHIAVE_PREN, JSON.stringify(normalizza(pren)));
     }
     applicaPiano(creaPiano(pren));

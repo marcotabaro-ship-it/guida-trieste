@@ -172,3 +172,9 @@ li,dd{orphans:3;widows:3}
 .elenco li{margin:0 0 1mm}
 .tappa[hidden]{display:none !important}
 #ven > .mappa,#sab > .mappa,#dom > .mappa{height:84mm}
+/* la scheda del tram è più alta di mezza pagina: in stampa scorre come testo normale, con la foto a sinistra */
+#scheda-tram{display:block}
+#scheda-tram > .foto{float:left;width:60mm;margin:0 5mm 2mm 0}
+#scheda-tram > .corpo{break-inside:auto}
+#scheda-tram > .corpo > .scheda{clear:both}
+#scheda-tram > .approfondimento{clear:both}
