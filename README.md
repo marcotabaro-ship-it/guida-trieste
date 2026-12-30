@@ -11,6 +11,7 @@ Guida di viaggio per l'1, il 2 e il 3 gennaio 2027.
 - `index.html`, `stampa.html`, `sw.js`: generati, non si modificano a mano
 - `strumenti/modello.html`: struttura della guida, programma, schede brevi e dati pratici; le modifiche si fanno qui
 - `strumenti/testi/*.html`: i testi lunghi. Ogni blocco comincia con una riga `<!-- == chiave == -->`: le chiavi `capitolo-...` sono i capitoli (storia, forma della città, scrittori, tavola, fonti), le altre sono gli approfondimenti "Leggi di più" delle tappe. Una foto si inserisce con `<figure class="foto dida" data-foto="chiave"></figure>`
+- Il programma dei tre giorni non è scritto a mano: lo calcola la parte dello script di `modello.html` compresa tra `PIANO-INIZIO` e `PIANO-FINE`, a partire dal giorno e dall'ora delle due visite prenotate (castello di Miramare e Grotta Gigante). Le prenotazioni di partenza sono in `PREN_BASE`; chi apre la guida le cambia nel riquadro "Le prenotazioni" e le schede si riordinano. Le schede dei tre giorni stanno nei contenitori `tappe-ven`, `tappe-sab`, `tappe-dom`, quelle fuori dal giro in `tappe-fuori`
 - `strumenti/stampa.css`: impaginazione per la carta
 - `strumenti/impagina.py`: costruisce `index.html`, `stampa.html` e `sw.js` dal modello
 - `strumenti/scarica.py`, `strumenti/foto-scelte.json` e `.github/workflows/materiali.yml`: scaricano da Wikimedia Commons le foto elencate per nome in `foto-scelte.json`

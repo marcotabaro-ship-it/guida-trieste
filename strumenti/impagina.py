@@ -10,7 +10,7 @@ from PIL import Image
 
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(RADICE)
-VERSIONE = "trieste-v7"
+VERSIONE = "trieste-v8"
 
 modello = open("strumenti/modello.html", encoding="utf-8").read()
 foto = json.load(open("foto/dati.json", encoding="utf-8"))
@@ -214,13 +214,13 @@ if len(sys.argv) > 1:
     corpo = corpo.replace(a, '<div id="modo-artefatto" hidden></div>')
     a = re.search(r'<div class="riquadro">\s*<p><b>Sul telefono\.</b>.*?</div>', corpo, re.S).group(0)
     corpo = corpo.replace(a, '<div class="riquadro">\n    <p><b>Sul telefono.</b> Per tenere la guida nella schermata Home: su iPhone, in Safari, tasto Condividi e poi "Aggiungi alla schermata Home"; su Android, in Chrome, menu con i tre puntini e poi "Aggiungi a schermata Home". Questa versione ha bisogno della connessione.</p>\n  </div>')
-    for x, y in [('L\'indirizzo resta salvato su questo telefono. Con "Condividi la guida" si manda agli altri un link che lo contiene già.',
+    for x, y in [('L\'indirizzo resta salvato su questo telefono. Con "Condividi la guida" si manda agli altri un link che contiene già l\'alloggio e le prenotazioni.',
                   "L'indirizzo resta salvato su questo telefono: ognuno lo imposta sul proprio."),
-                 ("Una volta salvato, l'alloggio compare sulle mappe, in alto c'è il tasto", "Una volta salvato, in alto c'è il tasto")]:
+                 ("La scelta resta salvata su questo telefono.", "La scelta resta salvata su questo telefono: ognuno la imposta sul proprio.")]:
         assert x in corpo, x[:40]
         corpo = corpo.replace(x, y)
     testa = ('<title>Trieste in tre giorni</title>\n'
-             '<meta name="claude:search" content="Guida di viaggio illustrata di Trieste per tre giorni, 1-3 gennaio 2027, in stile guida turistica: programma giorno per giorno con fotografie e carte, passeggiate in centro, tram di Opicina, Miramare, San Giusto, sinagoga, Risiera di San Sabba. Chi la apre imposta l\'alloggio, cambia gli orari delle tappe, scrive note e apre i percorsi in Google Maps.">\n'
+             '<meta name="claude:search" content="Guida di viaggio illustrata di Trieste per tre giorni, 1-3 gennaio 2027, in stile guida turistica: programma giorno per giorno con fotografie e carte, passeggiate in centro, tram di Opicina, Miramare, Grotta Gigante, San Giusto, Risiera di San Sabba. Chi la apre scrive giorno e ora delle visite prenotate e il programma si riordina da solo; imposta l\'alloggio, cambia gli orari delle tappe, scrive note e apre i percorsi in Google Maps.">\n'
              '<meta name="claude:viewport-fit-sides" content="cover">\n')
     open(os.path.join(dest, "trieste-in-tre-giorni.html"), "w", encoding="utf-8").write(testa + "<style>" + css + "</style>\n" + corpo)
     allegati = sorted(set(re.findall(r'(?:src="|url\()((?:img|fonts|mappe)/[^")]+)', testa + css + corpo))) + ["mappe/centro.jpg", "mappe/golfo.jpg"]
