@@ -4,7 +4,8 @@ on:
   push:
     branches: [main]
     paths:
-      - "strumenti/**"
+      - "strumenti/scarica.py"
+      - "strumenti/foto-scelte.json"
       - ".github/workflows/materiali.yml"
 permissions:
   contents: write
