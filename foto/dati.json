@@ -1386,5 +1386,70 @@
   "licenza": "CC BY-SA 4.0",
   "licenza_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "locale": "foto/joyce-targa.jpg"
+ },
+ "joyce": {
+  "file": "James Joyce Statue, Canale Grande, Trieste (IT).jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/James_Joyce_Statue%2C_Canale_Grande%2C_Trieste_%28IT%29.jpg/1920px-James_Joyce_Statue%2C_Canale_Grande%2C_Trieste_%28IT%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pagina": "https://commons.wikimedia.org/wiki/File:James_Joyce_Statue,_Canale_Grande,_Trieste_(IT).jpg",
+  "mime": "image/jpeg",
+  "w": 4529,
+  "h": 3456,
+  "autore": "Naturpuur",
+  "licenza": "CC BY-SA 4.0",
+  "licenza_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "locale": "foto/joyce.jpg",
+  "origine": "scelta"
+ },
+ "gopcevich": {
+  "file": "Trieste - Palazzo Gopcevich - 2026-09-10 21-14-21 001.jpeg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Trieste_-_Palazzo_Gopcevich_-_2026-09-10_21-14-21_001.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Trieste_-_Palazzo_Gopcevich_-_2026-09-10_21-14-21_001.jpeg",
+  "mime": "image/jpeg",
+  "w": 1236,
+  "h": 824,
+  "autore": "Paola_Tea_Tedesco",
+  "licenza": "CC BY-SA 4.0",
+  "licenza_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "locale": "foto/gopcevich.jpg",
+  "origine": "scelta"
+ },
+ "verdi": {
+  "file": "Trieste - Teatro Lirico Giuseppe Verdi (24827397298).jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Trieste_-_Teatro_Lirico_Giuseppe_Verdi_%2824827397298%29.jpg/1920px-Trieste_-_Teatro_Lirico_Giuseppe_Verdi_%2824827397298%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Trieste_-_Teatro_Lirico_Giuseppe_Verdi_(24827397298).jpg",
+  "mime": "image/jpeg",
+  "w": 5184,
+  "h": 3456,
+  "autore": "Fred Romero from Paris, France",
+  "licenza": "CC BY 2.0",
+  "licenza_url": "https://creativecommons.org/licenses/by/2.0",
+  "locale": "foto/verdi.jpg",
+  "origine": "scelta"
+ },
+ "stellapolare": {
+  "file": "Caffe-stella-polare-trieste-2020.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Caffe-stella-polare-trieste-2020.jpg/1920px-Caffe-stella-polare-trieste-2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Caffe-stella-polare-trieste-2020.jpg",
+  "mime": "image/jpeg",
+  "w": 3615,
+  "h": 2414,
+  "autore": "Kaethe17",
+  "licenza": "CC BY-SA 4.0",
+  "licenza_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "locale": "foto/stellapolare.jpg",
+  "origine": "scelta"
+ },
+ "giganti": {
+  "file": "Trieste - Scala dei Giganti 1.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Trieste_-_Scala_dei_Giganti_1.jpg/1920px-Trieste_-_Scala_dei_Giganti_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Trieste_-_Scala_dei_Giganti_1.jpg",
+  "mime": "image/jpeg",
+  "w": 2048,
+  "h": 1536,
+  "autore": "RicciSpeziari",
+  "licenza": "CC BY-SA 3.0",
+  "licenza_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "locale": "foto/giganti.jpg",
+  "origine": "scelta"
  }
 }

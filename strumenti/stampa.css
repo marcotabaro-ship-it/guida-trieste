@@ -113,3 +113,50 @@ footer{border-top:.25mm solid var(--riga);margin-top:6mm;padding:3mm 0 0;font-si
 
 #fuori .mappa{height:72mm}
 #fuori .tappa > .foto img{height:38mm}
+
+/* approfondimenti e capitoli lunghi */
+.approfondimento > summary{display:none}
+.tappa{break-inside:auto}
+.tappa > .foto,.tappa > .corpo{break-inside:avoid}
+.approfondimento{grid-column:1 / -1;border:0;margin:3mm 0 0}
+.testo-lungo{padding:0;columns:2;column-gap:7mm;column-rule:.2mm solid var(--riga)}
+.testo-lungo p,.testo-lungo li,.testo-lungo dd{font-size:9.3pt;line-height:1.43}
+.testo-lungo h4{font:700 10.8pt/1.2 var(--serif);letter-spacing:0;text-transform:none;color:var(--rosso);margin:3.2mm 0 1mm;border:0;padding:0;break-after:avoid}
+.testo-lungo > h4:first-child{margin-top:0}
+.testo-lungo ul{margin:0 0 2.4mm;padding-left:4mm}
+.testo-lungo li{margin:0 0 1mm}
+.testo-lungo dl{margin:0 0 2.4mm}
+.testo-lungo dt{font:700 9.8pt/1.25 var(--serif);margin-top:2mm;break-after:avoid}
+.testo-lungo dd{margin:.4mm 0 0}
+.testo-lungo .foto{margin:1mm 0 2.5mm;break-inside:avoid}
+.testo-lungo .foto img{width:100%;height:42mm;max-height:none;object-fit:cover}
+.rimando{font-size:8pt;color:var(--tenue)}
+.periodo{border:0}
+.periodo > summary{display:block;padding:0;margin:5mm 0 1.8mm;break-after:avoid;list-style:none}
+.periodo > summary::after{content:none}
+.periodo > summary b{display:block;font:700 14pt/1.15 var(--serif)}
+.periodo > summary span{display:block;font:600 8pt var(--sans);color:var(--rosso);letter-spacing:.04em;margin-top:.6mm}
+.periodo .testo-lungo{padding:0}
+#storia,#forma,#scrittori{break-before:page}
+#fonti{break-before:auto;margin-top:9mm}
+#fonti ul{columns:2;column-gap:8mm;font-size:7.6pt;line-height:1.3;padding-left:4mm}
+#fonti li{margin:0 0 .8mm;break-inside:avoid}
+/* passeggiate: con gli approfondimenti le tappe tornano a tutta larghezza */
+.giro .tappa.breve{display:grid;grid-template-columns:44mm 1fr;width:auto;margin:0;padding:3.5mm 0 2.5mm}
+.giro .tappa.breve:not(:has(> .foto.pronta)){grid-template-columns:1fr}
+.giro .tappa.breve > .foto img{width:44mm;height:32mm}
+.giro .tappa.breve > .foto{margin:0}
+
+/* didascalie descrittive e foto verticali nei testi lunghi */
+.foto figcaption .cosa{display:block;font:italic 400 7.6pt/1.25 var(--serif);color:var(--inchiostro);margin-bottom:.3mm}
+.testo-lungo .foto.verticale{float:right;width:27mm;max-width:none;margin:.6mm 0 1.6mm 3mm}
+.testo-lungo .foto.verticale img{width:100%;height:auto}
+.testo-lungo h4,.testo-lungo dt{clear:none}
+li,dd{orphans:3;widows:3}
+/* A tavola: la sezione e' gia' su due colonne, i testi lunghi al suo interno restano su una */
+#tavola .testo-lungo{columns:auto;column-rule:0}
+#tavola .periodo{break-inside:auto}
+#tavola .testo-lungo .foto img{height:34mm}
+/* le passeggiate si susseguono senza salto di pagina */
+.giro + .giro{break-before:auto;margin-top:9mm;border-top:.25mm solid var(--riga);padding-top:5mm}
+.periodo > summary::after,.periodo[open] > summary::after{content:none !important;display:none !important}

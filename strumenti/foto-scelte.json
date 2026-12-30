@@ -61,44 +61,19 @@
   "kren": "Knacker mit Senf und Kren.jpg",
   "putizza": "Potica (9501040588).jpg",
   "revoltella-ritratto": "Barone Pasquale Revoltella.jpg",
-  "piazza-venezia": "Piazza Venezia Trieste.jpg"
+  "piazza-venezia": "Piazza Venezia Trieste.jpg",
+  "cucherna": "Tor Cucherna Trieste 2026-01-22 02.jpg",
+  "questura": "Questura di Trieste 3.jpg",
+  "mariamaggiore": "Triest S.Maria Maggiore.jpg",
+  "grisa": "Santuario Mariano di Monte Grisa - Trieste, Italia - 15 Aprile 2022.jpg",
+  "faro": "Faro della Vittoria Trieste 04.jpg",
+  "svevo": "Italo Svevo, Piazza Attilio Hortis.jpg",
+  "cavana": "Trieste, Italia Sept 2026 - 12.jpg",
+  "joyce": "James Joyce Statue, Canale Grande, Trieste (IT).jpg",
+  "gopcevich": "Trieste - Palazzo Gopcevich - 2026-09-10 21-14-21 001.jpeg",
+  "verdi": "Trieste - Teatro Lirico Giuseppe Verdi (24827397298).jpg",
+  "stellapolare": "Caffe-stella-polare-trieste-2020.jpg",
+  "giganti": "Trieste - Scala dei Giganti 1.jpg"
  },
- "cerca": {
-  "joyce2": [
-   "Joyce Trieste",
-   "James Joyce Ponte Rosso",
-   "Statua Joyce Trieste"
-  ],
-  "obelisco2": [
-   "Obelisco Opicina",
-   "Opicina Obelisk",
-   "Obelisco di Opicina"
-  ],
-  "tommaseo2": [
-   "Caffè Tommaseo",
-   "Caffe Tommaseo Trieste",
-   "Piazza Tommaseo Trieste"
-  ],
-  "pepi2": [
-   "Buffet da Pepi",
-   "Buffet Pepi Trieste",
-   "Trieste buffet"
-  ],
-  "verdi2": [
-   "Teatro Verdi Trieste",
-   "Teatro Lirico Giuseppe Verdi Trieste"
-  ],
-  "gopcevich2": [
-   "Palazzo Gopcevich",
-   "Gopcevich Trieste"
-  ],
-  "stellapolare2": [
-   "Stella Polare Trieste",
-   "Caffè Stella Polare"
-  ],
-  "giganti2": [
-   "Scala dei Giganti Trieste",
-   "Scala dei Giganti"
-  ]
- }
+ "cerca": {}
 }

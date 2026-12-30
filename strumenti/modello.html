@@ -125,6 +125,42 @@ td:first-child{white-space:nowrap;font-weight:600}
 .mappa.statica svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .mappa.statica .segnaposto{position:absolute;transform:translate(-50%,-50%);cursor:pointer;line-height:24px}
 .mappa.statica .osm{position:absolute;right:0;bottom:0;background:rgba(255,255,255,.8);color:#333;font-size:10px;padding:1px 5px}
+.approfondimento{border-top:1px solid var(--riga)}
+.approfondimento > summary{list-style:none;cursor:pointer;padding:13px 14px;font-weight:700;font-size:15.5px;color:var(--rosso);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.approfondimento > summary::-webkit-details-marker,.periodo > summary::-webkit-details-marker{display:none}
+.approfondimento > summary::after{content:"+";font:400 24px/1 var(--sans)}
+.approfondimento[open] > summary::after{content:"\2212"}
+.approfondimento .chiudi{display:none}
+.approfondimento[open] .apri{display:none}
+.approfondimento[open] .chiudi{display:inline}
+.testo-lungo{padding:0 14px 18px}
+.testo-lungo p,.testo-lungo li,.testo-lungo dd{font-size:16.5px;line-height:1.62}
+.testo-lungo h4{font:700 19px/1.25 var(--serif);letter-spacing:0;text-transform:none;color:var(--inchiostro);margin:20px 0 6px;border:0;padding:0}
+.testo-lungo > h4:first-child{margin-top:4px}
+.testo-lungo ul{margin:0 0 14px;padding-left:20px}
+.testo-lungo li{margin:0 0 6px}
+.testo-lungo dl{margin:0 0 14px}
+.testo-lungo dt{font:700 17px/1.3 var(--serif);margin-top:12px}
+.testo-lungo dd{margin:2px 0 0}
+.testo-lungo .foto{display:block;margin:6px 0 14px}
+.testo-lungo .foto img{display:block;width:100%;height:auto;max-height:260px;object-fit:cover}
+.testo-lungo .foto figcaption{font-size:11px;color:var(--tenue);padding:4px 0 0;overflow-wrap:anywhere}
+.foto figcaption .cosa{display:block;font:italic 400 14px/1.35 var(--serif);color:var(--inchiostro);margin-bottom:1px}
+.testo-lungo .foto.verticale{float:right;width:42%;max-width:220px;margin:4px 0 10px 14px}
+.testo-lungo .foto.verticale img{height:auto;max-height:none}
+.testo-lungo h4,.testo-lungo dt{clear:both}
+.testo-lungo::after{content:"";display:block;clear:both}
+.rimando{font-size:14.5px;font-weight:600}
+.periodo{border-bottom:1px solid var(--riga)}
+.periodo:first-of-type{border-top:1px solid var(--riga)}
+.periodo > summary{list-style:none;cursor:pointer;padding:14px 0;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center}
+.periodo > summary b{font:700 20px/1.2 var(--serif);grid-column:1}
+.periodo > summary span{grid-column:1;font-size:13.5px;color:var(--tenue);font-weight:600}
+.periodo > summary::after{content:"+";grid-column:2;grid-row:1 / span 2;font:400 26px/1 var(--sans);color:var(--rosso)}
+.periodo[open] > summary::after{content:"\2212"}
+.periodo .testo-lungo{padding:0 0 18px}
+#fonti ul{padding-left:20px;font-size:14.5px}
+#fonti li{margin:0 0 5px;overflow-wrap:anywhere}
 #crediti ul{list-style:none;padding:0;margin:0;font-size:12.5px;color:var(--tenue)}
 #crediti li{padding:3px 0;overflow-wrap:anywhere}
 #crediti a{color:inherit}
@@ -188,13 +224,19 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
   <a class="voce" href="#sab">Sabato 2 gennaio<small>San Giusto, il tram di Opicina, la Napoleonica</small></a>
   <a class="voce" href="#dom">Domenica 3 gennaio<small>Sinagoga, caffè, Risiera di San Sabba</small></a>
   <h2>La guida</h2>
-  <a class="voce" href="#citta">La città in breve</a>
   <a class="voce" href="#programma">Programma e alloggio</a>
   <a class="voce" href="#passeggiate">Passeggiate in centro<small>Tre percorsi a piedi con mappa</small></a>
   <a class="voce" href="#fuori">Fuori programma<small>Grotta Gigante, Revoltella, Immaginario</small></a>
-  <a class="voce" href="#tavola">A tavola</a>
+  <h2>Capire Trieste</h2>
+  <a class="voce" href="#citta">La città in breve</a>
+  <a class="voce" href="#storia">La storia<small>Da Tergeste al ritorno all'Italia</small></a>
+  <a class="voce" href="#forma">Come è costruita la città<small>Colle, borghi, Rive, Carso, bora</small></a>
+  <a class="voce" href="#scrittori">Gli scrittori<small>Svevo, Saba, Joyce</small></a>
+  <a class="voce" href="#tavola">A tavola<small>Buffet, caffè, osmize</small></a>
+  <h2>In pratica</h2>
   <a class="voce" href="#muoversi">Come muoversi</a>
   <a class="voce" href="#pratica">Orari e verifiche</a>
+  <a class="voce" href="#fonti">Fonti e crediti</a>
 </nav>
 
 <header class="copertina" id="inizio">
@@ -226,9 +268,23 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
   <p>La città si legge in tre fasce. Sul mare ci sono le Rive e piazza Unità. Alle spalle della piazza, verso nord, il Borgo Teresiano con il Canal Grande; verso sud Cittavecchia e il colle di San Giusto, con i resti romani e la cattedrale. Sopra tutto, a circa 300 metri di quota, l'altopiano del Carso.</p>
   <p>Il centro si gira a piedi: da piazza Unità al Canal Grande sono dieci minuti, al colle di San Giusto un quarto d'ora in salita. Miramare, la Risiera e il Carso si raggiungono in auto; a Opicina si sale con il tram.</p>
 
+  <p class="rimando"><a href="#storia">La storia per esteso</a> · <a href="#forma">Come è costruita la città</a></p>
+
   <div class="riquadro">
     <p><b>La bora.</b> È il vento di nord-est che scende dal Carso a raffiche; d'inverno può superare i 100 km/h. Quando soffia forte si lasciano perdere il Molo Audace e la Strada Napoleonica, che sono i due punti più esposti, e si resta tra musei e caffè.</p>
   </div>
+</section>
+
+<section id="storia">
+  <p class="capitolo">Capire Trieste</p>
+  <h2>La storia</h2>
+  <!--capitolo:storia-->
+</section>
+
+<section id="forma">
+  <p class="capitolo">Capire Trieste</p>
+  <h2>Come è costruita la città</h2>
+  <!--capitolo:forma-->
 </section>
 
 <section id="programma">
@@ -286,7 +342,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     <li><label><input type="checkbox" data-k="miramare"><span>Castello di Miramare, venerdì 1 alle 11. Nei festivi chi arriva senza prenotazione entra solo se c'è posto: biglietti su <a href="https://www.coopculture.it/it/poi/museo-storico-e-parco-del-castello-di-miramare/">CoopCulture</a>.</span></label></li>
     <li><label><input type="checkbox" data-k="pranzo1"><span>Pranzo di venerdì 1 in centro: a Capodanno molti locali sono chiusi o lavorano solo su prenotazione.</span></label></li>
     <li><label><input type="checkbox" data-k="pranzo2"><span>Pranzo di sabato 2: il Buffet da Pepi non accetta prenotazioni. Se si vuole un tavolo sicuro per sette, prenotare in un altro locale.</span></label></li>
-    <li><label><input type="checkbox" data-k="sinagoga"><span>Sinagoga, domenica 3: visite guidate alle 10:00 e alle 11:30. Conviene scrivere prima a <a href="mailto:visit@triestebraica.it">visit@triestebraica.it</a> per conferma.</span></label></li>
+    <li><label><input type="checkbox" data-k="sinagoga"><span>Sinagoga, domenica 3: visite guidate alle 10:00 e alle 11:30, senza prenotazione per i singoli. Il calendario delle chiusure è sul sito: per sicurezza si può scrivere a <a href="mailto:visit@triestebraica.it">visit@triestebraica.it</a>.</span></label></li>
     <li><label><input type="checkbox" data-k="grotta"><span>Solo se decidete di andarci: Grotta Gigante, <a href="https://www.grottagigante.it">grottagigante.it</a>, telefono 040 327312.</span></label></li>
   </ul>
 </section>
@@ -306,7 +362,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
   <div class="mappa" data-carta="golfo"></div>
   <p class="didascalia">I numeri corrispondono alle tappe. Per la navigazione usare i tasti di ogni tappa.</p>
 
-  <article data-lat="45.70253" data-lng="13.71246" class="tappa" data-q="Castello di Miramare, Trieste"><figure class="foto" data-foto="miramare"></figure>
+  <article id="scheda-miramare" data-lat="45.70253" data-lng="13.71246" class="tappa" data-q="Castello di Miramare, Trieste"><figure class="foto" data-foto="miramare"></figure>
     <div class="corpo">
       <div class="testa"><span class="num">1</span><div><h3>Castello di Miramare <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">11:00 · 1 ora e mezza</p></div></div>
       <p>L'arciduca Ferdinando Massimiliano, fratello dell'imperatore Francesco Giuseppe, lo fece costruire tra il 1856 e il 1860 su progetto di Carl Junker, a picco sul mare. Ci visse pochi anni con la moglie Carlotta del Belgio. Nel 1864 partì da qui per diventare imperatore del Messico; fu fucilato a Querétaro nel 1867.</p>
@@ -314,12 +370,13 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
       <dl class="scheda">
         <div><dt>Orario</dt><dd>1° gennaio 10:00–18:00. Gli altri giorni 9:00–19:00, ultimo ingresso 18:30</dd></div>
         <div><dt>Biglietto</dt><dd>Intero 15 €. Gratuito sotto i 18 anni, 2 € dai 18 ai 25</dd></div>
-        <div><dt>Auto</dt><dd>Parcheggio limitato al Bivio di Miramare; da quel lato la biglietteria è alle Scuderie</dd></div>
+        <div><dt>Biglietteria</dt><dd>Dal dicembre 2026 il sito del museo la indica alle Scuderie e al Castelletto, non più al castello</dd></div>
+        <div><dt>Auto</dt><dd>Parcheggio limitato al Bivio di Miramare, dal lato delle Scuderie</dd></div>
       </dl>
     </div>
-  </article>
+  <!--approfondimento:miramare--></article>
 
-  <article data-lat="45.70380" data-lng="13.71462" class="tappa" data-q="Parco di Miramare, Trieste"><figure class="foto" data-foto="parco"></figure>
+  <article id="scheda-parco" data-lat="45.70380" data-lng="13.71462" class="tappa" data-q="Parco di Miramare, Trieste"><figure class="foto" data-foto="parco"></figure>
     <div class="corpo">
       <div class="testa"><span class="num">2</span><div><h3>Parco di Miramare <span class="stelle" title="merita una sosta">★</span></h3><p class="ora">12:30 · 45 minuti</p></div></div>
       <p>Ventidue ettari di giardino piantati su un promontorio di roccia carsica che a metà Ottocento era nudo. Massimiliano fece portare la terra e scelse le piante di persona: cedri, sequoie, cipressi, lecci. I viali scendono verso il mare e si aprono sul castello bianco.</p>
@@ -328,7 +385,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
         <div><dt>Ingresso</dt><dd>Gratuito</dd></div>
       </dl>
     </div>
-  </article>
+  <!--approfondimento:parco--></article>
 
   <article class="tappa" data-nomappa="1" data-q="Piazza Unità d'Italia, Trieste">
     <div class="corpo">
@@ -337,28 +394,28 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     </div>
   </article>
 
-  <article data-lat="45.65219" data-lng="13.77220" class="tappa" data-q="Ponte Rosso, Canal Grande, Trieste"><figure class="foto" data-foto="canale"></figure>
+  <article id="scheda-teresiano" data-lat="45.65219" data-lng="13.77220" class="tappa" data-q="Ponte Rosso, Canal Grande, Trieste"><figure class="foto" data-foto="canale"></figure>
     <div class="corpo">
       <div class="testa"><span class="num">4</span><div><h3>Le Rive e il Borgo Teresiano <span class="stelle" title="merita una sosta">★</span></h3><p class="ora">15:00 · 1 ora e un quarto</p></div></div>
       <p>La prima passeggiata: dal Canal Grande, con le due chiese sul fondo e la statua di Joyce sul Ponte Rosso, lungo le Rive fino a piazza Unità. È tutta in piano. Il percorso tappa per tappa è nel capitolo "Passeggiate in centro".</p>
       <div class="azioni"><a class="tasto chiaro" href="#giro-rive">Apri la passeggiata</a></div>
     </div>
-  </article>
+  <!--approfondimento:teresiano--></article>
 
-  <article data-lat="45.65229" data-lng="13.76608" class="tappa" data-q="Molo Audace, Trieste"><figure class="foto" data-foto="molo"></figure>
+  <article id="scheda-molo" data-lat="45.65229" data-lng="13.76608" class="tappa" data-q="Molo Audace, Trieste"><figure class="foto" data-foto="molo"></figure>
     <div class="corpo">
       <div class="testa"><span class="num">5</span><div><h3>Molo Audace al tramonto <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">16:15 · il sole tramonta verso le 16:30</p></div></div>
       <p>Una passeggiata di pietra lunga 246 metri dentro il mare, costruita tra il 1743 e il 1751 sopra il relitto del vascello San Carlo, affondato in porto nel 1740. Si chiama così dal cacciatorpediniere Audace, la prima nave italiana ad attraccare a Trieste, il 3 novembre 1918. In punta c'è una rosa dei venti in bronzo, del 1925. Voltandosi si ha tutta la città di fronte.</p>
     </div>
-  </article>
+  <!--approfondimento:molo--></article>
 
-  <article data-lat="45.65010" data-lng="13.76770" class="tappa" data-q="Piazza Unità d'Italia, Trieste"><figure class="foto" data-foto="unita-sera"></figure>
+  <article id="scheda-unita" data-lat="45.65010" data-lng="13.76770" class="tappa" data-q="Piazza Unità d'Italia, Trieste"><figure class="foto" data-foto="unita-sera"></figure>
     <div class="corpo">
       <div class="testa"><span class="num">6</span><div><h3>Piazza Unità d'Italia, di sera <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">Dalle 17:00</p></div></div>
       <p>Tre lati di palazzi e il quarto aperto sul mare. In fondo il Municipio di Giuseppe Bruni (1875), a destra guardando il mare il palazzo del Lloyd Triestino, a sinistra il palazzo del Governo con i mosaici dorati. Davanti al Municipio la fontana dei Quattro Continenti, di metà Settecento.</p>
       <p>Con il buio le facciate sono illuminate e nel selciato si accendono file di luci blu: segnano il punto in cui arrivava il mare prima che il vecchio porto interno venisse interrato. Sulla piazza c'è il Caffè degli Specchi, aperto nel 1839.</p>
     </div>
-  </article>
+  <!--approfondimento:unita--></article>
 </section>
 
 <section id="sab" class="gruppo">
@@ -371,7 +428,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
   <div class="mappa" data-carta="centro"></div>
   <p class="didascalia">Il centro. La tappa 6, l'Obelisco di Opicina, è fuori carta, sull'altopiano a nord-est.</p>
 
-  <article data-lat="45.64690" data-lng="13.77418" class="tappa" data-q="Castello di San Giusto, Trieste"><figure class="foto" data-foto="castello"></figure>
+  <article id="scheda-castello" data-lat="45.64690" data-lng="13.77418" class="tappa" data-q="Castello di San Giusto, Trieste"><figure class="foto" data-foto="castello"></figure>
     <div class="corpo">
       <div class="testa"><span class="num">1</span><div><h3>Castello di San Giusto <span class="stelle" title="merita una sosta">★</span></h3><p class="ora">10:00 · 1 ora</p></div></div>
       <p>La fortezza in cima al colle, cresciuta per aggiunte dal Quattrocento fino all'ultimo bastione, del 1630. Si viene soprattutto per il giro dei bastioni: da lassù si vedono i tetti della città, il porto e, con l'aria limpida, la costa istriana e le Alpi. All'interno ci sono il museo delle armi e il Lapidario Tergestino, con iscrizioni e sculture della città romana.</p>
@@ -381,9 +438,9 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
         <div><dt>Salita</dt><dd>A piedi da piazza Unità, un quarto d'ora ripido; con i bambini conviene un taxi all'andata</dd></div>
       </dl>
     </div>
-  </article>
+  <!--approfondimento:castello--></article>
 
-  <article data-lat="45.64654" data-lng="13.77250" class="tappa" data-q="Cattedrale di San Giusto, Trieste"><figure class="foto" data-foto="cattedrale"></figure>
+  <article id="scheda-cattedrale" data-lat="45.64654" data-lng="13.77250" class="tappa" data-q="Cattedrale di San Giusto, Trieste"><figure class="foto" data-foto="cattedrale"></figure>
     <div class="corpo">
       <div class="testa"><span class="num">2</span><div><h3>Cattedrale di San Giusto <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">11:00 · 30 minuti</p></div></div>
       <p>Nel Trecento due chiese affiancate, quella di Santa Maria e il sacello di San Giusto, furono unite in un solo edificio: per questo la pianta è larga e irregolare. Nelle absidi laterali restano i mosaici del XII e XIII secolo. In facciata c'è un grande rosone gotico; il campanile ingloba i resti di un tempio romano, visibili alla base.</p>
@@ -392,29 +449,29 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
         <div><dt>Ingresso</dt><dd>Gratuito; durante le funzioni non si visita</dd></div>
       </dl>
     </div>
-  </article>
+  <!--approfondimento:cattedrale--></article>
 
-  <article data-lat="45.64921" data-lng="13.77167" class="tappa" data-q="Teatro Romano, Trieste"><figure class="foto" data-foto="teatro"></figure>
+  <article id="scheda-cittavecchia" data-lat="45.64921" data-lng="13.77167" class="tappa" data-q="Teatro Romano, Trieste"><figure class="foto" data-foto="teatro"></figure>
     <div class="corpo">
       <div class="testa"><span class="num">3</span><div><h3>Discesa per Cittavecchia <span class="stelle" title="merita una sosta">★</span></h3><p class="ora">11:40 · 45 minuti</p></div></div>
       <p>Si scende a piedi per le vie strette del quartiere medievale: l'Arco di Riccardo, porta romana del I secolo avanti Cristo rimasta tra le case, le chiese di San Silvestro e di Santa Maria Maggiore, e in fondo il Teatro Romano. Il percorso tappa per tappa è nel capitolo "Passeggiate in centro".</p>
       <div class="azioni"><a class="tasto chiaro" href="#giro-colle">Apri la passeggiata</a></div>
     </div>
-  </article>
+  <!--approfondimento:cittavecchia--></article>
 
-  <article data-lat="45.65078" data-lng="13.77034" class="tappa" data-q="Buffet da Pepi, Trieste"><figure class="foto" data-foto="pepi"></figure>
+  <article id="scheda-buffet" data-lat="45.65078" data-lng="13.77034" class="tappa" data-q="Buffet da Pepi, Trieste"><figure class="foto" data-foto="pepi|kren"></figure>
     <div class="corpo">
       <div class="testa"><span class="num">4</span><div><h3>Pranzo in un buffet</h3><p class="ora">12:15 · 1 ora</p></div></div>
       <p>Il buffet è la trattoria triestina del bollito di maiale. Il più noto è il Buffet da Pepi, in via Cassa di Risparmio 3, aperto nel 1897, a due passi da piazza della Borsa: orario continuato dalle 8:30 alle 22 da lunedì a sabato, la domenica dalle 10 alle 16. Non accetta prenotazioni, quindi in sette conviene sedersi prima delle 12:30. Cosa ordinare è spiegato nel capitolo "A tavola".</p>
     </div>
-  </article>
+  <!--approfondimento:buffet--></article>
 
-  <article data-lat="45.65505" data-lng="13.77534" class="tappa" data-q="Piazza Dalmazia, Trieste"><figure class="foto" data-foto="tram"></figure>
+  <article id="scheda-tram" data-lat="45.65505" data-lng="13.77534" class="tappa" data-q="Piazza Dalmazia, Trieste"><figure class="foto" data-foto="tram"></figure>
     <div class="corpo">
       <div class="testa"><span class="num">5</span><div><h3>Il tram di Opicina <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">14:30 da piazza Dalmazia · circa 25 minuti di corsa</p></div></div>
       <p>È in servizio dal 9 settembre 1902 e collega il centro con Opicina, sull'altopiano: 5,2 chilometri per salire da 3 a 329 metri di quota. Non esiste un'altra linea così: per metà è un tram normale, per metà una funicolare.</p>
       <p>Nel tratto più ripido, tra piazza Scorcola e Vetta Scorcola, ottocento metri in cui la pendenza arriva al 26 per cento, nessun tram ce la farebbe da solo. All'inizio c'era una cremagliera con una piccola locomotiva di spinta. Dal 1928 c'è una fune: la vettura si appoggia a un carro spintore agganciato al cavo, che la spinge in salita e la trattiene in discesa, mentre sull'altro binario scende il carro gemello a fare da contrappeso. In cima il tram si stacca e prosegue da solo, con i suoi motori, tra le ville e i boschi di Cologna e Conconello.</p>
-      <p>Le vetture in servizio sono del 1935 e del 1942. Il tram ha una sua canzone popolare, "El tram de Opcina", nata dopo un deragliamento dei primi mesi. La storia recente è fatta di lunghe soste: fermo dal 14 agosto 2016 dopo uno scontro tra due vetture, è ripartito il 1° febbraio 2025, si è fermato di nuovo nell'autunno 2025 ed è tornato in servizio nell'estate 2026.</p>
+      <p>Le vetture in servizio sono del 1935 e del 1942. Il tram ha una sua canzone popolare, "El tram de Opcina", nata dopo un deragliamento dei primi mesi. La storia recente è fatta di lunghe soste: fermo dal 16 agosto 2016 dopo uno scontro tra due vetture, è ripartito il 1° febbraio 2025, si è fermato di nuovo nell'autunno 2025 ed è tornato in servizio nell'estate 2026.</p>
       <figure class="foto interna" data-foto="tram-funicolare"></figure>
       <p>Dove sedersi: in salita il golfo si apre sul lato sinistro, dopo la funicolare. Si scende alla fermata Obelisco.</p>
       <dl class="scheda">
@@ -425,9 +482,9 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
       </dl>
       <div class="azioni"><a class="tasto chiaro" target="_blank" rel="noopener" href="https://www.triestetrasporti.it/sites/default/files/attachments/orari_linea_2_tram.pdf">Orario del tram</a></div>
     </div>
-  </article>
+  <!--approfondimento:tram--></article>
 
-  <article data-lat="45.68000" data-lng="13.78110" class="tappa" data-q="Obelisco di Opicina, Trieste"><figure class="foto" data-foto="napoleonica|panorama|obelisco"></figure>
+  <article id="scheda-napoleonica" data-lat="45.68000" data-lng="13.78110" class="tappa" data-q="Obelisco di Opicina, Trieste"><figure class="foto" data-foto="napoleonica|panorama|obelisco"></figure>
     <div class="corpo">
       <div class="testa"><span class="num">6</span><div><h3>Obelisco e Strada Napoleonica <span class="stelle" title="merita una sosta">★</span></h3><p class="ora">15:00 · 1 ora, tramonto verso le 16:30</p></div></div>
       <p>L'obelisco ricorda la visita dell'imperatore Francesco I nel 1830. Da lì parte la Napoleonica, una strada bianca in piano a picco sulla città, chiusa alle auto: va bene anche con i bambini. Bastano dieci minuti di cammino per avere sotto di sé il golfo intero, da Miramare alla punta dell'Istria. Si torna indietro per la stessa via e si riprende il tram all'Obelisco.</p>
@@ -435,14 +492,14 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
         <div><dt>Con la bora</dt><dd>Il sentiero è esposto: si fa solo la corsa in tram, andata e ritorno</dd></div>
       </dl>
     </div>
-  </article>
+  <!--approfondimento:napoleonica--></article>
 
-  <article data-lat="45.65282" data-lng="13.78028" class="tappa" data-q="Caffè San Marco, via Battisti 18, Trieste"><figure class="foto" data-foto="sanmarco-interno|sanmarco"></figure>
+  <article id="scheda-sanmarco" data-lat="45.65282" data-lng="13.78028" class="tappa" data-q="Caffè San Marco, via Battisti 18, Trieste"><figure class="foto" data-foto="sanmarco|sanmarco-interno"></figure>
     <div class="corpo">
       <div class="testa"><span class="num">7</span><div><h3>Caffè San Marco</h3><p class="ora">17:30</p></div></div>
       <p>A cinque minuti a piedi dal capolinea del tram, in via Battisti 18. Aperto il 3 gennaio 1914, ha ancora la sala in stile Secessione viennese: tavolini di marmo con le gambe in ghisa, medaglioni dipinti alle pareti, foglie di caffè in bronzo sul soffitto. All'interno c'è una libreria. Ci sono passati Joyce, Svevo, Saba e, fino a oggi, Claudio Magris.</p>
     </div>
-  </article>
+  <!--approfondimento:sanmarco--></article>
 </section>
 
 <section id="dom" class="gruppo">
@@ -455,24 +512,25 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
   <div class="mappa" data-carta="centro"></div>
   <p class="didascalia">Il centro. La tappa 4, la Risiera di San Sabba, è fuori carta, cinque chilometri a sud.</p>
 
-  <article data-lat="45.65324" data-lng="13.78014" class="tappa" data-q="Sinagoga di Trieste, via San Francesco d'Assisi 19"><figure class="foto" data-foto="sinagoga"></figure>
+  <article id="scheda-sinagoga" data-lat="45.65324" data-lng="13.78014" class="tappa" data-q="Sinagoga di Trieste, via San Francesco d'Assisi 19"><figure class="foto" data-foto="sinagoga"></figure>
     <div class="corpo">
       <div class="testa"><span class="num">1</span><div><h3>Sinagoga <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">10:00 oppure 11:30 · visita guidata</p></div></div>
-      <p>Costruita tra il 1908 e il 1912 dagli architetti Ruggero e Arduino Berlam, padre e figlio, al posto di quattro sinagoghe più piccole. È tra le più grandi d'Europa: una grande aula a cupola, con rosoni e decorazioni che si ispirano all'architettura siriaca antica. Racconta il peso che la comunità ebraica aveva nella Trieste dei commerci e delle assicurazioni. Fu chiusa dopo le leggi razziali del 1938 e devastata durante l'occupazione tedesca.</p>
+      <p>Costruita tra il 1908 e il 1912 dagli architetti Ruggero e Arduino Berlam, padre e figlio, al posto di quattro sinagoghe più piccole. È tra le più grandi d'Europa: una grande aula a cupola, con rosoni e decorazioni che si ispirano all'architettura siriaca antica. Racconta il peso che la comunità ebraica aveva nella Trieste dei commerci e delle assicurazioni. Dopo le leggi razziali del 1938 fu chiusa, nel 1942 devastata da squadre fasciste, e sotto l'occupazione tedesca ridotta a deposito di beni sequestrati.</p>
       <dl class="scheda">
-        <div><dt>Visite</dt><dd>La domenica alle 10:00 e alle 11:30, solo guidate. Chiusa il sabato e nelle festività ebraiche e civili</dd></div>
-        <div><dt>Biglietto</dt><dd>8 € intero, 5 € ridotto studenti, guida compresa</dd></div>
+        <div><dt>Visite</dt><dd>La domenica alle 10:00 e alle 11:30, solo guidate. Per i singoli non serve prenotare: ci si presenta all'ingresso qualche minuto prima. Niente visite il sabato e nelle festività ebraiche e nazionali</dd></div>
+        <div><dt>Abbigliamento</dt><dd>Spalle e gambe coperte; agli uomini è chiesto di coprire il capo</dd></div>
+        <div><dt>Biglietto</dt><dd>8 € intero, 5 € ridotto, guida compresa (una pagina del sito riporta ancora 7 € e 4 €)</dd></div>
         <div><dt>Indirizzo</dt><dd>Via San Francesco d'Assisi 19</dd></div>
         <div><dt>Contatti</dt><dd><a href="https://www.triestebraica.it">triestebraica.it</a> · <a href="mailto:visit@triestebraica.it">visit@triestebraica.it</a></dd></div>
       </dl>
     </div>
-  </article>
+  <!--approfondimento:sinagoga--></article>
 
-  <article data-lat="45.65037" data-lng="13.77323" class="tappa" data-q="Libreria Antiquaria Umberto Saba, via San Nicolò 30, Trieste"><figure class="foto" data-foto="saba|tommaseo"></figure>
+  <article data-lat="45.65037" data-lng="13.77323" class="tappa" data-q="Libreria Antiquaria Umberto Saba, via San Nicolò 30, Trieste"><figure class="foto" data-foto="saba"></figure>
     <div class="corpo">
       <div class="testa"><span class="num">2</span><div><h3>Gli scrittori e l'ultimo caffè</h3><p class="ora">11:15 · 1 ora</p></div></div>
       <p>Dalla sinagoga si torna verso il mare per le vie degli scrittori: la libreria di Umberto Saba in via San Nicolò, la sua statua lì davanti, il Caffè Tommaseo sulle Rive. Il percorso è nel capitolo "Passeggiate in centro".</p>
-      <div class="azioni"><a class="tasto chiaro" href="#giro-scrittori">Apri la passeggiata</a></div>
+      <div class="azioni"><a class="tasto chiaro" href="#giro-scrittori">Apri la passeggiata</a><a class="tasto chiaro" href="#scrittori">Capitolo sugli scrittori</a></div>
     </div>
   </article>
 
@@ -483,19 +541,20 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
     </div>
   </article>
 
-  <article data-lat="45.62094" data-lng="13.78934" class="tappa" data-q="Risiera di San Sabba, via Palatucci 5, Trieste"><figure class="foto" data-foto="risiera-interno|risiera"></figure>
+  <article id="scheda-risiera" data-lat="45.62094" data-lng="13.78934" class="tappa" data-q="Risiera di San Sabba, via Palatucci 5, Trieste"><figure class="foto" data-foto="risiera-interno|risiera"></figure>
     <div class="corpo">
       <div class="testa"><span class="num">4</span><div><h3>Risiera di San Sabba <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">14:00 · 1 ora</p></div></div>
-      <p>Uno stabilimento per la pilatura del riso costruito nel 1898. Dopo l'8 settembre 1943 i nazisti lo trasformarono in campo di detenzione, di transito verso i lager del Reich e di eliminazione: è l'unico campo nazista in Italia che ebbe un forno crematorio, in funzione dal 6 aprile 1944. Vi furono uccisi partigiani, oppositori politici ed ebrei; le stime vanno da duemila a cinquemila vittime.</p>
+      <p>Uno stabilimento per la pilatura del riso costruito nel 1898. Dopo l'8 settembre 1943 i nazisti lo trasformarono in campo di detenzione, di transito verso i lager del Reich e di eliminazione: è l'unico campo nazista in Italia che ebbe un forno crematorio, in funzione dai primi di aprile del 1944. Vi furono uccisi partigiani, oppositori politici ed ebrei; le stime vanno da duemila a cinquemila vittime.</p>
       <p>I tedeschi fecero saltare il forno nella notte tra il 29 e il 30 aprile 1945. Dal 1965 la Risiera è monumento nazionale. Si entra per uno stretto corridoio tra due muri di cemento alti undici metri, voluto dall'architetto Romano Boico; all'interno restano la cella della morte, le diciassette celle di detenzione e, sul cortile, l'impronta in metallo dell'edificio del forno.</p>
       <dl class="scheda">
-        <div><dt>Orario</dt><dd>Tutti i giorni 9:00–17:00</dd></div>
+        <div><dt>Orario</dt><dd>Tutti i giorni 9:00–17:00, ultimo ingresso alle 16:30</dd></div>
         <div><dt>Ingresso</dt><dd>Gratuito</dd></div>
-        <div><dt>Indirizzo</dt><dd>Via Palatucci 5, con parcheggio accanto</dd></div>
+        <div><dt>Indirizzo</dt><dd>Via Palatucci 5, con parcheggio accanto. A fine dicembre 2026 il sito del museo avvisa che si entra temporaneamente da piazzale De Simone e che la sala delle Croci è visitabile solo in parte</dd></div>
+        <div><dt>Audioguida</dt><dd>4 € dal 1° gennaio 2027, 40 minuti, dai 12 anni; c'è anche come web app</dd></div>
         <div><dt>Con i ragazzi</dt><dd>Adatta dai 14 anni; è una visita che pesa, da non mettere a fine giornata di corsa</dd></div>
       </dl>
     </div>
-  </article>
+  <!--approfondimento:risiera--></article>
 </section>
 
 <section id="passeggiate">
@@ -512,28 +571,30 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
 
     <article data-lat="45.65137" data-lng="13.77513" class="tappa breve" data-q="Chiesa di Sant'Antonio Nuovo, Trieste"><figure class="foto" data-foto="antonio"></figure><div class="corpo">
       <div class="testa"><span class="num">1</span><div><h3>Sant'Antonio Nuovo</h3></div></div>
-      <p>La chiesa neoclassica che chiude il canale, di Pietro Nobile, finita nel 1849. Dalla scalinata si ha la vista classica: l'acqua, le barche, il mare in fondo.</p></div></article>
+      <p>La chiesa neoclassica che chiude il canale, di Pietro Nobile, finita nel 1849. Dalla scalinata si ha la vista classica: l'acqua, le barche, il mare in fondo.</p></div><!--approfondimento:antonio--></article>
     <article data-lat="45.65170" data-lng="13.77430" class="tappa breve" data-q="Chiesa di San Spiridione, Trieste"><figure class="foto" data-foto="spiridione"></figure><div class="corpo">
       <div class="testa"><span class="num">2</span><div><h3>San Spiridione <span class="stelle">★</span></h3></div></div>
-      <p>Il tempio serbo-ortodosso di Carlo Maciachini (1869), con le cupole azzurre e l'interno coperto di mosaici, icone e lampade d'argento. Si entra in silenzio.</p></div></article>
-    <article data-lat="45.65219" data-lng="13.77220" class="tappa breve" data-q="Ponte Rosso, Trieste"><figure class="foto" data-foto="ponterosso|joyce"></figure><div class="corpo">
+      <p>Il tempio serbo-ortodosso di Carlo Maciachini (1869), con le cupole azzurre e l'interno coperto di mosaici, icone e lampade d'argento. Si entra in silenzio.</p></div><!--approfondimento:spiridione--></article>
+    <article data-lat="45.65219" data-lng="13.77220" class="tappa breve" data-q="Ponte Rosso, Trieste"><figure class="foto" data-foto="ponterosso|canale"></figure><div class="corpo">
       <div class="testa"><span class="num">3</span><div><h3>Canal Grande e Ponte Rosso <span class="stelle">★</span></h3></div></div>
-      <p>Il canale fu scavato tra il 1754 e il 1756 perché i velieri scaricassero davanti ai magazzini. Sul ponte, la statua in bronzo di James Joyce che cammina tra i passanti. Nella piazza accanto si teneva il mercato.</p></div></article>
+      <p>Il canale fu scavato tra il 1754 e il 1756 perché i velieri scaricassero davanti ai magazzini. Sul ponte, la statua in bronzo di James Joyce che cammina tra i passanti. Nella piazza accanto si teneva il mercato.</p></div><!--approfondimento:canale--></article>
     <article data-lat="45.65231" data-lng="13.76984" class="tappa breve" data-q="Palazzo Carciotti, Trieste"><figure class="foto" data-foto="carciotti"></figure><div class="corpo">
       <div class="testa"><span class="num">4</span><div><h3>Palazzo Carciotti</h3></div></div>
-      <p>All'imbocco del canale sul mare, il palazzo che il mercante greco Demetrio Carciotti si fece costruire nel 1805 dall'architetto Matteo Pertsch: colonne, statue e una cupola di rame. Dà la misura delle fortune fatte con il porto franco.</p></div></article>
+      <p>All'imbocco del canale sul mare, il palazzo che il mercante greco Demetrio Carciotti si fece costruire nel 1805 dall'architetto Matteo Pertsch: colonne, statue e una cupola di rame. Dà la misura delle fortune fatte con il porto franco.</p></div><!--approfondimento:carciotti--></article>
     <article data-lat="45.65155" data-lng="13.76943" class="tappa breve" data-q="Chiesa greco-ortodossa di San Nicolò, Trieste"><figure class="foto" data-foto="nicolo"></figure><div class="corpo">
       <div class="testa"><span class="num">5</span><div><h3>San Nicolò dei Greci</h3></div></div>
-      <p>La chiesa della comunità greca, sulle Rive, di fine Settecento. All'interno un'iconostasi dorata. A fianco c'è il Caffè Tommaseo, del 1830, il più antico della città.</p></div></article>
+      <p>La chiesa della comunità greca, sulle Rive, di fine Settecento. All'interno un'iconostasi dorata. A fianco c'è il Caffè Tommaseo, del 1830, il più antico della città.</p></div><!--approfondimento:nicolo--></article>
     <article data-lat="45.65229" data-lng="13.76608" class="tappa breve" data-q="Molo Audace, Trieste"><figure class="foto" data-foto="rive"></figure><div class="corpo">
       <div class="testa"><span class="num">6</span><div><h3>Molo Audace <span class="stelle">★★</span></h3></div></div>
-      <p>Si cammina fino in punta, alla rosa dei venti, e ci si volta a guardare la città. Al tramonto è il posto giusto.</p></div></article>
+      <p>Si cammina fino in punta, alla rosa dei venti, e ci si volta a guardare la città. Al tramonto è il posto giusto.</p>
+      <p class="rimando"><a href="#scheda-molo">Scheda completa nel programma di venerdì</a></p></div></article>
     <article data-lat="45.65010" data-lng="13.76770" class="tappa breve" data-q="Piazza Unità d'Italia, Trieste"><figure class="foto" data-foto="unita"></figure><div class="corpo">
       <div class="testa"><span class="num">7</span><div><h3>Piazza Unità d'Italia <span class="stelle">★★</span></h3></div></div>
-      <p>La piazza aperta sul mare, con il Municipio sul fondo. Di sera si accendono le luci blu nel selciato.</p></div></article>
+      <p>La piazza aperta sul mare, con il Municipio sul fondo. Di sera si accendono le luci blu nel selciato.</p>
+      <p class="rimando"><a href="#scheda-unita">Scheda completa nel programma di venerdì</a></p></div></article>
     <article data-lat="45.65027" data-lng="13.77043" class="tappa breve" data-q="Piazza della Borsa, Trieste"><figure class="foto" data-foto="borsa"></figure><div class="corpo">
       <div class="testa"><span class="num">8</span><div><h3>Piazza della Borsa</h3></div></div>
-      <p>Dietro piazza Unità. Il palazzo con il pronao a colonne è la Borsa Vecchia, del 1806; accanto il Tergesteo, con la galleria coperta a croce del 1842 dove si trattavano gli affari.</p></div></article>
+      <p>Dietro piazza Unità. Il palazzo con il pronao a colonne è la Borsa Vecchia, del 1806; accanto il Tergesteo, con la galleria coperta a croce del 1842 dove si trattavano gli affari.</p></div><!--approfondimento:borsa--></article>
   </div>
 
   <div class="giro gruppo" id="giro-colle">
@@ -545,25 +606,28 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
 
     <article data-lat="45.64690" data-lng="13.77418" class="tappa breve" data-q="Castello di San Giusto, Trieste"><div class="corpo">
       <div class="testa"><span class="num">1</span><div><h3>Castello di San Giusto <span class="stelle">★</span></h3></div></div>
-      <p>Il giro dei bastioni, con la vista sulla città e sul golfo. Apre alle 10.</p></div></article>
+      <p>Il giro dei bastioni, con la vista sulla città e sul golfo. Apre alle 10.</p>
+      <p class="rimando"><a href="#scheda-castello">Scheda completa nel programma di sabato</a></p></div></article>
     <article data-lat="45.64660" data-lng="13.77320" class="tappa breve" data-q="Foro romano di San Giusto, Trieste"><figure class="foto" data-foto="foro"></figure><div class="corpo">
       <div class="testa"><span class="num">2</span><div><h3>Foro romano e Monumento ai Caduti</h3></div></div>
-      <p>Tra il castello e la cattedrale, le colonne rialzate della basilica civile romana, del II secolo. Poco oltre il monumento ai Caduti di Attilio Selva (1935) e il parco della Rimembranza.</p></div></article>
+      <p>Tra il castello e la cattedrale, le colonne rialzate della basilica civile romana, del II secolo. Poco oltre il monumento ai Caduti di Attilio Selva (1935) e il parco della Rimembranza.</p></div><!--approfondimento:foro--></article>
     <article data-lat="45.64654" data-lng="13.77250" class="tappa breve" data-q="Cattedrale di San Giusto, Trieste"><div class="corpo">
       <div class="testa"><span class="num">3</span><div><h3>Cattedrale di San Giusto <span class="stelle">★★</span></h3></div></div>
-      <p>Due chiese unite in una nel Trecento. Da vedere i mosaici delle absidi laterali e il rosone.</p></div></article>
+      <p>Due chiese unite in una nel Trecento. Da vedere i mosaici delle absidi laterali e il rosone.</p>
+      <p class="rimando"><a href="#scheda-cattedrale">Scheda completa nel programma di sabato</a></p></div></article>
     <article data-lat="45.64774" data-lng="13.76876" class="tappa breve" data-q="Arco di Riccardo, Trieste"><figure class="foto" data-foto="arco"></figure><div class="corpo">
       <div class="testa"><span class="num">4</span><div><h3>Arco di Riccardo</h3></div></div>
-      <p>Si scende per via della Cattedrale. L'arco è una porta delle mura romane del I secolo avanti Cristo, alta poco più di sette metri, rimasta incastrata tra le case.</p></div></article>
+      <p>Si scende per via della Cattedrale. L'arco è una porta delle mura romane del I secolo avanti Cristo, alta poco più di sette metri, rimasta incastrata tra le case.</p></div><!--approfondimento:arco--></article>
     <article data-lat="45.64825" data-lng="13.76898" class="tappa breve" data-q="Basilica di San Silvestro, Trieste"><figure class="foto" data-foto="silvestro"></figure><div class="corpo">
       <div class="testa"><span class="num">5</span><div><h3>San Silvestro e Santa Maria Maggiore</h3></div></div>
-      <p>Una accanto all'altra. San Silvestro, romanica, del XII secolo, è la chiesa più antica della città e oggi è il tempio valdese. Santa Maria Maggiore è la grande chiesa barocca dei gesuiti, del Seicento, in cima a una scalinata.</p></div></article>
+      <p>Una accanto all'altra. San Silvestro, romanica, del XII secolo, è la chiesa più antica della città e oggi è il tempio valdese. Santa Maria Maggiore è la grande chiesa barocca dei gesuiti, del Seicento, in cima a una scalinata.</p></div><!--approfondimento:silvestro--></article>
     <article data-lat="45.64921" data-lng="13.77167" class="tappa breve" data-q="Teatro Romano, Trieste"><div class="corpo">
       <div class="testa"><span class="num">6</span><div><h3>Teatro Romano <span class="stelle">★</span></h3></div></div>
-      <p>Ai piedi del colle. Costruito tra il I e il II secolo, sepolto per secoli sotto le case e riportato alla luce nel 1938. Si vede bene dalla strada.</p></div></article>
+      <p>Ai piedi del colle. Costruito tra il I e il II secolo, sepolto per secoli sotto le case e riportato alla luce nel 1938. Si vede bene dalla strada.</p></div><!--approfondimento:teatro--></article>
     <article data-lat="45.65010" data-lng="13.76770" class="tappa breve" data-q="Piazza Unità d'Italia, Trieste"><div class="corpo">
       <div class="testa"><span class="num">7</span><div><h3>Piazza Unità d'Italia</h3></div></div>
-      <p>Cinque minuti in piano e si è di nuovo in piazza, questa volta di giorno, a due passi dal pranzo.</p></div></article>
+      <p>Cinque minuti in piano e si è di nuovo in piazza, questa volta di giorno, a due passi dal pranzo.</p>
+      <p class="rimando"><a href="#scheda-unita">Scheda completa nel programma di venerdì</a></p></div></article>
   </div>
 
   <div class="giro gruppo" id="giro-scrittori">
@@ -575,22 +639,24 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
 
     <article data-lat="45.65324" data-lng="13.78014" class="tappa breve" data-q="Sinagoga di Trieste"><div class="corpo">
       <div class="testa"><span class="num">1</span><div><h3>Sinagoga <span class="stelle">★★</span></h3></div></div>
-      <p>La visita guidata della domenica, alle 10:00 o alle 11:30.</p></div></article>
+      <p>La visita guidata della domenica, alle 10:00 o alle 11:30.</p>
+      <p class="rimando"><a href="#scheda-sinagoga">Scheda completa nel programma di domenica</a></p></div></article>
     <article data-lat="45.65282" data-lng="13.78028" class="tappa breve" data-q="Caffè San Marco, Trieste"><figure class="foto" data-foto="sanmarco"></figure><div class="corpo">
       <div class="testa"><span class="num">2</span><div><h3>Caffè San Marco</h3></div></div>
-      <p>A cento metri dalla sinagoga. Se non ci siete stati sabato sera, è il momento.</p></div></article>
+      <p>A cento metri dalla sinagoga. Se non ci siete stati sabato sera, è il momento.</p>
+      <p class="rimando"><a href="#scheda-sanmarco">Scheda completa nel programma di sabato</a></p></div></article>
     <article data-lat="45.65166" data-lng="13.77901" class="tappa breve" data-q="Viale XX Settembre, Trieste"><div class="corpo">
       <div class="testa"><span class="num">3</span><div><h3>Viale XX Settembre</h3></div></div>
-      <p>I triestini lo chiamano "l'Acquedotto", perché sotto correva quello teresiano. È il viale alberato pedonale del passeggio, con teatri, gelaterie e caffè.</p></div></article>
-    <article data-lat="45.65037" data-lng="13.77323" class="tappa breve" data-q="Libreria Antiquaria Umberto Saba, Trieste"><figure class="foto" data-foto="saba"></figure><div class="corpo">
+      <p>I triestini lo chiamano "l'Acquedotto", perché sotto correva quello teresiano. È il viale alberato pedonale del passeggio, con teatri, gelaterie e caffè.</p></div><!--approfondimento:viale--></article>
+    <article data-lat="45.65037" data-lng="13.77323" class="tappa breve" data-q="Libreria Antiquaria Umberto Saba, Trieste"><figure class="foto" data-foto="saba-targa|saba"></figure><div class="corpo">
       <div class="testa"><span class="num">4</span><div><h3>La libreria di Saba</h3></div></div>
-      <p>In via San Nicolò. Umberto Saba la comprò nel 1919 e ci lavorò per tutta la vita. Poco lontano, all'angolo con via Dante, c'è la sua statua in bronzo, con cappello e bastone.</p></div></article>
-    <article data-lat="45.65219" data-lng="13.77220" class="tappa breve" data-q="Statua di James Joyce, Ponte Rosso, Trieste"><figure class="foto" data-foto="joyce"></figure><div class="corpo">
+      <p>In via San Nicolò 30. Umberto Saba la comprò nel 1919 e ci lavorò per più di trentacinque anni. All'angolo con via Dante c'è la sua statua in bronzo.</p></div><!--approfondimento:saba--></article>
+    <article data-lat="45.65219" data-lng="13.77220" class="tappa breve" data-q="Statua di James Joyce, Ponte Rosso, Trieste"><figure class="foto" data-foto="joyce|joyce-targa"></figure><div class="corpo">
       <div class="testa"><span class="num">5</span><div><h3>Joyce sul Ponte Rosso</h3></div></div>
-      <p>A Trieste Joyce insegnò inglese, scrisse buona parte dei "Dubliners" e cominciò l'"Ulisse". Tra i suoi allievi c'era Italo Svevo, che lui incoraggiò a pubblicare.</p></div></article>
-    <article data-lat="45.65132" data-lng="13.76914" class="tappa breve" data-q="Caffè Tommaseo, Trieste"><figure class="foto" data-foto="tommaseo"></figure><div class="corpo">
+      <p>A Trieste Joyce insegnò inglese, scrisse buona parte dei "Dubliners" e cominciò l'"Ulisse". Tra i suoi allievi c'era Italo Svevo, che lui incoraggiò a pubblicare.</p></div><!--approfondimento:joyce--></article>
+    <article data-lat="45.65132" data-lng="13.76914" class="tappa breve" data-q="Caffè Tommaseo, Trieste"><figure class="foto" data-foto="tommaseo|tommaseo-targa"></figure><div class="corpo">
       <div class="testa"><span class="num">6</span><div><h3>Caffè Tommaseo</h3></div></div>
-      <p>Sulle Rive, aperto nel 1830: stucchi bianchi, specchi e tavolini di marmo. L'ultimo "capo in b" prima di ripartire.</p></div></article>
+      <p>Sulle Rive, aperto nel 1830: stucchi bianchi, specchi e tavolini di marmo. L'ultimo "capo in b" prima di ripartire.</p></div><!--approfondimento:tommaseo--></article>
   </div>
 </section>
 
@@ -602,7 +668,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
   <div class="mappa" data-carta="golfo"></div>
   <p class="didascalia">Carta d'insieme.</p>
 
-  <article data-lat="45.70992" data-lng="13.76457" class="tappa" data-q="Grotta Gigante, Sgonico"><figure class="foto" data-foto="grotta"></figure>
+  <article id="scheda-grotta" data-lat="45.70992" data-lng="13.76457" class="tappa" data-q="Grotta Gigante, Sgonico"><figure class="foto" data-foto="grotta"></figure>
     <div class="corpo">
       <div class="testa"><span class="num">1</span><div><h3>Grotta Gigante <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">Sul Carso · 1 ora di visita, mezza giornata in tutto</p></div></div>
       <p>Una sola sala alta 98,5 metri, lunga 167 e larga 76: dal 1995 è nel Guinness dei primati come la più grande caverna turistica del mondo. Si scende con cinquecento gradini lungo la parete, si attraversa il fondo tra stalagmiti alte fino a dodici metri e si risale con altri cinquecento dalla parte opposta. Dentro ci sono 11 gradi tutto l'anno.</p>
@@ -613,9 +679,9 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
         <div><dt>Contatti</dt><dd><a href="https://www.grottagigante.it">grottagigante.it</a> · <a href="tel:+39040327312">040 327312</a></dd></div>
       </dl>
     </div>
-  </article>
+  <!--approfondimento:grotta--></article>
 
-  <article data-lat="45.64718" data-lng="13.76342" class="tappa" data-q="Museo Revoltella, via Diaz 27, Trieste"><figure class="foto" data-foto="revoltella"></figure>
+  <article id="scheda-revoltella" data-lat="45.64718" data-lng="13.76342" class="tappa" data-q="Museo Revoltella, via Diaz 27, Trieste"><figure class="foto" data-foto="revoltella"></figure>
     <div class="corpo">
       <div class="testa"><span class="num">2</span><div><h3>Museo Revoltella <span class="stelle" title="merita una sosta">★</span></h3><p class="ora">In centro · 1 ora e mezza</p></div></div>
       <p>Il palazzo del barone Pasquale Revoltella, uno dei finanziatori del canale di Suez, con gli arredi di metà Ottocento, e accanto la galleria d'arte moderna sistemata da Carlo Scarpa. È la visita giusta con la pioggia o con la bora.</p>
@@ -624,7 +690,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
         <div><dt>Gratis</dt><dd>Domenica 3 gennaio, prima domenica del mese</dd></div>
       </dl>
     </div>
-  </article>
+  <!--approfondimento:revoltella--></article>
 
   <article class="tappa" data-lat="45.6668" data-lng="13.7570" data-nomappa="1" data-q="Immaginario Scientifico, Magazzino 26, Porto Vecchio, Trieste">
     <div class="corpo">
@@ -635,6 +701,12 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
       </dl>
     </div>
   </article>
+</section>
+
+<section id="scrittori">
+  <p class="capitolo">Capire Trieste</p>
+  <h2>Gli scrittori</h2>
+  <!--capitolo:scrittori-->
 </section>
 
 <section id="tavola">
@@ -664,6 +736,8 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
 
   <h4>L'osmiza</h4>
   <p>Sul Carso i contadini possono vendere in casa, per alcune settimane l'anno, il vino e i prodotti propri: salumi, formaggio, uova sode, pane. Le aperture vanno a rotazione e sono segnalate lungo la strada da una frasca appesa a un palo. L'elenco di quelle aperte giorno per giorno è su <a href="https://www.osmize.com">osmize.com</a>.</p>
+
+  <!--capitolo:tavola-->
 </section>
 
 <section id="muoversi">
@@ -727,6 +801,12 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
   <div class="riquadro">
     <p><b>Sul telefono.</b> Per tenere la guida nella schermata Home: su iPhone, in Safari, tasto Condividi e poi "Aggiungi alla schermata Home"; su Android, in Chrome, menu con i tre puntini e poi "Aggiungi a schermata Home" o "Installa app". Dopo la prima apertura i testi si leggono anche senza rete; mappe e foto restano disponibili per le parti già viste.</p>
   </div>
+</section>
+
+<section id="fonti">
+  <p class="capitolo">Fonti</p>
+  <h2>Da dove vengono le notizie</h2>
+  <!--capitolo:fonti-->
 </section>
 
 </main>
