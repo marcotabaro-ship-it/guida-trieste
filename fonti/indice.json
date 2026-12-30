@@ -1,0 +1,1213 @@
+{
+ "storia": [
+  {
+   "lingua": "it",
+   "richiesto": "Storia di Trieste",
+   "titolo": "Storia di Trieste",
+   "url": "https://it.wikipedia.org/wiki/Storia_di_Trieste",
+   "modo": "diretto",
+   "caratteri": 76943,
+   "file": "fonti/testi/storia/it-storia-di-trieste.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Tergeste",
+   "titolo": "Tergeste",
+   "url": "https://it.wikipedia.org/wiki/Tergeste",
+   "modo": "diretto",
+   "caratteri": 92,
+   "file": "fonti/testi/storia/it-tergeste.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Porto franco di Trieste",
+   "titolo": "Porto di Trieste",
+   "url": "https://it.wikipedia.org/wiki/Porto_di_Trieste",
+   "modo": "ricerca",
+   "caratteri": 12814,
+   "file": "fonti/testi/storia/it-porto-di-trieste.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Territorio Libero di Trieste",
+   "titolo": "Territorio Libero di Trieste",
+   "url": "https://it.wikipedia.org/wiki/Territorio_Libero_di_Trieste",
+   "modo": "diretto",
+   "caratteri": 59348,
+   "file": "fonti/testi/storia/it-territorio-libero-di-trieste.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Questione triestina",
+   "titolo": "Questione triestina",
+   "url": "https://it.wikipedia.org/wiki/Questione_triestina",
+   "modo": "diretto",
+   "caratteri": 7531,
+   "file": "fonti/testi/storia/it-questione-triestina.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Zona d'operazioni del Litorale adriatico",
+   "titolo": "Zona d'operazioni del Litorale adriatico",
+   "url": "https://it.wikipedia.org/wiki/Zona_d%27operazioni_del_Litorale_adriatico",
+   "modo": "diretto",
+   "caratteri": 16040,
+   "file": "fonti/testi/storia/it-zona-d-operazioni-del-litorale-adriatico.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Narodni dom (Trieste)",
+   "titolo": "Narodni dom",
+   "url": "https://it.wikipedia.org/wiki/Narodni_dom",
+   "modo": "ricerca",
+   "caratteri": 15943,
+   "file": "fonti/testi/storia/it-narodni-dom.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Guglielmo Oberdan",
+   "titolo": "Guglielmo Oberdan",
+   "url": "https://it.wikipedia.org/wiki/Guglielmo_Oberdan",
+   "modo": "diretto",
+   "caratteri": 13202,
+   "file": "fonti/testi/storia/it-guglielmo-oberdan.txt"
+  },
+  {
+   "lingua": "en",
+   "richiesto": "Trieste",
+   "titolo": "Trieste",
+   "url": "https://en.wikipedia.org/wiki/Trieste",
+   "modo": "diretto",
+   "caratteri": 62165,
+   "file": "fonti/testi/storia/en-trieste.txt"
+  },
+  {
+   "lingua": "en",
+   "richiesto": "Free Territory of Trieste",
+   "titolo": "Free Territory of Trieste",
+   "url": "https://en.wikipedia.org/wiki/Free_Territory_of_Trieste",
+   "modo": "diretto",
+   "caratteri": 13621,
+   "file": "fonti/testi/storia/en-free-territory-of-trieste.txt"
+  },
+  {
+   "lingua": "de",
+   "richiesto": "Triest",
+   "titolo": "Triest",
+   "url": "https://de.wikipedia.org/wiki/Triest",
+   "modo": "diretto",
+   "caratteri": 98611,
+   "file": "fonti/testi/storia/de-triest.txt"
+  },
+  {
+   "lingua": "de",
+   "richiesto": "Geschichte Triests",
+   "titolo": "Trier",
+   "url": "https://de.wikipedia.org/wiki/Trier",
+   "modo": "ricerca",
+   "caratteri": 110790,
+   "file": "fonti/testi/storia/de-trier.txt"
+  }
+ ],
+ "citta": [
+  {
+   "lingua": "it",
+   "richiesto": "Trieste",
+   "titolo": "Trieste",
+   "url": "https://it.wikipedia.org/wiki/Trieste",
+   "modo": "diretto",
+   "caratteri": 158318,
+   "file": "fonti/testi/citta/it-trieste.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Borgo Teresiano",
+   "titolo": "Borgo Teresiano",
+   "url": "https://it.wikipedia.org/wiki/Borgo_Teresiano",
+   "modo": "diretto",
+   "caratteri": 1946,
+   "file": "fonti/testi/citta/it-borgo-teresiano.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Borgo Giuseppino",
+   "titolo": "Borgo Giuseppino",
+   "url": "https://it.wikipedia.org/wiki/Borgo_Giuseppino",
+   "modo": "diretto",
+   "caratteri": 4223,
+   "file": "fonti/testi/citta/it-borgo-giuseppino.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Borgo Franceschino",
+   "titolo": "Caffè San Marco",
+   "url": "https://it.wikipedia.org/wiki/Caff%C3%A8_San_Marco",
+   "modo": "ricerca",
+   "caratteri": 4420,
+   "file": "fonti/testi/citta/it-caffe-san-marco.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Città Vecchia (Trieste)",
+   "titolo": "Città Vecchia (Trieste)",
+   "url": "https://it.wikipedia.org/wiki/Citt%C3%A0_Vecchia_(Trieste)",
+   "modo": "diretto",
+   "caratteri": 6005,
+   "file": "fonti/testi/citta/it-citta-vecchia-trieste.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Colle di San Giusto",
+   "titolo": "San Giusto (Trieste)",
+   "url": "https://it.wikipedia.org/wiki/San_Giusto_(Trieste)",
+   "modo": "diretto",
+   "caratteri": 8089,
+   "file": "fonti/testi/citta/it-san-giusto-trieste.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Porto Vecchio (Trieste)",
+   "titolo": "Porto di Trieste",
+   "url": "https://it.wikipedia.org/wiki/Porto_di_Trieste",
+   "modo": "ricerca",
+   "caratteri": 12814,
+   "file": "fonti/testi/citta/it-porto-di-trieste.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Rive (Trieste)",
+   "titolo": "Trieste",
+   "url": "https://it.wikipedia.org/wiki/Trieste",
+   "modo": "ricerca",
+   "caratteri": 158318,
+   "file": "fonti/testi/citta/it-trieste.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Cavana (Trieste)",
+   "titolo": "Trieste",
+   "url": "https://it.wikipedia.org/wiki/Trieste",
+   "modo": "ricerca",
+   "caratteri": 158318,
+   "file": "fonti/testi/citta/it-trieste.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Ghetto di Trieste",
+   "titolo": "Città Vecchia (Trieste)",
+   "url": "https://it.wikipedia.org/wiki/Citt%C3%A0_Vecchia_(Trieste)",
+   "modo": "ricerca",
+   "caratteri": 6005,
+   "file": "fonti/testi/citta/it-citta-vecchia-trieste.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Viale XX Settembre (Trieste)",
+   "titolo": "Viale XX Settembre",
+   "url": "https://it.wikipedia.org/wiki/Viale_XX_Settembre",
+   "modo": "ricerca",
+   "caratteri": 1160,
+   "file": "fonti/testi/citta/it-viale-xx-settembre.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Barcola",
+   "titolo": "Barcola",
+   "url": "https://it.wikipedia.org/wiki/Barcola",
+   "modo": "diretto",
+   "caratteri": 2874,
+   "file": "fonti/testi/citta/it-barcola.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Faro della Vittoria",
+   "titolo": "Faro della Vittoria",
+   "url": "https://it.wikipedia.org/wiki/Faro_della_Vittoria",
+   "modo": "diretto",
+   "caratteri": 106,
+   "file": "fonti/testi/citta/it-faro-della-vittoria.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Bora",
+   "titolo": "Bora",
+   "url": "https://it.wikipedia.org/wiki/Bora",
+   "modo": "diretto",
+   "caratteri": 8133,
+   "file": "fonti/testi/citta/it-bora.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Carso",
+   "titolo": "Carso",
+   "url": "https://it.wikipedia.org/wiki/Carso",
+   "modo": "diretto",
+   "caratteri": 6548,
+   "file": "fonti/testi/citta/it-carso.txt"
+  },
+  {
+   "lingua": "de",
+   "richiesto": "Borgo Teresiano",
+   "titolo": "Borgo Teresiano",
+   "url": "https://de.wikipedia.org/wiki/Borgo_Teresiano",
+   "modo": "diretto",
+   "caratteri": 9141,
+   "file": "fonti/testi/citta/de-borgo-teresiano.txt"
+  }
+ ],
+ "miramare": [
+  {
+   "lingua": "it",
+   "richiesto": "Castello di Miramare",
+   "titolo": "Castello di Miramare",
+   "url": "https://it.wikipedia.org/wiki/Castello_di_Miramare",
+   "modo": "diretto",
+   "caratteri": 12205,
+   "file": "fonti/testi/miramare/it-castello-di-miramare.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Parco di Miramare",
+   "titolo": "Riserva naturale marina di Miramare",
+   "url": "https://it.wikipedia.org/wiki/Riserva_naturale_marina_di_Miramare",
+   "modo": "diretto",
+   "caratteri": 4386,
+   "file": "fonti/testi/miramare/it-riserva-naturale-marina-di-miramare.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Massimiliano I del Messico",
+   "titolo": "Massimiliano I del Messico",
+   "url": "https://it.wikipedia.org/wiki/Massimiliano_I_del_Messico",
+   "modo": "diretto",
+   "caratteri": 15840,
+   "file": "fonti/testi/miramare/it-massimiliano-i-del-messico.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Carlotta del Belgio",
+   "titolo": "Carlotta del Belgio",
+   "url": "https://it.wikipedia.org/wiki/Carlotta_del_Belgio",
+   "modo": "diretto",
+   "caratteri": 12880,
+   "file": "fonti/testi/miramare/it-carlotta-del-belgio.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Area marina protetta di Miramare",
+   "titolo": "Miramare (Trieste)",
+   "url": "https://it.wikipedia.org/wiki/Miramare_(Trieste)",
+   "modo": "ricerca",
+   "caratteri": 1490,
+   "file": "fonti/testi/miramare/it-miramare-trieste.txt"
+  },
+  {
+   "lingua": "en",
+   "richiesto": "Miramare Castle",
+   "titolo": "Miramare Castle",
+   "url": "https://en.wikipedia.org/wiki/Miramare_Castle",
+   "modo": "diretto",
+   "caratteri": 16098,
+   "file": "fonti/testi/miramare/en-miramare-castle.txt"
+  },
+  {
+   "lingua": "de",
+   "richiesto": "Schloss Miramare",
+   "titolo": "Schloss Miramare",
+   "url": "https://de.wikipedia.org/wiki/Schloss_Miramare",
+   "modo": "diretto",
+   "caratteri": 15956,
+   "file": "fonti/testi/miramare/de-schloss-miramare.txt"
+  }
+ ],
+ "unita": [
+  {
+   "lingua": "it",
+   "richiesto": "Piazza Unità d'Italia",
+   "titolo": "Piazza Unità d'Italia",
+   "url": "https://it.wikipedia.org/wiki/Piazza_Unit%C3%A0_d%27Italia",
+   "modo": "diretto",
+   "caratteri": 12883,
+   "file": "fonti/testi/unita/it-piazza-unita-d-italia.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Palazzo del Municipio (Trieste)",
+   "titolo": "Palazzo del Municipio (Trieste)",
+   "url": "https://it.wikipedia.org/wiki/Palazzo_del_Municipio_(Trieste)",
+   "modo": "diretto",
+   "caratteri": 4798,
+   "file": "fonti/testi/unita/it-palazzo-del-municipio-trieste.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Palazzo del Governo (Trieste)",
+   "titolo": "Trieste",
+   "url": "https://it.wikipedia.org/wiki/Trieste",
+   "modo": "ricerca",
+   "caratteri": 158318,
+   "file": "fonti/testi/unita/it-trieste.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Palazzo del Lloyd Triestino",
+   "titolo": "Palazzo del Lloyd Triestino",
+   "url": "https://it.wikipedia.org/wiki/Palazzo_del_Lloyd_Triestino",
+   "modo": "diretto",
+   "caratteri": 2384,
+   "file": "fonti/testi/unita/it-palazzo-del-lloyd-triestino.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Palazzo Stratti",
+   "titolo": "Palazzo Stratti",
+   "url": "https://it.wikipedia.org/wiki/Palazzo_Stratti",
+   "modo": "diretto",
+   "caratteri": 4930,
+   "file": "fonti/testi/unita/it-palazzo-stratti.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Palazzo Modello",
+   "titolo": "Palazzo Modello",
+   "url": "https://it.wikipedia.org/wiki/Palazzo_Modello",
+   "modo": "diretto",
+   "caratteri": 2788,
+   "file": "fonti/testi/unita/it-palazzo-modello.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Palazzo Pitteri",
+   "titolo": "Palazzo Pitteri",
+   "url": "https://it.wikipedia.org/wiki/Palazzo_Pitteri",
+   "modo": "diretto",
+   "caratteri": 2292,
+   "file": "fonti/testi/unita/it-palazzo-pitteri.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Grand Hotel Duchi d'Aosta",
+   "titolo": "Grand Hotel Duchi d'Aosta",
+   "url": "https://it.wikipedia.org/wiki/Grand_Hotel_Duchi_d%27Aosta",
+   "modo": "diretto",
+   "caratteri": 3571,
+   "file": "fonti/testi/unita/it-grand-hotel-duchi-d-aosta.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Fontana dei Quattro Continenti",
+   "titolo": "Piazza Unità d'Italia",
+   "url": "https://it.wikipedia.org/wiki/Piazza_Unit%C3%A0_d%27Italia",
+   "modo": "diretto",
+   "caratteri": 12883,
+   "file": "fonti/testi/unita/it-piazza-unita-d-italia.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Lloyd Triestino",
+   "titolo": "Italia Marittima",
+   "url": "https://it.wikipedia.org/wiki/Italia_Marittima",
+   "modo": "diretto",
+   "caratteri": 8606,
+   "file": "fonti/testi/unita/it-italia-marittima.txt"
+  },
+  {
+   "lingua": "en",
+   "richiesto": "Piazza Unità d'Italia",
+   "titolo": "Piazza Unità d'Italia",
+   "url": "https://en.wikipedia.org/wiki/Piazza_Unit%C3%A0_d%27Italia",
+   "modo": "diretto",
+   "caratteri": 1753,
+   "file": "fonti/testi/unita/en-piazza-unita-d-italia.txt"
+  },
+  {
+   "lingua": "de",
+   "richiesto": "Piazza dell'Unità d'Italia",
+   "titolo": "Piazza dell’Unità d’Italia",
+   "url": "https://de.wikipedia.org/wiki/Piazza_dell%E2%80%99Unit%C3%A0_d%E2%80%99Italia",
+   "modo": "diretto",
+   "caratteri": 10032,
+   "file": "fonti/testi/unita/de-piazza-dell-unita-d-italia.txt"
+  }
+ ],
+ "molo": [
+  {
+   "lingua": "it",
+   "richiesto": "Molo Audace",
+   "titolo": "Molo Audace",
+   "url": "https://it.wikipedia.org/wiki/Molo_Audace",
+   "modo": "diretto",
+   "caratteri": 2884,
+   "file": "fonti/testi/molo/it-molo-audace.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Audace (cacciatorpediniere 1916)",
+   "titolo": "Audace (D 551)",
+   "url": "https://it.wikipedia.org/wiki/Audace_(D_551)",
+   "modo": "ricerca",
+   "caratteri": 3873,
+   "file": "fonti/testi/molo/it-audace-d-551.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Barcolana",
+   "titolo": "Barcolana",
+   "url": "https://it.wikipedia.org/wiki/Barcolana",
+   "modo": "diretto",
+   "caratteri": 8675,
+   "file": "fonti/testi/molo/it-barcolana.txt"
+  },
+  {
+   "lingua": "de",
+   "richiesto": "Molo Audace",
+   "titolo": "Molo Audace",
+   "url": "https://de.wikipedia.org/wiki/Molo_Audace",
+   "modo": "diretto",
+   "caratteri": 1492,
+   "file": "fonti/testi/molo/de-molo-audace.txt"
+  }
+ ],
+ "teresiano": [
+  {
+   "lingua": "it",
+   "richiesto": "Canal Grande (Trieste)",
+   "titolo": "Canal Grande di Trieste",
+   "url": "https://it.wikipedia.org/wiki/Canal_Grande_di_Trieste",
+   "modo": "diretto",
+   "caratteri": 5522,
+   "file": "fonti/testi/teresiano/it-canal-grande-di-trieste.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Ponte Rosso (Trieste)",
+   "titolo": "Ponte Rosso",
+   "url": "https://it.wikipedia.org/wiki/Ponte_Rosso",
+   "modo": "ricerca",
+   "caratteri": 451,
+   "file": "fonti/testi/teresiano/it-ponte-rosso.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Piazza del Ponterosso",
+   "titolo": "Canal Grande di Trieste",
+   "url": "https://it.wikipedia.org/wiki/Canal_Grande_di_Trieste",
+   "modo": "ricerca",
+   "caratteri": 5522,
+   "file": "fonti/testi/teresiano/it-canal-grande-di-trieste.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Chiesa di Sant'Antonio Taumaturgo (Trieste)",
+   "titolo": "Chiesa di Sant'Antonio Nuovo",
+   "url": "https://it.wikipedia.org/wiki/Chiesa_di_Sant%27Antonio_Nuovo",
+   "modo": "ricerca",
+   "caratteri": 2652,
+   "file": "fonti/testi/teresiano/it-chiesa-di-sant-antonio-nuovo.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Tempio serbo-ortodosso della Santissima Trinità e di San Spiridione",
+   "titolo": "Tempio serbo-ortodosso della Santissima Trinità e di San Spiridione",
+   "url": "https://it.wikipedia.org/wiki/Tempio_serbo-ortodosso_della_Santissima_Trinit%C3%A0_e_di_San_Spiridione",
+   "modo": "diretto",
+   "caratteri": 1728,
+   "file": "fonti/testi/teresiano/it-tempio-serbo-ortodosso-della-santissima-trinita-e-di-san-spi.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Palazzo Gopcevich",
+   "titolo": "Civico museo teatrale Carlo Schmidl",
+   "url": "https://it.wikipedia.org/wiki/Civico_museo_teatrale_Carlo_Schmidl",
+   "modo": "diretto",
+   "caratteri": 2391,
+   "file": "fonti/testi/teresiano/it-civico-museo-teatrale-carlo-schmidl.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Palazzo Carciotti",
+   "titolo": "Palazzo Carciotti",
+   "url": "https://it.wikipedia.org/wiki/Palazzo_Carciotti",
+   "modo": "diretto",
+   "caratteri": 9933,
+   "file": "fonti/testi/teresiano/it-palazzo-carciotti.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Chiesa di San Nicolò dei Greci (Trieste)",
+   "titolo": "Chiesa di San Nicolò dei Greci",
+   "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Nicol%C3%B2_dei_Greci",
+   "modo": "ricerca",
+   "caratteri": 5587,
+   "file": "fonti/testi/teresiano/it-chiesa-di-san-nicolo-dei-greci.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Piazza della Borsa (Trieste)",
+   "titolo": "Piazza della Borsa (Trieste)",
+   "url": "https://it.wikipedia.org/wiki/Piazza_della_Borsa_(Trieste)",
+   "modo": "diretto",
+   "caratteri": 2914,
+   "file": "fonti/testi/teresiano/it-piazza-della-borsa-trieste.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Palazzo della Borsa Vecchia",
+   "titolo": "Palazzo della Borsa (Genova)",
+   "url": "https://it.wikipedia.org/wiki/Palazzo_della_Borsa_(Genova)",
+   "modo": "ricerca",
+   "caratteri": 6648,
+   "file": "fonti/testi/teresiano/it-palazzo-della-borsa-genova.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Palazzo del Tergesteo",
+   "titolo": "Palazzo del Tergesteo",
+   "url": "https://it.wikipedia.org/wiki/Palazzo_del_Tergesteo",
+   "modo": "diretto",
+   "caratteri": 2093,
+   "file": "fonti/testi/teresiano/it-palazzo-del-tergesteo.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Teatro Lirico Giuseppe Verdi",
+   "titolo": "Otello (Verdi)",
+   "url": "https://it.wikipedia.org/wiki/Otello_(Verdi)",
+   "modo": "ricerca",
+   "caratteri": 14329,
+   "file": "fonti/testi/teresiano/it-otello-verdi.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Chiesa evangelica luterana (Trieste)",
+   "titolo": "Chiesa evangelica luterana (Trieste)",
+   "url": "https://it.wikipedia.org/wiki/Chiesa_evangelica_luterana_(Trieste)",
+   "modo": "diretto",
+   "caratteri": 5012,
+   "file": "fonti/testi/teresiano/it-chiesa-evangelica-luterana-trieste.txt"
+  },
+  {
+   "lingua": "en",
+   "richiesto": "Saint Spyridon Church, Trieste",
+   "titolo": "Saint Spyridon Serbian Orthodox Church (Trieste)",
+   "url": "https://en.wikipedia.org/wiki/Saint_Spyridon_Serbian_Orthodox_Church_(Trieste)",
+   "modo": "diretto",
+   "caratteri": 2561,
+   "file": "fonti/testi/teresiano/en-saint-spyridon-serbian-orthodox-church-trieste.txt"
+  },
+  {
+   "lingua": "de",
+   "richiesto": "Canal Grande (Triest)",
+   "titolo": "Canale Grande",
+   "url": "https://de.wikipedia.org/wiki/Canale_Grande",
+   "modo": "ricerca",
+   "caratteri": 375,
+   "file": "fonti/testi/teresiano/de-canale-grande.txt"
+  },
+  {
+   "lingua": "de",
+   "richiesto": "Sant'Antonio Nuovo",
+   "titolo": "Sant’Antonio Taumaturgo",
+   "url": "https://de.wikipedia.org/wiki/Sant%E2%80%99Antonio_Taumaturgo",
+   "modo": "diretto",
+   "caratteri": 4354,
+   "file": "fonti/testi/teresiano/de-sant-antonio-taumaturgo.txt"
+  }
+ ],
+ "sangiusto": [
+  {
+   "lingua": "it",
+   "richiesto": "Castello di San Giusto",
+   "titolo": "Castello di San Giusto",
+   "url": "https://it.wikipedia.org/wiki/Castello_di_San_Giusto",
+   "modo": "diretto",
+   "caratteri": 5180,
+   "file": "fonti/testi/sangiusto/it-castello-di-san-giusto.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Cattedrale di San Giusto (Trieste)",
+   "titolo": "Cattedrale di San Giusto (Trieste)",
+   "url": "https://it.wikipedia.org/wiki/Cattedrale_di_San_Giusto_(Trieste)",
+   "modo": "diretto",
+   "caratteri": 8741,
+   "file": "fonti/testi/sangiusto/it-cattedrale-di-san-giusto-trieste.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Giusto di Trieste",
+   "titolo": "Giusto di Trieste",
+   "url": "https://it.wikipedia.org/wiki/Giusto_di_Trieste",
+   "modo": "diretto",
+   "caratteri": 5350,
+   "file": "fonti/testi/sangiusto/it-giusto-di-trieste.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Civico museo di storia ed arte e orto lapidario",
+   "titolo": "Museo del lapidario",
+   "url": "https://it.wikipedia.org/wiki/Museo_del_lapidario",
+   "modo": "ricerca",
+   "caratteri": 1440,
+   "file": "fonti/testi/sangiusto/it-museo-del-lapidario.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Monumento ai caduti di Trieste",
+   "titolo": "Monumento ai caduti (Trieste)",
+   "url": "https://it.wikipedia.org/wiki/Monumento_ai_caduti_(Trieste)",
+   "modo": "ricerca",
+   "caratteri": 1359,
+   "file": "fonti/testi/sangiusto/it-monumento-ai-caduti-trieste.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Johann Joachim Winckelmann",
+   "titolo": "Johann Joachim Winckelmann",
+   "url": "https://it.wikipedia.org/wiki/Johann_Joachim_Winckelmann",
+   "modo": "diretto",
+   "caratteri": 15042,
+   "file": "fonti/testi/sangiusto/it-johann-joachim-winckelmann.txt"
+  },
+  {
+   "lingua": "en",
+   "richiesto": "Trieste Cathedral",
+   "titolo": "Trieste Cathedral",
+   "url": "https://en.wikipedia.org/wiki/Trieste_Cathedral",
+   "modo": "diretto",
+   "caratteri": 3143,
+   "file": "fonti/testi/sangiusto/en-trieste-cathedral.txt"
+  },
+  {
+   "lingua": "de",
+   "richiesto": "Kathedrale von Triest",
+   "titolo": "Kathedrale von Triest",
+   "url": "https://de.wikipedia.org/wiki/Kathedrale_von_Triest",
+   "modo": "diretto",
+   "caratteri": 10718,
+   "file": "fonti/testi/sangiusto/de-kathedrale-von-triest.txt"
+  },
+  {
+   "lingua": "de",
+   "richiesto": "Castello di San Giusto",
+   "titolo": "Castello di San Giusto",
+   "url": "https://de.wikipedia.org/wiki/Castello_di_San_Giusto",
+   "modo": "diretto",
+   "caratteri": 4726,
+   "file": "fonti/testi/sangiusto/de-castello-di-san-giusto.txt"
+  }
+ ],
+ "vecchia": [
+  {
+   "lingua": "it",
+   "richiesto": "Arco di Riccardo",
+   "titolo": "Arco di Riccardo",
+   "url": "https://it.wikipedia.org/wiki/Arco_di_Riccardo",
+   "modo": "diretto",
+   "caratteri": 2057,
+   "file": "fonti/testi/vecchia/it-arco-di-riccardo.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Teatro romano di Trieste",
+   "titolo": "Teatro romano di Trieste",
+   "url": "https://it.wikipedia.org/wiki/Teatro_romano_di_Trieste",
+   "modo": "diretto",
+   "caratteri": 2847,
+   "file": "fonti/testi/vecchia/it-teatro-romano-di-trieste.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Basilica di San Silvestro (Trieste)",
+   "titolo": "Chiesa di San Silvestro in Capite",
+   "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Silvestro_in_Capite",
+   "modo": "ricerca",
+   "caratteri": 5037,
+   "file": "fonti/testi/vecchia/it-chiesa-di-san-silvestro-in-capite.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Chiesa di Santa Maria Maggiore (Trieste)",
+   "titolo": "Chiesa di Santa Maria Maggiore (Trieste)",
+   "url": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Maria_Maggiore_(Trieste)",
+   "modo": "diretto",
+   "caratteri": 3992,
+   "file": "fonti/testi/vecchia/it-chiesa-di-santa-maria-maggiore-trieste.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Tor Cucherna",
+   "titolo": "Città Vecchia (Trieste)",
+   "url": "https://it.wikipedia.org/wiki/Citt%C3%A0_Vecchia_(Trieste)",
+   "modo": "ricerca",
+   "caratteri": 6005,
+   "file": "fonti/testi/vecchia/it-citta-vecchia-trieste.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Basilica paleocristiana di Trieste",
+   "titolo": "Basilica di Santa Maria Maggiore",
+   "url": "https://it.wikipedia.org/wiki/Basilica_di_Santa_Maria_Maggiore",
+   "modo": "ricerca",
+   "caratteri": 31610,
+   "file": "fonti/testi/vecchia/it-basilica-di-santa-maria-maggiore.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Antiquarium di via Donota",
+   "titolo": "Antiquarium di via Donota",
+   "url": "https://it.wikipedia.org/wiki/Antiquarium_di_via_Donota",
+   "modo": "diretto",
+   "caratteri": 2325,
+   "file": "fonti/testi/vecchia/it-antiquarium-di-via-donota.txt"
+  },
+  {
+   "lingua": "de",
+   "richiesto": "Römisches Theater Triest",
+   "titolo": "Triest",
+   "url": "https://de.wikipedia.org/wiki/Triest",
+   "modo": "ricerca",
+   "caratteri": 98611,
+   "file": "fonti/testi/vecchia/de-triest.txt"
+  }
+ ],
+ "tram": [
+  {
+   "lingua": "it",
+   "richiesto": "Tranvia di Opicina",
+   "titolo": "Tranvia di Opicina",
+   "url": "https://it.wikipedia.org/wiki/Tranvia_di_Opicina",
+   "modo": "diretto",
+   "caratteri": 13171,
+   "file": "fonti/testi/tram/it-tranvia-di-opicina.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Villa Opicina",
+   "titolo": "Opicina",
+   "url": "https://it.wikipedia.org/wiki/Opicina",
+   "modo": "diretto",
+   "caratteri": 6419,
+   "file": "fonti/testi/tram/it-opicina.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Obelisco di Opicina",
+   "titolo": "Obelisco di Opicina",
+   "url": "https://it.wikipedia.org/wiki/Obelisco_di_Opicina",
+   "modo": "diretto",
+   "caratteri": 1149,
+   "file": "fonti/testi/tram/it-obelisco-di-opicina.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Strada Vicentina (Trieste)",
+   "titolo": "Strada Napoleonica (Trieste)",
+   "url": "https://it.wikipedia.org/wiki/Strada_Napoleonica_(Trieste)",
+   "modo": "ricerca",
+   "caratteri": 3240,
+   "file": "fonti/testi/tram/it-strada-napoleonica-trieste.txt"
+  },
+  {
+   "lingua": "en",
+   "richiesto": "Trieste–Opicina tramway",
+   "titolo": "Trieste–Opicina tramway",
+   "url": "https://en.wikipedia.org/wiki/Trieste%E2%80%93Opicina_tramway",
+   "modo": "diretto",
+   "caratteri": 9357,
+   "file": "fonti/testi/tram/en-trieste-opicina-tramway.txt"
+  },
+  {
+   "lingua": "de",
+   "richiesto": "Straßenbahn Triest–Opicina",
+   "titolo": "Bahnstrecke Triest–Opicina",
+   "url": "https://de.wikipedia.org/wiki/Bahnstrecke_Triest%E2%80%93Opicina",
+   "modo": "diretto",
+   "caratteri": 9834,
+   "file": "fonti/testi/tram/de-bahnstrecke-triest-opicina.txt"
+  }
+ ],
+ "caffe": [
+  {
+   "lingua": "it",
+   "richiesto": "Caffè San Marco",
+   "titolo": "Caffè San Marco",
+   "url": "https://it.wikipedia.org/wiki/Caff%C3%A8_San_Marco",
+   "modo": "diretto",
+   "caratteri": 4420,
+   "file": "fonti/testi/caffe/it-caffe-san-marco.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Caffè Tommaseo",
+   "titolo": "Caffè Tommaseo",
+   "url": "https://it.wikipedia.org/wiki/Caff%C3%A8_Tommaseo",
+   "modo": "diretto",
+   "caratteri": 3098,
+   "file": "fonti/testi/caffe/it-caffe-tommaseo.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Caffè degli Specchi",
+   "titolo": "Caffè degli Specchi",
+   "url": "https://it.wikipedia.org/wiki/Caff%C3%A8_degli_Specchi",
+   "modo": "diretto",
+   "caratteri": 861,
+   "file": "fonti/testi/caffe/it-caffe-degli-specchi.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Antico Caffè Torinese",
+   "titolo": "Caffè Baratti & Milano",
+   "url": "https://it.wikipedia.org/wiki/Caff%C3%A8_Baratti_%26_Milano",
+   "modo": "ricerca",
+   "caratteri": 3474,
+   "file": "fonti/testi/caffe/it-caffe-baratti-milano.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Caffè Stella Polare",
+   "titolo": "Caffè storici di Trieste",
+   "url": "https://it.wikipedia.org/wiki/Caff%C3%A8_storici_di_Trieste",
+   "modo": "ricerca",
+   "caratteri": 1307,
+   "file": "fonti/testi/caffe/it-caffe-storici-di-trieste.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Caffè storici di Trieste",
+   "titolo": "Caffè storici di Trieste",
+   "url": "https://it.wikipedia.org/wiki/Caff%C3%A8_storici_di_Trieste",
+   "modo": "diretto",
+   "caratteri": 1307,
+   "file": "fonti/testi/caffe/it-caffe-storici-di-trieste.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Illycaffè",
+   "titolo": "Illycaffè",
+   "url": "https://it.wikipedia.org/wiki/Illycaff%C3%A8",
+   "modo": "diretto",
+   "caratteri": 8667,
+   "file": "fonti/testi/caffe/it-illycaffe.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Hausbrandt",
+   "titolo": "Hausbrandt",
+   "url": "https://it.wikipedia.org/wiki/Hausbrandt",
+   "modo": "diretto",
+   "caratteri": 4567,
+   "file": "fonti/testi/caffe/it-hausbrandt.txt"
+  },
+  {
+   "lingua": "en",
+   "richiesto": "Caffè San Marco",
+   "titolo": "Caffè San Marco",
+   "url": "https://en.wikipedia.org/wiki/Caff%C3%A8_San_Marco",
+   "modo": "diretto",
+   "caratteri": 4544,
+   "file": "fonti/testi/caffe/en-caffe-san-marco.txt"
+  }
+ ],
+ "sinagoga": [
+  {
+   "lingua": "it",
+   "richiesto": "Sinagoga di Trieste",
+   "titolo": "Sinagoga di Trieste",
+   "url": "https://it.wikipedia.org/wiki/Sinagoga_di_Trieste",
+   "modo": "diretto",
+   "caratteri": 4163,
+   "file": "fonti/testi/sinagoga/it-sinagoga-di-trieste.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Comunità ebraica di Trieste",
+   "titolo": "Comunità ebraica di Trieste",
+   "url": "https://it.wikipedia.org/wiki/Comunit%C3%A0_ebraica_di_Trieste",
+   "modo": "diretto",
+   "caratteri": 5898,
+   "file": "fonti/testi/sinagoga/it-comunita-ebraica-di-trieste.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Museo della Comunità ebraica di Trieste Carlo e Vera Wagner",
+   "titolo": "Comunità ebraica di Trieste",
+   "url": "https://it.wikipedia.org/wiki/Comunit%C3%A0_ebraica_di_Trieste",
+   "modo": "ricerca",
+   "caratteri": 5898,
+   "file": "fonti/testi/sinagoga/it-comunita-ebraica-di-trieste.txt"
+  },
+  {
+   "lingua": "en",
+   "richiesto": "Synagogue of Trieste",
+   "titolo": "Synagogue of Trieste",
+   "url": "https://en.wikipedia.org/wiki/Synagogue_of_Trieste",
+   "modo": "diretto",
+   "caratteri": 4135,
+   "file": "fonti/testi/sinagoga/en-synagogue-of-trieste.txt"
+  },
+  {
+   "lingua": "de",
+   "richiesto": "Synagoge (Triest)",
+   "titolo": "Synagoge (Triest)",
+   "url": "https://de.wikipedia.org/wiki/Synagoge_(Triest)",
+   "modo": "diretto",
+   "caratteri": 1150,
+   "file": "fonti/testi/sinagoga/de-synagoge-triest.txt"
+  }
+ ],
+ "risiera": [
+  {
+   "lingua": "it",
+   "richiesto": "Risiera di San Sabba",
+   "titolo": "Risiera di San Sabba",
+   "url": "https://it.wikipedia.org/wiki/Risiera_di_San_Sabba",
+   "modo": "diretto",
+   "caratteri": 13781,
+   "file": "fonti/testi/risiera/it-risiera-di-san-sabba.txt"
+  },
+  {
+   "lingua": "en",
+   "richiesto": "Risiera di San Sabba",
+   "titolo": "Risiera di San Sabba",
+   "url": "https://en.wikipedia.org/wiki/Risiera_di_San_Sabba",
+   "modo": "diretto",
+   "caratteri": 9366,
+   "file": "fonti/testi/risiera/en-risiera-di-san-sabba.txt"
+  },
+  {
+   "lingua": "de",
+   "richiesto": "Risiera di San Sabba",
+   "titolo": "KZ Risiera di San Sabba",
+   "url": "https://de.wikipedia.org/wiki/KZ_Risiera_di_San_Sabba",
+   "modo": "diretto",
+   "caratteri": 7802,
+   "file": "fonti/testi/risiera/de-kz-risiera-di-san-sabba.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Odilo Globočnik",
+   "titolo": "Odilo Globočnik",
+   "url": "https://it.wikipedia.org/wiki/Odilo_Globo%C4%8Dnik",
+   "modo": "diretto",
+   "caratteri": 12579,
+   "file": "fonti/testi/risiera/it-odilo-globo-nik.txt"
+  }
+ ],
+ "grotta": [
+  {
+   "lingua": "it",
+   "richiesto": "Grotta Gigante",
+   "titolo": "Grotta Gigante",
+   "url": "https://it.wikipedia.org/wiki/Grotta_Gigante",
+   "modo": "diretto",
+   "caratteri": 15772,
+   "file": "fonti/testi/grotta/it-grotta-gigante.txt"
+  },
+  {
+   "lingua": "en",
+   "richiesto": "Grotta Gigante",
+   "titolo": "Grotta Gigante",
+   "url": "https://en.wikipedia.org/wiki/Grotta_Gigante",
+   "modo": "diretto",
+   "caratteri": 2576,
+   "file": "fonti/testi/grotta/en-grotta-gigante.txt"
+  },
+  {
+   "lingua": "de",
+   "richiesto": "Grotta Gigante",
+   "titolo": "Grotta Gigante",
+   "url": "https://de.wikipedia.org/wiki/Grotta_Gigante",
+   "modo": "diretto",
+   "caratteri": 4022,
+   "file": "fonti/testi/grotta/de-grotta-gigante.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Osmiza",
+   "titolo": "Osmiza",
+   "url": "https://it.wikipedia.org/wiki/Osmiza",
+   "modo": "diretto",
+   "caratteri": 2616,
+   "file": "fonti/testi/grotta/it-osmiza.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Terrano (vino)",
+   "titolo": "Terrano",
+   "url": "https://it.wikipedia.org/wiki/Terrano",
+   "modo": "ricerca",
+   "caratteri": 283,
+   "file": "fonti/testi/grotta/it-terrano.txt"
+  }
+ ],
+ "revoltella": [
+  {
+   "lingua": "it",
+   "richiesto": "Museo Revoltella",
+   "titolo": "Museo Revoltella",
+   "url": "https://it.wikipedia.org/wiki/Museo_Revoltella",
+   "modo": "diretto",
+   "caratteri": 4090,
+   "file": "fonti/testi/revoltella/it-museo-revoltella.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Pasquale Revoltella",
+   "titolo": "Pasquale Revoltella",
+   "url": "https://it.wikipedia.org/wiki/Pasquale_Revoltella",
+   "modo": "diretto",
+   "caratteri": 3149,
+   "file": "fonti/testi/revoltella/it-pasquale-revoltella.txt"
+  },
+  {
+   "lingua": "de",
+   "richiesto": "Museo Revoltella",
+   "titolo": "Museo Revoltella – Galleria d’Arte Moderna",
+   "url": "https://de.wikipedia.org/wiki/Museo_Revoltella_%E2%80%93_Galleria_d%E2%80%99Arte_Moderna",
+   "modo": "diretto",
+   "caratteri": 3912,
+   "file": "fonti/testi/revoltella/de-museo-revoltella-galleria-d-arte-moderna.txt"
+  }
+ ],
+ "scrittori": [
+  {
+   "lingua": "it",
+   "richiesto": "Italo Svevo",
+   "titolo": "Italo Svevo",
+   "url": "https://it.wikipedia.org/wiki/Italo_Svevo",
+   "modo": "diretto",
+   "caratteri": 57806,
+   "file": "fonti/testi/scrittori/it-italo-svevo.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Umberto Saba",
+   "titolo": "Umberto Saba",
+   "url": "https://it.wikipedia.org/wiki/Umberto_Saba",
+   "modo": "diretto",
+   "caratteri": 25900,
+   "file": "fonti/testi/scrittori/it-umberto-saba.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "James Joyce",
+   "titolo": "James Joyce",
+   "url": "https://it.wikipedia.org/wiki/James_Joyce",
+   "modo": "diretto",
+   "caratteri": 36669,
+   "file": "fonti/testi/scrittori/it-james-joyce.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Libreria antiquaria Umberto Saba",
+   "titolo": "Umberto Saba",
+   "url": "https://it.wikipedia.org/wiki/Umberto_Saba",
+   "modo": "ricerca",
+   "caratteri": 25900,
+   "file": "fonti/testi/scrittori/it-umberto-saba.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Museo sveviano",
+   "titolo": "Italo Svevo",
+   "url": "https://it.wikipedia.org/wiki/Italo_Svevo",
+   "modo": "ricerca",
+   "caratteri": 57806,
+   "file": "fonti/testi/scrittori/it-italo-svevo.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Museo joyciano di Trieste",
+   "titolo": "James Joyce",
+   "url": "https://it.wikipedia.org/wiki/James_Joyce",
+   "modo": "ricerca",
+   "caratteri": 36669,
+   "file": "fonti/testi/scrittori/it-james-joyce.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Scipio Slataper",
+   "titolo": "Scipio Slataper",
+   "url": "https://it.wikipedia.org/wiki/Scipio_Slataper",
+   "modo": "diretto",
+   "caratteri": 10013,
+   "file": "fonti/testi/scrittori/it-scipio-slataper.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Claudio Magris",
+   "titolo": "Claudio Magris",
+   "url": "https://it.wikipedia.org/wiki/Claudio_Magris",
+   "modo": "diretto",
+   "caratteri": 12075,
+   "file": "fonti/testi/scrittori/it-claudio-magris.txt"
+  }
+ ],
+ "tavola": [
+  {
+   "lingua": "it",
+   "richiesto": "Cucina triestina",
+   "titolo": "Cucina triestina",
+   "url": "https://it.wikipedia.org/wiki/Cucina_triestina",
+   "modo": "diretto",
+   "caratteri": 13222,
+   "file": "fonti/testi/tavola/it-cucina-triestina.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Jota (gastronomia)",
+   "titolo": "Jota (gastronomia)",
+   "url": "https://it.wikipedia.org/wiki/Jota_(gastronomia)",
+   "modo": "diretto",
+   "caratteri": 3019,
+   "file": "fonti/testi/tavola/it-jota-gastronomia.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Presnitz",
+   "titolo": "Presnitz",
+   "url": "https://it.wikipedia.org/wiki/Presnitz",
+   "modo": "diretto",
+   "caratteri": 2852,
+   "file": "fonti/testi/tavola/it-presnitz.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Putizza",
+   "titolo": "Putizza",
+   "url": "https://it.wikipedia.org/wiki/Putizza",
+   "modo": "diretto",
+   "caratteri": 182,
+   "file": "fonti/testi/tavola/it-putizza.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Buffet triestino",
+   "titolo": "Raffaello (transatlantico)",
+   "url": "https://it.wikipedia.org/wiki/Raffaello_(transatlantico)",
+   "modo": "ricerca",
+   "caratteri": 23622,
+   "file": "fonti/testi/tavola/it-raffaello-transatlantico.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Gnocchi di susine",
+   "titolo": "Gnocchi",
+   "url": "https://it.wikipedia.org/wiki/Gnocchi",
+   "modo": "ricerca",
+   "caratteri": 9931,
+   "file": "fonti/testi/tavola/it-gnocchi.txt"
+  },
+  {
+   "lingua": "it",
+   "richiesto": "Cren",
+   "titolo": "Armoracia rusticana",
+   "url": "https://it.wikipedia.org/wiki/Armoracia_rusticana",
+   "modo": "diretto",
+   "caratteri": 7273,
+   "file": "fonti/testi/tavola/it-armoracia-rusticana.txt"
+  }
+ ]
+}
