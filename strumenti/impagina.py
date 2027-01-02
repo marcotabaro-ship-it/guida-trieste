@@ -220,7 +220,7 @@ if len(sys.argv) > 1:
         assert x in corpo, x[:40]
         corpo = corpo.replace(x, y)
     testa = ('<title>Trieste in tre giorni</title>\n'
-             '<meta name="claude:search" content="Guida di viaggio illustrata di Trieste per tre giorni, 1-3 gennaio 2027, in stile guida turistica: programma giorno per giorno con fotografie e carte, passeggiate in centro, tram di Opicina, Miramare, Grotta Gigante, San Giusto, Risiera di San Sabba. Chi la apre scrive giorno e ora delle visite prenotate e il programma si riordina da solo; imposta l\'alloggio, cambia gli orari delle tappe, scrive note e apre i percorsi in Google Maps.">\n'
+             '<meta name="claude:search" content="Guida di viaggio illustrata di Trieste per tre giorni, 1-3 gennaio 2027, in stile guida turistica: programma giorno per giorno con fotografie e carte, passeggiate in centro, tram di Opicina, Miramare, Grotta Gigante, San Giusto, Risiera di San Sabba. Chi la apre sceglie se prendere il tram di Opicina e scrive l\'ora delle visite prenotate: il programma si riordina da solo; imposta l\'alloggio, cambia gli orari delle tappe, scrive note e apre i percorsi in Google Maps.">\n'
              '<meta name="claude:viewport-fit-sides" content="cover">\n')
     open(os.path.join(dest, "trieste-in-tre-giorni.html"), "w", encoding="utf-8").write(testa + "<style>" + css + "</style>\n" + corpo)
     allegati = sorted(set(re.findall(r'(?:src="|url\()((?:img|fonts|mappe)/[^")]+)', testa + css + corpo))) + ["mappe/centro.jpg", "mappe/golfo.jpg"]

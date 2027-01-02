@@ -178,3 +178,7 @@ li,dd{orphans:3;widows:3}
 #scheda-tram > .corpo{break-inside:auto}
 #scheda-tram > .corpo > .scheda{clear:both}
 #scheda-tram > .approfondimento{clear:both}
+
+/* venerdì è una nota breve: sabato prosegue sulla stessa pagina */
+#sab{break-before:auto;margin-top:9mm}
+#scelta-tram{break-inside:avoid}
