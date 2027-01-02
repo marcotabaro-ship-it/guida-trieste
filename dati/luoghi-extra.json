@@ -1,0 +1,91 @@
+{
+ "Via della Pietà 7, Trieste": [
+  {
+   "display_name": "Parcheggio Ospedale Maggiore, 7, Via della Pietà, Montuzza, Barriera Vecchia, Barriera Vecchia-San Giacomo, Trieste, Friuli-Venezia Giulia, 34129, Italia",
+   "lat": "45.6482245",
+   "lon": "13.7818726",
+   "category": "amenity",
+   "type": "parking"
+  },
+  {
+   "display_name": "7, Via della Pietà, Montuzza, Barriera Vecchia, Barriera Vecchia-San Giacomo, Trieste, Friuli-Venezia Giulia, 34129, Italia",
+   "lat": "45.6484689",
+   "lon": "13.7818957",
+   "category": "place",
+   "type": "house"
+  }
+ ],
+ "Via della Pietà, Trieste": [
+  {
+   "display_name": "Via della Pietà, Barriera Vecchia, Barriera Vecchia-San Giacomo, Trieste, Friuli-Venezia Giulia, 34215, Italia",
+   "lat": "45.6493056",
+   "lon": "13.7842197",
+   "category": "highway",
+   "type": "residential"
+  },
+  {
+   "display_name": "Via della Pietà, Montuzza, Barriera Vecchia, Barriera Vecchia-San Giacomo, Trieste, Friuli-Venezia Giulia, 34129, Italia",
+   "lat": "45.6485436",
+   "lon": "13.7819501",
+   "category": "highway",
+   "type": "residential"
+  },
+  {
+   "display_name": "Via della Pietà, San Luigi, San Giovanni-Chiadino-Rozzol, Trieste, Friuli-Venezia Giulia, 34215, Italia",
+   "lat": "45.6499840",
+   "lon": "13.7874471",
+   "category": "highway",
+   "type": "residential"
+  }
+ ],
+ "Parcheggio Ospedale Maggiore, Trieste": [
+  {
+   "display_name": "Parcheggio Ospedale Maggiore, 7, Via della Pietà, Montuzza, Barriera Vecchia, Barriera Vecchia-San Giacomo, Trieste, Friuli-Venezia Giulia, 34129, Italia",
+   "lat": "45.6482245",
+   "lon": "13.7818726",
+   "category": "amenity",
+   "type": "parking"
+  }
+ ],
+ "Ospedale Maggiore, Trieste": [
+  {
+   "display_name": "Ospedale Maggiore, 1, Piazza dell'Ospitale, Montuzza, Barriera Vecchia, Barriera Vecchia-San Giacomo, Trieste, Friuli-Venezia Giulia, 34129, Italia",
+   "lat": "45.6495752",
+   "lon": "13.7820749",
+   "category": "amenity",
+   "type": "hospital"
+  },
+  {
+   "display_name": "Ospedale Maggiore (ingresso principale), Via della Fonderia, Montuzza, Barriera Vecchia, Barriera Vecchia-San Giacomo, Trieste, Friuli-Venezia Giulia, 34129, Italia",
+   "lat": "45.6492734",
+   "lon": "13.7808394",
+   "category": "amenity",
+   "type": "parking"
+  }
+ ],
+ "Piazza Dalmazia, Trieste": [
+  {
+   "display_name": "Piazza Dalmazia, Trieste, Municipio Roma II, Roma, Roma Capitale, Lazio, 00198, Italia",
+   "lat": "41.9153867",
+   "lon": "12.5052318",
+   "category": "place",
+   "type": "square"
+  },
+  {
+   "display_name": "Piazza Dalmazia, Trieste, Municipio Roma II, Roma, Roma Capitale, Lazio, 00198, Italia",
+   "lat": "41.9154320",
+   "lon": "12.5053956",
+   "category": "highway",
+   "type": "residential"
+  }
+ ],
+ "Caffè San Marco, Via Cesare Battisti, Trieste": [
+  {
+   "display_name": "Caffè San Marco, 18, Via Cesare Battisti, Barriera Nuova, Città Nuova-Barriera Nuova-San Vito-Città Vecchia, Opicina / Opčine, Trieste, Friuli-Venezia Giulia, 34125, Italia",
+   "lat": "45.6528187",
+   "lon": "13.7802784",
+   "category": "amenity",
+   "type": "cafe"
+  }
+ ]
+}
