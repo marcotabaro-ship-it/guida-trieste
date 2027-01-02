@@ -10,7 +10,7 @@ from PIL import Image
 
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(RADICE)
-VERSIONE = "trieste-v10"
+VERSIONE = "trieste-v11"
 
 modello = open("strumenti/modello.html", encoding="utf-8").read()
 foto = json.load(open("foto/dati.json", encoding="utf-8"))

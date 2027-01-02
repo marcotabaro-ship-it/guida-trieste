@@ -162,7 +162,7 @@ li,dd{orphans:3;widows:3}
 .periodo > summary::after,.periodo[open] > summary::after{content:none !important;display:none !important}
 
 /* programma calcolato dalle prenotazioni */
-.campi,#pren-esito{display:none !important}
+.campi,#pren-esito,#tram-esito{display:none !important}
 .pren-testo{font:600 10.5pt var(--serif);margin:0 0 1.5mm}
 .avvisi{list-style:none;padding:0;margin:0;font-size:8.6pt}
 .avvisi li{border-top:.2mm solid var(--riga);padding:1.4mm 0 0;margin:1.4mm 0 0}

@@ -215,7 +215,7 @@ footer{border-top:1px solid var(--riga);margin-top:30px;padding:20px 0 calc(env(
 .elenco{padding-left:20px;margin:0 0 18px}
 .elenco li{margin:0 0 6px}
 #fuori .cambia-ora,#fuori .editor-ora{display:none}
-@media print{.barra,.velo,.cassetto,.azioni,.cambia-ora,.editor-ora,.campi,#pren-esito{display:none !important}}
+@media print{.barra,.velo,.cassetto,.azioni,.cambia-ora,.editor-ora,.campi,#pren-esito,#tram-esito{display:none !important}}
 @media (min-width:700px){ .copertina h1{font-size:88px} .mappa{height:420px} .tappa .foto img{height:320px} }
 </style>
 <style>
@@ -383,7 +383,7 @@ li,dd{orphans:3;widows:3}
 .periodo > summary::after,.periodo[open] > summary::after{content:none !important;display:none !important}
 
 /* programma calcolato dalle prenotazioni */
-.campi,#pren-esito{display:none !important}
+.campi,#pren-esito,#tram-esito{display:none !important}
 .pren-testo{font:600 10.5pt var(--serif);margin:0 0 1.5mm}
 .avvisi{list-style:none;padding:0;margin:0;font-size:8.6pt}
 .avvisi li{border-top:.2mm solid var(--riga);padding:1.4mm 0 0;margin:1.4mm 0 0}
@@ -418,8 +418,8 @@ li,dd{orphans:3;widows:3}
 <nav class="cassetto" id="cassetto" aria-label="Indice della guida">
   <button type="button" class="chiudi" id="chiudi-menu" aria-label="Chiudi il menu">&times;</button>
   <h2>I tre giorni</h2>
-  <a class="voce" href="#ven">Venerdì 1 gennaio<small id="menu-1">Le Rive e gli scrittori</small></a>
-  <a class="voce" href="#sab">Sabato 2 gennaio<small id="menu-2">San Giusto e il tram</small></a>
+  <a class="voce" href="#ven">Venerdì 1 gennaio<small id="menu-1">Villa Manin, Palmanova e Grado</small></a>
+  <a class="voce" href="#sab">Sabato 2 gennaio<small id="menu-2">San Giusto, il centro e il tram</small></a>
   <a class="voce" href="#dom">Domenica 3 gennaio<small id="menu-3">Miramare e la grotta</small></a>
   <h2>La guida</h2>
   <a class="voce" href="#programma">Programma e alloggio<small>Prenotazioni, indirizzo, modifiche</small></a>
@@ -444,8 +444,8 @@ li,dd{orphans:3;widows:3}
     <p class="sotto">Tre giorni, la prima volta</p>
     <p class="date">Venerdì 1, sabato 2 e domenica 3 gennaio 2027</p>
     <div class="giorni">
-      <a href="#ven"><b>Ven 1</b><span id="cop-1">Le Rive e gli scrittori</span></a>
-      <a href="#sab"><b>Sab 2</b><span id="cop-2">San Giusto e il tram</span></a>
+      <a href="#ven"><b>Ven 1</b><span id="cop-1">Villa Manin, Palmanova e Grado</span></a>
+      <a href="#sab"><b>Sab 2</b><span id="cop-2">San Giusto, il centro e il tram</span></a>
       <a href="#dom"><b>Dom 3</b><span id="cop-3">Miramare e la grotta</span></a>
     </div>
   </div>
@@ -596,19 +596,19 @@ li,dd{orphans:3;widows:3}
 <section id="programma">
   <p class="capitolo">Il viaggio</p>
   <h2>Programma e alloggio</h2>
-  <p class="sommario">Arrivo in auto da Colorno venerdì mattina, partenza domenica pomeriggio.</p>
+  <p class="sommario">Venerdì Villa Manin, Palmanova e Grado; sabato Trieste a piedi; domenica Miramare, la Grotta Gigante e il rientro.</p>
 
   <div class="orari"><table>
     <thead><tr><th>Giorno</th><th>Mattina</th><th>Pomeriggio</th></tr></thead>
     <tbody>
-      <tr><td>Ven 1</td><td id="cella-1a">Arrivo, le Rive e il Borgo Teresiano</td><td id="cella-1p">Passeggiata degli scrittori, tramonto dal Molo Audace</td></tr>
-      <tr><td>Sab 2</td><td id="cella-2a">Cittavecchia e colle di San Giusto</td><td id="cella-2p">Tram di Opicina e Strada Napoleonica</td></tr>
+      <tr><td>Ven 1</td><td id="cella-1a" colspan="2">Fuori Trieste: Villa Manin, Palmanova e Grado</td></tr>
+      <tr><td>Sab 2</td><td id="cella-2a">Ritrovo alle 10:00 al Parcheggio Saba Maggiore, San Giusto, Cittavecchia e piazza Unità</td><td id="cella-2p">Molo Audace, Borgo Teresiano, tram di Opicina e Strada Napoleonica</td></tr>
       <tr><td>Dom 3</td><td id="cella-3a">Castello e parco di Miramare, ingresso alle 10:00</td><td id="cella-3p">Grotta Gigante, visita delle 14:00, poi autostrada</td></tr>
     </tbody>
   </table></div>
 
-  <p>Il programma si regola su due appuntamenti fissi, la visita al castello di Miramare e quella alla Grotta Gigante. Le altre tappe si dispongono intorno, tenendo conto delle chiusure del 1° gennaio, degli orari di apertura e del tramonto. Sabato è la giornata che passiamo insieme.</p>
-  <p>Se un orario cambia, basta scriverlo nel riquadro qui sotto: le tappe dei tre giorni si riordinano e gli orari si ricalcolano. Per i ritocchi a mano ogni tappa ha il tasto "Cambia orario".</p>
+  <p>Sabato è la giornata in città, tutta a piedi: ritrovo verso le 10:00 al Parcheggio Saba Maggiore, in via della Pietà 7, e rientro al parcheggio nel tardo pomeriggio. All'inizio della <a href="#sab">giornata di sabato</a> si sceglie se prendere il tram di Opicina: la scelta riordina il pomeriggio.</p>
+  <p>Domenica ha due appuntamenti fissi, il castello di Miramare e la Grotta Gigante. Se un orario cambia, basta scriverlo nel riquadro qui sotto: la giornata si ricalcola. Per i ritocchi a mano ogni tappa ha il tasto "Cambia orario".</p>
 
   <h4>Le prenotazioni</h4>
   <div class="alloggio prenotazioni" id="prenotazioni">
@@ -617,8 +617,6 @@ li,dd{orphans:3;widows:3}
       <div class="campo">
         <label for="pren-m-giorno">Castello di Miramare, giorno</label>
         <select id="pren-m-giorno">
-          <option value="1">Venerdì 1</option>
-          <option value="2">Sabato 2</option>
           <option value="3" selected>Domenica 3</option>
         </select>
       </div>
@@ -630,7 +628,6 @@ li,dd{orphans:3;widows:3}
         <label for="pren-g-giorno">Grotta Gigante</label>
         <select id="pren-g-giorno">
           <option value="auto" selected>Ora da definire</option>
-          <option value="2">Sabato 2</option>
           <option value="3">Domenica 3</option>
           <option value="no">Non ci andiamo</option>
         </select>
@@ -646,23 +643,17 @@ li,dd{orphans:3;widows:3}
           <option value="960">16:00</option>
         </select>
       </div>
-      <div class="campo largo">
-        <label for="pren-r">Risiera di San Sabba</label>
-        <select id="pren-r">
-          <option value="b" selected>Piano B, fuori programma</option>
-          <option value="si">Nel programma</option>
-        </select>
-      </div>
     </div>
     <div class="azioni">
       <button type="button" class="tasto" id="pren-salva">Aggiorna il programma</button>
       <button type="button" class="tasto chiaro" id="pren-ripristina">Torna alle prenotazioni iniziali</button>
     </div>
-    <p class="esito" id="pren-esito">Cambiando giorno o ora, le tappe dei tre giorni si riordinano e gli orari si ricalcolano. La scelta resta salvata su questo telefono.</p>
+    <p class="esito" id="pren-esito">Cambiando un orario, la giornata di domenica si ricalcola. La scelta resta salvata su questo telefono.</p>
     <ul class="avvisi" id="piano-avvisi">
       <li>Grotta Gigante: l'orario non è ancora indicato, il programma usa la visita delle 14:00 di domenica 3. La prenotazione è obbligatoria: appena c'è l'orario vero, va scritto qui sopra.</li>
-      <li>Sinagoga: si visita solo la domenica, alle 10:00 e alle 11:30. Con questo programma la visita interna non entra: la scheda passa nel capitolo "Fuori programma" e l'edificio si vede da fuori nella passeggiata degli scrittori.</li>
-      <li>Risiera di San Sabba: è il piano B, nel capitolo "Fuori programma". Per rimetterla nel giro basta scegliere "Nel programma" qui sopra.</li>
+      <li>Tram di Opicina: negli ultimi mesi si è fermato più volte per guasti. Prima di andare a piazza Dalmazia conviene guardare gli avvisi di Trieste Trasporti; se è fermo, nella giornata di sabato si sceglie "No, restiamo in centro".</li>
+      <li>Sinagoga: la visita interna si fa solo la domenica, alle 10:00 e alle 11:30, e con questo programma non entra. La scheda è nel capitolo "Fuori programma"; l'edificio si vede da fuori, a due passi dal Caffè San Marco.</li>
+      <li>Risiera di San Sabba: resta il piano B, nel capitolo "Fuori programma".</li>
     </ul>
   </div>
 
@@ -703,7 +694,6 @@ li,dd{orphans:3;widows:3}
   <ul class="lista">
     <li><label><input type="checkbox" data-k="miramare"><span><span id="txt-miramare">Castello di Miramare: ingresso prenotato per domenica 3 gennaio alle 10:00.</span> I biglietti si comprano su <a href="https://www.coopculture.it/it/poi/museo-storico-e-parco-del-castello-di-miramare/">CoopCulture</a>; nei festivi chi arriva senza prenotazione entra solo se c'è posto.</span></label></li>
     <li><label><input type="checkbox" data-k="grotta"><span><span id="txt-grotta">Grotta Gigante: domenica 3 gennaio alle 14:00, orario scelto dal programma e da confermare.</span> La prenotazione è obbligatoria e si fa al telefono: <a href="tel:+39040327312">040 327312</a>.</span></label></li>
-    <li><label><input type="checkbox" data-k="pranzo1"><span>Pranzo di venerdì 1 in centro: a Capodanno molti locali sono chiusi o lavorano solo su prenotazione.</span></label></li>
     <li><label><input type="checkbox" data-k="pranzo2"><span>Buffet da Pepi: non accetta prenotazioni. Chi vuole un tavolo sicuro per un gruppo numeroso prenota in un altro locale.</span></label></li>
     <li><label><input type="checkbox" data-k="sinagoga"><span id="txt-sinagoga">Sinagoga: con questo programma la visita interna non entra.</span></label></li>
   </ul>
@@ -712,155 +702,58 @@ li,dd{orphans:3;widows:3}
 <section id="ven" class="gruppo">
   <p class="capitolo">Primo giorno</p>
   <h2>Venerdì 1 gennaio</h2>
-  <p class="sommario">Le Rive la mattina, gli scrittori il pomeriggio.</p>
+  <p class="sommario">Giornata fuori Trieste: Villa Manin, Palmanova e Grado.</p>
 
-  <p>Si arriva da Colorno in mattinata, per l'autostrada A4. La sera si rientra in albergo a Santa Croce, sull'altopiano.</p>
-  <a class="tasto chiaro largo" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Colorno%2C+Parma&amp;destination=Trieste&amp;travelmode=driving">Percorso in auto da Colorno a Trieste</a>
+  <p>La giornata di venerdì è passata tra Villa Manin, Palmanova e Grado. Le tappe del centro che erano in programma il primo giorno sono entrate nel giro di sabato.</p>
 
-  <div class="riquadro">
-    <p><b>Orari del 1° gennaio.</b> Sono chiusi i musei civici, compreso il castello di San Giusto, la Risiera e la Grotta Gigante. Il castello di Miramare è aperto in via straordinaria dalle 10 alle 18, il parco fino alle 16. Molti ristoranti lavorano solo su prenotazione.</p>
-  </div>
-
-  <div class="mappa" data-carta="centro"></div>
-  <p class="didascalia">I numeri corrispondono alle tappe.</p>
-
-  <div class="tappe" id="tappe-ven">
-  <article data-piano="1" id="scheda-teresiano" data-lat="45.65219" data-lng="13.77220" class="tappa" data-q="Ponte Rosso, Canal Grande, Trieste"><figure class="foto pronta"><img src="img/canale.jpg" alt="Il Canal Grande al tramonto" width="960" height="640"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Trieste_-_Canal_Grande_al_tramonto.jpg" target="_blank" rel="noopener">Foto: Luca Aless, CC BY-SA 4.0</a></figcaption></figure>
-    <div class="corpo">
-      <div class="testa"><span class="num">1</span><div><h3>Le Rive e il Borgo Teresiano <span class="stelle" title="merita una sosta">★</span></h3><p class="ora">11:15 · 1 ora e un quarto</p></div></div>
-      <p>La prima passeggiata: dal Canal Grande, con le due chiese sul fondo e la statua di Joyce sul Ponte Rosso, lungo le Rive fino a piazza Unità. È tutta in piano. Il percorso tappa per tappa è nel capitolo "Passeggiate in centro".</p>
-      <div class="azioni"><a class="tasto chiaro" href="#giro-rive">Apri la passeggiata</a></div>
-    </div>
-  <details open class="approfondimento" id="piu-teresiano"><summary><span class="apri">Leggi di più</span><span class="chiudi">Chiudi l'approfondimento</span></summary><div class="testo-lungo">
-<h4>Una città nuova accanto a quella vecchia</h4>
-<p>Nel 1719 l'imperatore Carlo VI dichiara Trieste porto franco. La città, chiusa nelle mura sul colle, non ha spazio per magazzini e mercanti. Nel 1730 la corona acquisisce le saline in piano, a nord dell'abitato; Maria Teresa, salita al trono nel 1740, ne fa un quartiere. Il piano è di Johann Conrad de Gerhardt: strade parallele e perpendicolari, isolati regolari, un canale al centro. Una commissione guidata da Francesco Bonomo controlla ogni costruzione.</p>
-<p>Si comincia a costruire tra la città vecchia e il canale; l'area oltre il canale è pianificata nel 1777. Mancano gli operai per prosciugare il terreno e i lavori vanno a rilento. Le case seguono due modelli fissati dalla commissione: la casa-magazzino, con depositi alti al piano terra, l'abitazione del mercante al primo piano e il sottotetto, e la casa d'abitazione a due piani. Per questo gli isolati si somigliano tanto.</p>
-
-<h4>Le Rive</h4>
-<figure class="foto dida pronta"><img src="img/verdi.jpg" alt="Il Teatro Verdi" width="960" height="640"><figcaption><span class="cosa">Il Teatro Verdi</span><a href="https://commons.wikimedia.org/wiki/File:Trieste_-_Teatro_Lirico_Giuseppe_Verdi_(24827397298).jpg" target="_blank" rel="noopener">Foto: Fred Romero from Paris, France, CC BY 2.0</a></figcaption></figure>
-<p>Il fronte sul mare è una sequenza di facciate neoclassiche. Da piazza Unità verso la stazione si incontrano il Teatro Verdi, l'ex Hotel de la Ville, che fu l'albergo Metternich, la chiesa di San Nicolò dei Greci e Palazzo Carciotti, all'imbocco del canale. Riva III Novembre, fino al 1918, si chiamava Riva Carciotti. Sull'altro lato del canale c'è Palazzo Aedes, del 1928, di Arduino Berlam: per il colore dei mattoni e per l'altezza i triestini lo chiamano «grattacielo rosso».</p>
-
-<figure class="foto dida pronta"><img src="img/aedes.jpg" alt="Palazzo Aedes, il «grattacielo rosso», all&#x27;imbocco del canale" width="960" height="720"><figcaption><span class="cosa">Palazzo Aedes, il «grattacielo rosso», all&#x27;imbocco del canale</span><a href="https://commons.wikimedia.org/wiki/File:Trieste-DSCF1414.JPG" target="_blank" rel="noopener">Foto: Twice25 &amp; Rinina25, CC BY 2.5</a></figcaption></figure>
-<h4>I mercanti e le loro chiese</h4>
-<p>Il porto franco attira gente da fuori, e gli Asburgo lasciano a ciascuno il proprio culto: il 20 febbraio 1751 Maria Teresa autorizza gli ortodossi a costruire una chiesa, e tra il 1781 e il 1785 Giuseppe II estende la tolleranza ai protestanti e apre il ghetto. In pochi isolati si contano così la chiesa cattolica di Sant'Antonio, quella serba di San Spiridione, quella greca di San Nicolò e, poco oltre, la chiesa luterana di largo Panfili, neogotica, del 1874, con un campanile di 50 metri. Gli evangelici di confessione elvetica comprano nel 1785 la basilica di San Silvestro, in Città Vecchia. La sinagoga è del 1912, appena fuori dal borgo.</p>
-<p>I nomi sui palazzi dicono da dove venivano i committenti: Carciotti, Stratti e Scaramangà erano greci, Gopcevich serbo.</p>
-
-<h4>Piazza Ponterosso</h4>
-<figure class="foto dida pronta"><img src="img/ponterosso.jpg" alt="La fontana del Giovannin in piazza Ponterosso" width="960" height="720"><figcaption><span class="cosa">La fontana del Giovannin in piazza Ponterosso</span><a href="https://commons.wikimedia.org/wiki/File:Ponterosso_2008-02_1.jpg" target="_blank" rel="noopener">Foto: Tiesse, pubblico dominio</a></figcaption></figure>
-<p>È la prima piazza della città nuova e prende il nome dal ponte di legno dipinto di rosso che attraversava il canale. La fontana, del 1753, è di Giovanni Battista Mazzoleni, lo stesso della fontana di piazza Unità. Il putto in cima è il «Giovannin de Ponterosso», perché l'acqua arrivava dal rione di San Giovanni con l'acquedotto teresiano.</p>
-<p>La piazza è stata per due secoli il mercato di frutta, verdura e fiori, con le «venderigole», le venditrici, che chiamavano i clienti a voce. Tra gli anni Sessanta e Ottanta fu anche la meta degli jugoslavi che passavano il confine per comprare jeans. Oggi le bancarelle sono poche.</p>
-</div></details></article>
-
-  <article data-piano="1" id="pranzo-capodanno" class="tappa" data-nomappa="1" data-q="Piazza Unità d'Italia, Trieste">
-    <div class="corpo">
-      <div class="testa"><span class="num">2</span><div><h3>Pranzo del 1° gennaio</h3><p class="ora">12:30 · 1 ora e un quarto</p></div></div>
-      <p>A Capodanno molti locali del centro sono chiusi o lavorano solo su prenotazione: conviene prenotare prima di partire. Buffet e caffè storici non indicano sui loro siti l'orario del 1° gennaio.</p>
-    </div>
-  </article>
-
-  <article data-piano="1" id="scheda-scrittori" data-lat="45.65037" data-lng="13.77323" class="tappa" data-q="Libreria Antiquaria Umberto Saba, via San Nicolò 30, Trieste"><figure class="foto pronta"><img src="img/saba.jpg" alt="La statua di Umberto Saba" width="720" height="960"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Umberto_Saba_-_panoramio.jpg" target="_blank" rel="noopener">Foto: ucsendre, CC BY-SA 3.0</a></figcaption></figure>
-    <div class="corpo">
-      <div class="testa"><span class="num">3</span><div><h3>Gli scrittori e i caffè</h3><p class="ora">14:30 · 1 ora e mezza</p></div></div>
-      <p class="nota-piano">Il 1° gennaio libreria e caffè possono essere chiusi: il giro si fa comunque, da fuori.</p>
-      <p>Il giro degli scrittori parte dalla sinagoga e scende verso il mare: il Caffè San Marco, la libreria di Umberto Saba in via San Nicolò, la sua statua lì davanti, il Caffè Tommaseo sulle Rive. Il percorso è nel capitolo "Passeggiate in centro".</p>
-      <div class="azioni"><a class="tasto chiaro" href="#giro-scrittori">Apri la passeggiata</a><a class="tasto chiaro" href="#scrittori">Capitolo sugli scrittori</a></div>
-    </div>
-  </article>
-
-  <article data-piano="1" id="scheda-molo" data-lat="45.65229" data-lng="13.76608" class="tappa" data-q="Molo Audace, Trieste"><figure class="foto pronta"><img src="img/molo.jpg" alt="Il Molo Audace" width="960" height="740"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Molo_Audace_16-12-2007_001.jpg" target="_blank" rel="noopener">Foto: Tiesse, pubblico dominio</a></figcaption></figure>
-    <div class="corpo">
-      <div class="testa"><span class="num">4</span><div><h3>Molo Audace al tramonto <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">16:15 · il sole tramonta verso le 16:30</p></div></div>
-      <p>Una passeggiata di pietra lunga 246 metri dentro il mare, costruita tra il 1743 e il 1751 sopra il relitto del vascello San Carlo, affondato in porto nel 1740. Si chiama così dal cacciatorpediniere Audace, la prima nave italiana ad attraccare a Trieste, il 3 novembre 1918. In punta c'è una rosa dei venti in bronzo, del 1925. Voltandosi si ha tutta la città di fronte.</p>
-    </div>
-  <details open class="approfondimento" id="piu-molo"><summary><span class="apri">Leggi di più</span><span class="chiudi">Chiudi l'approfondimento</span></summary><div class="testo-lungo">
-<h4>Un molo sopra un relitto</h4>
-<figure class="foto dida pronta"><img src="img/molo-epoca.jpg" alt="Un piroscafo al molo San Carlo, ai primi del Novecento" width="960" height="638"><figcaption><span class="cosa">Un piroscafo al molo San Carlo, ai primi del Novecento</span><a href="https://commons.wikimedia.org/wiki/File:19090108_trieste_molo_san_carlo.jpg" target="_blank" rel="noopener">Immagine: autore sconosciuto, pubblico dominio</a></figcaption></figure>
-<p>Nel 1740 il vascello San Carlo affonda in porto, a pochi metri dalla riva. Invece di recuperarlo si decide di usarlo come base per un molo. I lavori vanno dal 1743 al 1751 e il molo prende il nome della nave. È lungo 95 metri, staccato da terra e raggiungibile con un ponticello di legno.</p>
-<p>Nel 1778 viene allungato di 19 metri. Nel 1860-61 di altri 132, e arriva ai 246 di oggi; il ponticello sparisce e il molo è saldato alla riva. Per più di un secolo è lo scalo principale della città: qui attraccano i piroscafi passeggeri e i mercantili.</p>
-
-<h4>3 novembre 1918</h4>
-<figure class="foto dida pronta"><img src="img/molo-rosa.jpg" alt="L&#x27;epigrafe al centro della rosa dei venti" width="960" height="750"><figcaption><span class="cosa">L&#x27;epigrafe al centro della rosa dei venti</span><a href="https://commons.wikimedia.org/wiki/File:Molo_audace_06.jpg" target="_blank" rel="noopener">Foto: Tiesse, pubblico dominio</a></figcaption></figure>
-<p>Alle 16:10 del 3 novembre 1918, vigilia dell'armistizio, attracca al molo San Carlo il cacciatorpediniere Audace. È la prima nave italiana a entrare a Trieste. Ne scendono i bersaglieri; la città passa sotto il comando del generale Carlo Petitti di Roreto. Nel marzo 1922 il molo cambia nome.</p>
-<p>In fondo al molo c'è una rosa dei venti in bronzo, del 1925, su una colonna di pietra bianca. L'epigrafe al centro, scritta dal critico triestino Silvio Benco, ricorda l'approdo. Sul fianco si legge che il bronzo viene da cannoni nemici. Attorno sono incisi i nomi dei venti. La data MCMIL sulla colonna, 1949, è quella della riparazione dopo i danni della guerra.</p>
-<p>L'ancora esposta alla base del faro della Vittoria, a Barcola, passa per quella dell'Audace. È invece di una nave gemella: l'Audace affondò nella seconda guerra mondiale e il relitto è stato trovato nel 1999.</p>
-
-<h4>Oggi</h4>
-<figure class="foto dida pronta"><img src="img/molo-bora.jpg" alt="Il Molo Audace con la bora" width="960" height="720"><figcaption><span class="cosa">Il Molo Audace con la bora</span><a href="https://commons.wikimedia.org/wiki/File:Bora_on_Molo_Audace.jpg" target="_blank" rel="noopener">Foto: Angusprain, CC BY-SA 3.0</a></figcaption></figure>
-<p>Il traffico si è spostato in altre zone del porto e al molo attraccano solo barche di passaggio. È diventato la passeggiata della città: 246 metri in mezzo all'acqua, con piazza Unità e il colle alle spalle e, nelle giornate limpide, le Alpi dall'altra parte del golfo. Divide due bacini, San Giorgio verso il Canal Grande e San Giusto verso la piazza.</p>
-<p>Da qui la seconda domenica di ottobre si guarda la Barcolana, la regata nata nel 1969 con 51 barche. Nel 2018, alla cinquantesima edizione, le barche iscritte erano 2.689: è la regata più affollata del mondo, e l'arrivo è davanti a piazza Unità.</p>
-<p>Con la bora forte il molo è il punto più esposto della città. Non ha parapetti: in quei giorni si guarda dalla riva.</p>
-</div></details></article>
-
-  <article data-piano="1" id="scheda-unita" data-lat="45.65010" data-lng="13.76770" class="tappa" data-q="Piazza Unità d'Italia, Trieste"><figure class="foto pronta"><img src="img/unita-sera.jpg" alt="Piazza Unità d&#x27;Italia di sera" width="1200" height="900"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Veduta_notturna_di_Piazza_Unit%C3%A0_d%27Italia_a_Trieste.jpg" target="_blank" rel="noopener">Foto: Meri Valenti (TCI), CC BY 4.0</a></figcaption></figure>
-    <div class="corpo">
-      <div class="testa"><span class="num">5</span><div><h3>Piazza Unità d'Italia, di sera <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">Dalle 17:00</p></div></div>
-      <p>Tre lati di palazzi e il quarto aperto sul mare. In fondo il Municipio di Giuseppe Bruni (1875), a destra guardando il mare il palazzo del Lloyd Triestino, a sinistra il palazzo del Governo con i mosaici dorati. Davanti al Municipio la fontana dei Quattro Continenti, di metà Settecento.</p>
-      <p>Con il buio le facciate sono illuminate e nel selciato si accendono file di luci blu: segnano il punto in cui arrivava il mare prima che il vecchio porto interno venisse interrato. Sulla piazza c'è il Caffè degli Specchi, aperto nel 1839.</p>
-    </div>
-  <details open class="approfondimento" id="piu-unita"><summary><span class="apri">Leggi di più</span><span class="chiudi">Chiudi l'approfondimento</span></summary><div class="testo-lungo">
-<h4>Da porto interno a piazza</h4>
-<figure class="foto dida pronta"><img src="img/unita-1854.jpg" alt="Piazza Grande nel 1854, in un disegno di Marco Moro" width="960" height="516"><figcaption><span class="cosa">Piazza Grande nel 1854, in un disegno di Marco Moro</span><a href="https://commons.wikimedia.org/wiki/File:PiazzaGrande1854.jpg" target="_blank" rel="noopener">Immagine: autore indicato su Wikimedia Commons, pubblico dominio</a></figcaption></figure>
-<p>In età romana qui c'era il mare. Nel Medioevo la piazza esiste già, ma è la metà di quella di oggi, ha forma allungata ed è chiusa su tutti i lati: verso il golfo ci sono le mura e la torre del Mandracchio, la porta del porto, con due mori che battono le ore. Il mandracchio è la darsena interna, proprio davanti alla piazza. Si chiama piazza San Pietro, dalla chiesetta che sta dove ora c'è Palazzo Modello; per i triestini è piazza Grande.</p>
-<p>Tutto cambia nell'Ottocento. La torre del porto cade nel 1838. Tra il 1858 e il 1863 il mandracchio viene interrato e si decide di aprire la piazza sul mare, abbattendo quello che la chiudeva. Tra il 1870 e il 1905 quasi tutti gli edifici vengono ricostruiti. Il risultato sono 12.280 metri quadrati con tre lati di palazzi e il quarto sull'Adriatico.</p>
-<p>I nomi seguono la politica: piazza Francesco Giuseppe negli ultimi anni dell'Austria, piazza Unità dal 1918, piazza dell'Unità d'Italia dal 1955, dopo il ritorno della città all'Italia.</p>
-
-<h4>I palazzi, uno per uno</h4>
-<p>Con il mare alle spalle, in senso orario da sinistra.</p>
-<dl>
-<dt>Palazzo del Governo (Prefettura), 1901-1905</dt>
-<dd>È l'ultimo arrivato. Lo costruisce l'architetto viennese Emil Artmann come sede della Luogotenenza, cioè del governatore austriaco del Litorale. Si riconosce dai mosaici dorati della facciata. In origine mostravano l'aquila bicipite e gli Asburgo; nei primi anni Venti furono sostituiti con lo stemma dei Savoia. Sui due lati corti sono rimasti quelli originali.<figure class="foto dida pronta"><img src="img/prefettura.jpg" alt="Il Palazzo del Governo, oggi Prefettura" width="960" height="725"><figcaption><span class="cosa">Il Palazzo del Governo, oggi Prefettura</span><a href="https://commons.wikimedia.org/wiki/File:Palazzogovernots.jpg" target="_blank" rel="noopener">Foto: Zinn, CC BY-SA 3.0</a></figcaption></figure></dd>
-<dt>Palazzo Stratti, 1839</dt>
-<dd>Lo fa costruire Nicolò Stratti, mercante greco, agente di borsa e direttore del Teatro Verdi, su progetto di Antonio Buttazzoni. Costa troppo: nel 1846 Stratti deve venderlo alle Assicurazioni Generali, che lo possiedono ancora. La facciata sulla piazza è un rifacimento del 1872. In cima c'è un gruppo scultoreo di Luigi Zandomeneghi: Trieste tra la Fortuna e il Progresso, con una locomotiva, un'ancora e un'incudine da un lato, una cetra, una tavolozza e una civetta dall'altro. La locomotiva è un augurio: la ferrovia per Vienna arriverà solo nel 1857. Al piano terra, dal 1839, c'è il Caffè degli Specchi.</dd>
-<dt>Palazzo Modello, 1871-1872</dt>
-<dd>Sorge al posto delle chiese di San Pietro e di San Rocco, demolite nel 1870. Il Comune lo commissiona a Giuseppe Bruni perché faccia da modello agli altri edifici della piazza: da qui il nome. Fino al 1912 è l'Hotel Delorme. All'ultimo piano, al posto delle lesene, c'è una fila di telamoni in una posa curiosa: secondo la lettura più diffusa si toccano l'inguine per scaramanzia, secondo un'altra reggono la tunica. I triestini li indicano volentieri ai forestieri.</dd>
-<dt>Municipio, 1873-1875</dt>
-<dd>Chiude il fondo della piazza. Bruni unisce in un solo corpo il sito del vecchio palazzo del Magistrato e di sette case private, con una torre al centro. Sulla torre due automi di bronzo battono le ore dal gennaio 1876: sono Micheze e Jacheze, dallo sloveno Mihec e Jakec, e ricordano i mori della torre del porto. Quelli che si vedono sono copie; gli originali, dello scultore Fausto Asteo, stanno all'ingresso del castello di San Giusto. Ai triestini il palazzo all'inizio non piacque. Lo chiamarono «palazzo Cheba», gabbia per uccelli, e «palazzo Sipario», perché nascondeva le case malmesse di Città Vecchia.<figure class="foto dida pronta"><img src="img/municipio.jpg" alt="Il Municipio, sul fondo di piazza Unità" width="960" height="495"><figcaption><span class="cosa">Il Municipio, sul fondo di piazza Unità</span><a href="https://commons.wikimedia.org/wiki/File:Ayuntamiento,_Trieste,_Italia,_2017-04-15,_DD_16.jpg" target="_blank" rel="noopener">Foto: Diego Delso, CC BY-SA 4.0</a></figcaption></figure><figure class="foto dida pronta"><img src="img/automi.jpg" alt="Micheze e Jacheze: gli automi originali, oggi al castello di San Giusto" width="960" height="818"><figcaption><span class="cosa">Micheze e Jacheze: gli automi originali, oggi al castello di San Giusto</span><a href="https://commons.wikimedia.org/wiki/File:San_Giusto_Automi.jpg" target="_blank" rel="noopener">Foto: Tiesse, pubblico dominio</a></figcaption></figure></dd>
-<dt>Palazzo Pitteri, 1780</dt>
-<dd>È il più vecchio della piazza e l'unico del Settecento. Lo progetta il friulano Ulderico Moro per il negoziante Domenico Plenario; il nome viene da Leopoldo Pitteri, che lo compra nel 1834. La facciata è tardobarocca, con sei lesene ioniche sul corpo centrale. Nel 1810 Domenico Rossetti vi fonda la Società di Minerva, il più antico circolo culturale della città. Qui ha passato gli ultimi anni il musicista Lelio Luttazzi.</dd>
-<dt>Grand Hotel Duchi d'Aosta, 1873</dt>
-<dd>In questo punto si dà alloggio ai viaggiatori dal Trecento. Dal 1765 c'è la Locanda Grande, dove dormono Casanova, Goldoni, Nelson, Chateaubriand e due imperatori. L'8 giugno 1768 vi viene pugnalato dal vicino di stanza Johann Joachim Winckelmann, lo studioso tedesco da cui si fa cominciare l'archeologia moderna. La locanda è demolita nel 1847. L'albergo attuale, degli architetti Eugenio Geiringer e Giovanni Righetti, porta la data MDCCCLXXIII sul coronamento, sotto le statue di Trieste e di Mercurio. Si è chiamato Hotel Garni, poi Vanoli; il nome di oggi è del 1972.</dd>
-<dt>Palazzo del Lloyd, 1880-1883</dt>
-<dd>Era la sede del Lloyd Austriaco, fondato a Trieste nel 1833 e armatore dal 1836: i suoi piroscafi portavano passeggeri e posta fino in India e in Estremo Oriente. Il progetto è di Heinrich von Ferstel, l'architetto della Votivkirche di Vienna. Il terreno è di riporto, fangoso: Ferstel usa fondamenta larghe e poco profonde e rinuncia alla torre prevista verso il mare. Agli angoli della facciata due fontane in nicchia rappresentano l'acqua dolce, a sinistra, e l'acqua di mare, a destra, in forma di Venere che esce da una conchiglia. Il 1° maggio 1945 il palazzo fu colpito dall'artiglieria tedesca. Dal 1991 ospita la presidenza della Regione.<figure class="foto dida pronta"><img src="img/lloyd.jpg" alt="Il palazzo del Lloyd, oggi sede della Regione" width="960" height="540"><figcaption><span class="cosa">Il palazzo del Lloyd, oggi sede della Regione</span><a href="https://commons.wikimedia.org/wiki/File:Trieste_(28947281422).jpg" target="_blank" rel="noopener">Foto: Nick Savchenko from Kiev, Ukraine, CC BY-SA 2.0</a></figcaption></figure></dd>
-</dl>
-
-<h4>La fontana e la colonna</h4>
-<figure class="foto dida verticale pronta"><img src="img/fontana.jpg" alt="La fontana dei Quattro Continenti" width="720" height="960"><figcaption><span class="cosa">La fontana dei Quattro Continenti</span><a href="https://commons.wikimedia.org/wiki/File:Fontana_Mazzoleni.jpg" target="_blank" rel="noopener">Foto: Tiesse, pubblico dominio</a></figcaption></figure>
-<p>La fontana dei Quattro Continenti è del 1751-1754, opera del bergamasco Giovanni Battista Mazzoleni. Celebra la città arricchita dal porto franco. Quattro statue rappresentano i continenti allora noti, Europa, Asia, Africa e America, e quattro figure di fiumi versano l'acqua. Il Nilo ha il volto velato, perché le sue sorgenti erano sconosciute. In cima, una figura alata con le braccia aperte è Trieste, seduta sulle rocce del Carso tra balle di cotone e cordami. Era il punto d'arrivo dell'acquedotto fatto costruire da Maria Teresa.</p>
-<p>Nel 1938 la fontana fu smontata per fare spazio all'adunata per Mussolini e depositata all'Orto Lapidario. Tornò in piazza solo nel 1970, spostata di lato; dal 2000 è di nuovo in asse con il municipio.</p>
-<p>La colonna con la statua di Carlo VI ricorda l'imperatore che nel 1719 istituì il porto franco. Fu eretta nel 1728 per la sua visita, in tutta fretta: la prima statua era di legno dorato, e quella in pietra arrivò a metà secolo. L'imperatore indica il mare.</p>
-
-<h4>Che cosa è successo qui</h4>
-<p>Il 3 novembre 1918 i bersaglieri sbarcati dal cacciatorpediniere Audace attraversano la piazza tra la folla. Il 18 settembre 1938 Mussolini, da un palco montato davanti al municipio, annuncia le leggi razziali: lo fa a Trieste, dove vive una delle comunità ebraiche più numerose d'Italia. Il 4 novembre 1954 il presidente Luigi Einaudi e il sindaco Gianni Bartoli salutano dal balcone la città tornata italiana dopo nove anni di governo militare alleato.</p>
-
-<h4>Dettagli da cercare</h4>
-<ul>
-<li>La pavimentazione in arenaria è del restauro concluso nei primi anni Duemila: ha sostituito l'asfalto e riprende i «masegni» di un tempo.</li>
-<li>Verso il mare, le luci blu incassate nel selciato ricordano il mandracchio interrato. Si vedono dopo il tramonto.</li>
-<li>I due pili portabandiera sul lato mare sono del 1932, dono degli autieri, i conducenti militari della Grande guerra. Vi si fanno l'alzabandiera e l'ammainabandiera solenni.</li>
-</ul>
-</div></details></article>
-  </div>
+  <div class="tappe" id="tappe-ven"></div>
 </section>
 
 <section id="sab" class="gruppo">
   <p class="capitolo">Secondo giorno</p>
   <h2>Sabato 2 gennaio</h2>
-  <p class="sommario">San Giusto la mattina, il tram il pomeriggio.</p>
+  <p class="sommario">San Giusto e il centro la mattina, il tram di Opicina il pomeriggio.</p>
 
-  <p>È la giornata che passiamo insieme.</p>
+  <p>È la giornata che passiamo insieme, tutta a piedi: si parte e si torna al Parcheggio Saba Maggiore, dove le auto restano per l'intera giornata.</p>
+
+  <div class="alloggio" id="scelta-tram">
+    <p class="pren-testo" id="tram-testo">Con il tram di Opicina. Senza tram il pomeriggio resta in centro: le Rive e il Borgo Teresiano, gli scrittori, il tramonto dal Molo Audace e piazza Unità con le luci accese.</p>
+    <div class="campi">
+      <div class="campo largo">
+        <label for="pren-t">Tram di Opicina: lo prendiamo?</label>
+        <select id="pren-t">
+          <option value="si" selected>Sì, con il tram</option>
+          <option value="no">No, restiamo in centro</option>
+        </select>
+      </div>
+    </div>
+    <p class="esito" id="tram-esito">Cambiando la scelta, le tappe del pomeriggio si riordinano e gli orari si ricalcolano. La scelta resta salvata su questo telefono.</p>
+  </div>
 
   <div class="mappa" data-carta="centro"></div>
-  <p class="didascalia">I numeri corrispondono alle tappe.</p>
+  <p class="didascalia">I numeri corrispondono alle tappe. Fuori carta: 10 Obelisco e Strada Napoleonica.</p>
 
   <div class="tappe" id="tappe-sab">
+  <article data-piano="1" id="scheda-ritrovo" data-lat="45.64822" data-lng="13.78187" class="tappa" data-q="Parcheggio Saba Maggiore, Via della Pietà 7, Trieste">
+    <div class="corpo">
+      <div class="testa"><span class="num">1</span><div><h3>Ritrovo al Parcheggio Saba Maggiore</h3><p class="ora">10:00 circa · via della Pietà 7</p></div></div>
+      <p>Il punto di ritrovo è il parcheggio coperto accanto all'Ospedale Maggiore, con ingresso in via della Pietà 7. È aperto 24 ore su 24 e ha 590 posti; l'altezza massima è di 2,10 metri. L'auto resta qui per tutta la giornata: il giro si fa a piedi e torna al parcheggio nel tardo pomeriggio.</p>
+      <dl class="scheda">
+        <div><dt>Dall'albergo</dt><dd>Da Santa Croce circa mezz'ora in auto: conviene partire verso le 9:25</dd></div>
+        <div><dt>Ingresso</dt><dd>Via della Pietà 7, accanto a quello del parcheggio interno dell'ospedale: sono due ingressi diversi</dd></div>
+        <div><dt>Telefono</dt><dd><a href="tel:+390403490084">040 349 0084</a></dd></div>
+      </dl>
+    </div>
+  </article>
+
   <article data-piano="1" id="scheda-castello" data-lat="45.64690" data-lng="13.77418" class="tappa" data-q="Castello di San Giusto, Trieste"><figure class="foto pronta"><img src="img/castello.jpg" alt="Il castello di San Giusto" width="960" height="701"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Castello_di_San_Giusto_01.jpg" target="_blank" rel="noopener">Foto: Marchetto da Trieste, CC BY-SA 4.0</a></figcaption></figure>
     <div class="corpo">
-      <div class="testa"><span class="num">1</span><div><h3>Castello di San Giusto <span class="stelle" title="merita una sosta">★</span></h3><p class="ora">10:00 · 1 ora</p></div></div>
+      <div class="testa"><span class="num">2</span><div><h3>Castello di San Giusto <span class="stelle" title="merita una sosta">★</span></h3><p class="ora">10:25 · 45 minuti</p></div></div>
       <p>La fortezza in cima al colle, cresciuta per aggiunte dal Quattrocento fino all'ultimo bastione, del 1630. Si viene soprattutto per il giro dei bastioni: da lassù si vedono i tetti della città, il porto e, con l'aria limpida, la costa istriana e le Alpi. All'interno ci sono il museo delle armi e il Lapidario Tergestino, con iscrizioni e sculture della città romana.</p>
       <dl class="scheda">
         <div><dt>Orario</dt><dd>Da martedì a domenica 10:00–17:00, ultimo ingresso 16:30. Chiuso il 1° gennaio</dd></div>
         <div><dt>Biglietto</dt><dd>Gratuito domenica 3 gennaio, prima domenica del mese; a pagamento gli altri giorni</dd></div>
-        <div><dt>Salita</dt><dd>A piedi da piazza Unità, un quarto d'ora ripido. Chi lascia l'auto al Park San Giusto sale con gli ascensori del parcheggio</dd></div>
+        <div><dt>Salita</dt><dd>Dal Parcheggio Saba Maggiore una ventina di minuti a piedi. Da piazza Unità è un quarto d'ora ripido</dd></div>
       </dl>
     </div>
   <details open class="approfondimento" id="piu-castello"><summary><span class="apri">Leggi di più</span><span class="chiudi">Chiudi l'approfondimento</span></summary><div class="testo-lungo">
@@ -897,7 +790,7 @@ li,dd{orphans:3;widows:3}
 
   <article data-piano="1" id="scheda-cattedrale" data-lat="45.64654" data-lng="13.77250" class="tappa" data-q="Cattedrale di San Giusto, Trieste"><figure class="foto pronta"><img src="img/cattedrale.jpg" alt="La cattedrale di San Giusto" width="960" height="667"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Cattedrale_di_San_Giusto_01.jpg" target="_blank" rel="noopener">Foto: FrancescoRSchillaci, CC BY-SA 4.0</a></figcaption></figure>
     <div class="corpo">
-      <div class="testa"><span class="num">2</span><div><h3>Cattedrale di San Giusto <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">11:05 · 30 minuti</p></div></div>
+      <div class="testa"><span class="num">3</span><div><h3>Cattedrale di San Giusto <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">11:15 · 20 minuti</p></div></div>
       <p>Nel Trecento due chiese affiancate, quella di Santa Maria e il sacello di San Giusto, furono unite in un solo edificio: per questo la pianta è larga e irregolare. Nelle absidi laterali restano i mosaici del XII e XIII secolo. In facciata c'è un grande rosone gotico; il campanile ingloba i resti di un tempio romano, visibili alla base.</p>
       <p>Sul piazzale, accanto alla chiesa, le colonne della basilica del foro romano.</p>
       <dl class="scheda">
@@ -942,7 +835,7 @@ li,dd{orphans:3;widows:3}
 
   <article data-piano="1" id="scheda-cittavecchia" data-lat="45.64921" data-lng="13.77167" class="tappa" data-q="Teatro Romano, Trieste"><figure class="foto pronta"><img src="img/teatro.jpg" alt="Il Teatro Romano" width="960" height="720"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Teatro_Romano_di_Trieste_4.jpg" target="_blank" rel="noopener">Foto: Tiesse, pubblico dominio</a></figcaption></figure>
     <div class="corpo">
-      <div class="testa"><span class="num">3</span><div><h3>Discesa per Cittavecchia <span class="stelle" title="merita una sosta">★</span></h3><p class="ora">11:45 · 45 minuti</p></div></div>
+      <div class="testa"><span class="num">4</span><div><h3>Discesa per Cittavecchia <span class="stelle" title="merita una sosta">★</span></h3><p class="ora">11:40 · 35 minuti, in discesa fino a piazza Unità</p></div></div>
       <p>Si scende a piedi per le vie strette del quartiere medievale: l'Arco di Riccardo, porta romana del I secolo avanti Cristo rimasta tra le case, le chiese di San Silvestro e di Santa Maria Maggiore, e in fondo il Teatro Romano. Il percorso tappa per tappa è nel capitolo "Passeggiate in centro".</p>
       <div class="azioni"><a class="tasto chiaro" href="#giro-colle">Apri la passeggiata</a></div>
     </div>
@@ -993,9 +886,59 @@ li,dd{orphans:3;widows:3}
 <p>La parte bassa, verso il mare, è tutta pedonale: vicoli stretti, a tratti ripidi, attorno alla via e alla piazza Cavana. Per decenni è stata il quartiere dei rigattieri e delle case chiuse. Con il restauro degli edifici è diventata una zona residenziale ricercata, piena di bar e gelaterie.</p>
 </div></details></article>
 
+  <article data-piano="1" id="scheda-unita" data-lat="45.65010" data-lng="13.76770" class="tappa" data-q="Piazza Unità d'Italia, Trieste"><figure class="foto pronta"><img src="img/unita-sera.jpg" alt="Piazza Unità d&#x27;Italia di sera" width="1200" height="900"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Veduta_notturna_di_Piazza_Unit%C3%A0_d%27Italia_a_Trieste.jpg" target="_blank" rel="noopener">Foto: Meri Valenti (TCI), CC BY 4.0</a></figcaption></figure>
+    <div class="corpo">
+      <div class="testa"><span class="num">5</span><div><h3>Piazza Unità d'Italia <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">12:15 · un quarto d'ora</p></div></div>
+      <p class="nota-piano">Di giorno la piazza si attraversa arrivando da Cittavecchia; le luci blu nel selciato si accendono con il buio.</p>
+      <p>Tre lati di palazzi e il quarto aperto sul mare. In fondo il Municipio di Giuseppe Bruni (1875), a destra guardando il mare il palazzo del Lloyd Triestino, a sinistra il palazzo del Governo con i mosaici dorati. Davanti al Municipio la fontana dei Quattro Continenti, di metà Settecento.</p>
+      <p>Con il buio le facciate sono illuminate e nel selciato si accendono file di luci blu: segnano il punto in cui arrivava il mare prima che il vecchio porto interno venisse interrato. Sulla piazza c'è il Caffè degli Specchi, aperto nel 1839.</p>
+    </div>
+  <details open class="approfondimento" id="piu-unita"><summary><span class="apri">Leggi di più</span><span class="chiudi">Chiudi l'approfondimento</span></summary><div class="testo-lungo">
+<h4>Da porto interno a piazza</h4>
+<figure class="foto dida pronta"><img src="img/unita-1854.jpg" alt="Piazza Grande nel 1854, in un disegno di Marco Moro" width="960" height="516"><figcaption><span class="cosa">Piazza Grande nel 1854, in un disegno di Marco Moro</span><a href="https://commons.wikimedia.org/wiki/File:PiazzaGrande1854.jpg" target="_blank" rel="noopener">Immagine: autore indicato su Wikimedia Commons, pubblico dominio</a></figcaption></figure>
+<p>In età romana qui c'era il mare. Nel Medioevo la piazza esiste già, ma è la metà di quella di oggi, ha forma allungata ed è chiusa su tutti i lati: verso il golfo ci sono le mura e la torre del Mandracchio, la porta del porto, con due mori che battono le ore. Il mandracchio è la darsena interna, proprio davanti alla piazza. Si chiama piazza San Pietro, dalla chiesetta che sta dove ora c'è Palazzo Modello; per i triestini è piazza Grande.</p>
+<p>Tutto cambia nell'Ottocento. La torre del porto cade nel 1838. Tra il 1858 e il 1863 il mandracchio viene interrato e si decide di aprire la piazza sul mare, abbattendo quello che la chiudeva. Tra il 1870 e il 1905 quasi tutti gli edifici vengono ricostruiti. Il risultato sono 12.280 metri quadrati con tre lati di palazzi e il quarto sull'Adriatico.</p>
+<p>I nomi seguono la politica: piazza Francesco Giuseppe negli ultimi anni dell'Austria, piazza Unità dal 1918, piazza dell'Unità d'Italia dal 1955, dopo il ritorno della città all'Italia.</p>
+
+<h4>I palazzi, uno per uno</h4>
+<p>Con il mare alle spalle, in senso orario da sinistra.</p>
+<dl>
+<dt>Palazzo del Governo (Prefettura), 1901-1905</dt>
+<dd>È l'ultimo arrivato. Lo costruisce l'architetto viennese Emil Artmann come sede della Luogotenenza, cioè del governatore austriaco del Litorale. Si riconosce dai mosaici dorati della facciata. In origine mostravano l'aquila bicipite e gli Asburgo; nei primi anni Venti furono sostituiti con lo stemma dei Savoia. Sui due lati corti sono rimasti quelli originali.<figure class="foto dida pronta"><img src="img/prefettura.jpg" alt="Il Palazzo del Governo, oggi Prefettura" width="960" height="725"><figcaption><span class="cosa">Il Palazzo del Governo, oggi Prefettura</span><a href="https://commons.wikimedia.org/wiki/File:Palazzogovernots.jpg" target="_blank" rel="noopener">Foto: Zinn, CC BY-SA 3.0</a></figcaption></figure></dd>
+<dt>Palazzo Stratti, 1839</dt>
+<dd>Lo fa costruire Nicolò Stratti, mercante greco, agente di borsa e direttore del Teatro Verdi, su progetto di Antonio Buttazzoni. Costa troppo: nel 1846 Stratti deve venderlo alle Assicurazioni Generali, che lo possiedono ancora. La facciata sulla piazza è un rifacimento del 1872. In cima c'è un gruppo scultoreo di Luigi Zandomeneghi: Trieste tra la Fortuna e il Progresso, con una locomotiva, un'ancora e un'incudine da un lato, una cetra, una tavolozza e una civetta dall'altro. La locomotiva è un augurio: la ferrovia per Vienna arriverà solo nel 1857. Al piano terra, dal 1839, c'è il Caffè degli Specchi.</dd>
+<dt>Palazzo Modello, 1871-1872</dt>
+<dd>Sorge al posto delle chiese di San Pietro e di San Rocco, demolite nel 1870. Il Comune lo commissiona a Giuseppe Bruni perché faccia da modello agli altri edifici della piazza: da qui il nome. Fino al 1912 è l'Hotel Delorme. All'ultimo piano, al posto delle lesene, c'è una fila di telamoni in una posa curiosa: secondo la lettura più diffusa si toccano l'inguine per scaramanzia, secondo un'altra reggono la tunica. I triestini li indicano volentieri ai forestieri.</dd>
+<dt>Municipio, 1873-1875</dt>
+<dd>Chiude il fondo della piazza. Bruni unisce in un solo corpo il sito del vecchio palazzo del Magistrato e di sette case private, con una torre al centro. Sulla torre due automi di bronzo battono le ore dal gennaio 1876: sono Micheze e Jacheze, dallo sloveno Mihec e Jakec, e ricordano i mori della torre del porto. Quelli che si vedono sono copie; gli originali, dello scultore Fausto Asteo, stanno all'ingresso del castello di San Giusto. Ai triestini il palazzo all'inizio non piacque. Lo chiamarono «palazzo Cheba», gabbia per uccelli, e «palazzo Sipario», perché nascondeva le case malmesse di Città Vecchia.<figure class="foto dida pronta"><img src="img/municipio.jpg" alt="Il Municipio, sul fondo di piazza Unità" width="960" height="495"><figcaption><span class="cosa">Il Municipio, sul fondo di piazza Unità</span><a href="https://commons.wikimedia.org/wiki/File:Ayuntamiento,_Trieste,_Italia,_2017-04-15,_DD_16.jpg" target="_blank" rel="noopener">Foto: Diego Delso, CC BY-SA 4.0</a></figcaption></figure><figure class="foto dida pronta"><img src="img/automi.jpg" alt="Micheze e Jacheze: gli automi originali, oggi al castello di San Giusto" width="960" height="818"><figcaption><span class="cosa">Micheze e Jacheze: gli automi originali, oggi al castello di San Giusto</span><a href="https://commons.wikimedia.org/wiki/File:San_Giusto_Automi.jpg" target="_blank" rel="noopener">Foto: Tiesse, pubblico dominio</a></figcaption></figure></dd>
+<dt>Palazzo Pitteri, 1780</dt>
+<dd>È il più vecchio della piazza e l'unico del Settecento. Lo progetta il friulano Ulderico Moro per il negoziante Domenico Plenario; il nome viene da Leopoldo Pitteri, che lo compra nel 1834. La facciata è tardobarocca, con sei lesene ioniche sul corpo centrale. Nel 1810 Domenico Rossetti vi fonda la Società di Minerva, il più antico circolo culturale della città. Qui ha passato gli ultimi anni il musicista Lelio Luttazzi.</dd>
+<dt>Grand Hotel Duchi d'Aosta, 1873</dt>
+<dd>In questo punto si dà alloggio ai viaggiatori dal Trecento. Dal 1765 c'è la Locanda Grande, dove dormono Casanova, Goldoni, Nelson, Chateaubriand e due imperatori. L'8 giugno 1768 vi viene pugnalato dal vicino di stanza Johann Joachim Winckelmann, lo studioso tedesco da cui si fa cominciare l'archeologia moderna. La locanda è demolita nel 1847. L'albergo attuale, degli architetti Eugenio Geiringer e Giovanni Righetti, porta la data MDCCCLXXIII sul coronamento, sotto le statue di Trieste e di Mercurio. Si è chiamato Hotel Garni, poi Vanoli; il nome di oggi è del 1972.</dd>
+<dt>Palazzo del Lloyd, 1880-1883</dt>
+<dd>Era la sede del Lloyd Austriaco, fondato a Trieste nel 1833 e armatore dal 1836: i suoi piroscafi portavano passeggeri e posta fino in India e in Estremo Oriente. Il progetto è di Heinrich von Ferstel, l'architetto della Votivkirche di Vienna. Il terreno è di riporto, fangoso: Ferstel usa fondamenta larghe e poco profonde e rinuncia alla torre prevista verso il mare. Agli angoli della facciata due fontane in nicchia rappresentano l'acqua dolce, a sinistra, e l'acqua di mare, a destra, in forma di Venere che esce da una conchiglia. Il 1° maggio 1945 il palazzo fu colpito dall'artiglieria tedesca. Dal 1991 ospita la presidenza della Regione.<figure class="foto dida pronta"><img src="img/lloyd.jpg" alt="Il palazzo del Lloyd, oggi sede della Regione" width="960" height="540"><figcaption><span class="cosa">Il palazzo del Lloyd, oggi sede della Regione</span><a href="https://commons.wikimedia.org/wiki/File:Trieste_(28947281422).jpg" target="_blank" rel="noopener">Foto: Nick Savchenko from Kiev, Ukraine, CC BY-SA 2.0</a></figcaption></figure></dd>
+</dl>
+
+<h4>La fontana e la colonna</h4>
+<figure class="foto dida verticale pronta"><img src="img/fontana.jpg" alt="La fontana dei Quattro Continenti" width="720" height="960"><figcaption><span class="cosa">La fontana dei Quattro Continenti</span><a href="https://commons.wikimedia.org/wiki/File:Fontana_Mazzoleni.jpg" target="_blank" rel="noopener">Foto: Tiesse, pubblico dominio</a></figcaption></figure>
+<p>La fontana dei Quattro Continenti è del 1751-1754, opera del bergamasco Giovanni Battista Mazzoleni. Celebra la città arricchita dal porto franco. Quattro statue rappresentano i continenti allora noti, Europa, Asia, Africa e America, e quattro figure di fiumi versano l'acqua. Il Nilo ha il volto velato, perché le sue sorgenti erano sconosciute. In cima, una figura alata con le braccia aperte è Trieste, seduta sulle rocce del Carso tra balle di cotone e cordami. Era il punto d'arrivo dell'acquedotto fatto costruire da Maria Teresa.</p>
+<p>Nel 1938 la fontana fu smontata per fare spazio all'adunata per Mussolini e depositata all'Orto Lapidario. Tornò in piazza solo nel 1970, spostata di lato; dal 2000 è di nuovo in asse con il municipio.</p>
+<p>La colonna con la statua di Carlo VI ricorda l'imperatore che nel 1719 istituì il porto franco. Fu eretta nel 1728 per la sua visita, in tutta fretta: la prima statua era di legno dorato, e quella in pietra arrivò a metà secolo. L'imperatore indica il mare.</p>
+
+<h4>Che cosa è successo qui</h4>
+<p>Il 3 novembre 1918 i bersaglieri sbarcati dal cacciatorpediniere Audace attraversano la piazza tra la folla. Il 18 settembre 1938 Mussolini, da un palco montato davanti al municipio, annuncia le leggi razziali: lo fa a Trieste, dove vive una delle comunità ebraiche più numerose d'Italia. Il 4 novembre 1954 il presidente Luigi Einaudi e il sindaco Gianni Bartoli salutano dal balcone la città tornata italiana dopo nove anni di governo militare alleato.</p>
+
+<h4>Dettagli da cercare</h4>
+<ul>
+<li>La pavimentazione in arenaria è del restauro concluso nei primi anni Duemila: ha sostituito l'asfalto e riprende i «masegni» di un tempo.</li>
+<li>Verso il mare, le luci blu incassate nel selciato ricordano il mandracchio interrato. Si vedono dopo il tramonto.</li>
+<li>I due pili portabandiera sul lato mare sono del 1932, dono degli autieri, i conducenti militari della Grande guerra. Vi si fanno l'alzabandiera e l'ammainabandiera solenni.</li>
+</ul>
+</div></details></article>
+
   <article data-piano="1" id="scheda-buffet" data-lat="45.65078" data-lng="13.77034" class="tappa" data-q="Buffet da Pepi, Trieste"><figure class="foto pronta"><img src="img/kren.jpg" alt="Salsiccia con senape e kren" width="915" height="960"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Knacker_mit_Senf_und_Kren.jpg" target="_blank" rel="noopener">Foto: Christian Michelides, CC BY-SA 4.0</a></figcaption></figure>
     <div class="corpo">
-      <div class="testa"><span class="num">4</span><div><h3>Pranzo in un buffet</h3><p class="ora">12:30 · 1 ora e un quarto</p></div></div>
+      <div class="testa"><span class="num">6</span><div><h3>Pranzo in un buffet</h3><p class="ora">12:30 · 1 ora e un quarto</p></div></div>
       <p class="nota-piano">È l'ultimo passaggio in centro: in pasticceria si comprano presnitz e putizza da portare a casa.</p>
       <p>Il buffet è la trattoria triestina del bollito di maiale. Il più noto è il Buffet da Pepi, in via Cassa di Risparmio 3, aperto nel 1897, a due passi da piazza della Borsa: orario continuato dalle 8:30 alle 22 da lunedì a sabato, la domenica dalle 10 alle 16. Non accetta prenotazioni, quindi con un gruppo numeroso conviene sedersi prima delle 12:30. Cosa ordinare è spiegato nel capitolo "A tavola".</p>
     </div>
@@ -1031,9 +974,61 @@ li,dd{orphans:3;widows:3}
 <p>Nei primi giorni di gennaio conviene telefonare il giorno prima: le aperture dopo Capodanno non sono indicate sui siti.</p>
 </div></details></article>
 
+  <article data-piano="1" id="scheda-molo" data-lat="45.65229" data-lng="13.76608" class="tappa" data-q="Molo Audace, Trieste"><figure class="foto pronta"><img src="img/molo.jpg" alt="Il Molo Audace" width="960" height="740"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Molo_Audace_16-12-2007_001.jpg" target="_blank" rel="noopener">Foto: Tiesse, pubblico dominio</a></figcaption></figure>
+    <div class="corpo">
+      <div class="testa"><span class="num">7</span><div><h3>Molo Audace <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">13:50 · 20 minuti</p></div></div>
+      <p>Una passeggiata di pietra lunga 246 metri dentro il mare, costruita tra il 1743 e il 1751 sopra il relitto del vascello San Carlo, affondato in porto nel 1740. Si chiama così dal cacciatorpediniere Audace, la prima nave italiana ad attraccare a Trieste, il 3 novembre 1918. In punta c'è una rosa dei venti in bronzo, del 1925. Voltandosi si ha tutta la città di fronte.</p>
+    </div>
+  <details open class="approfondimento" id="piu-molo"><summary><span class="apri">Leggi di più</span><span class="chiudi">Chiudi l'approfondimento</span></summary><div class="testo-lungo">
+<h4>Un molo sopra un relitto</h4>
+<figure class="foto dida pronta"><img src="img/molo-epoca.jpg" alt="Un piroscafo al molo San Carlo, ai primi del Novecento" width="960" height="638"><figcaption><span class="cosa">Un piroscafo al molo San Carlo, ai primi del Novecento</span><a href="https://commons.wikimedia.org/wiki/File:19090108_trieste_molo_san_carlo.jpg" target="_blank" rel="noopener">Immagine: autore sconosciuto, pubblico dominio</a></figcaption></figure>
+<p>Nel 1740 il vascello San Carlo affonda in porto, a pochi metri dalla riva. Invece di recuperarlo si decide di usarlo come base per un molo. I lavori vanno dal 1743 al 1751 e il molo prende il nome della nave. È lungo 95 metri, staccato da terra e raggiungibile con un ponticello di legno.</p>
+<p>Nel 1778 viene allungato di 19 metri. Nel 1860-61 di altri 132, e arriva ai 246 di oggi; il ponticello sparisce e il molo è saldato alla riva. Per più di un secolo è lo scalo principale della città: qui attraccano i piroscafi passeggeri e i mercantili.</p>
+
+<h4>3 novembre 1918</h4>
+<figure class="foto dida pronta"><img src="img/molo-rosa.jpg" alt="L&#x27;epigrafe al centro della rosa dei venti" width="960" height="750"><figcaption><span class="cosa">L&#x27;epigrafe al centro della rosa dei venti</span><a href="https://commons.wikimedia.org/wiki/File:Molo_audace_06.jpg" target="_blank" rel="noopener">Foto: Tiesse, pubblico dominio</a></figcaption></figure>
+<p>Alle 16:10 del 3 novembre 1918, vigilia dell'armistizio, attracca al molo San Carlo il cacciatorpediniere Audace. È la prima nave italiana a entrare a Trieste. Ne scendono i bersaglieri; la città passa sotto il comando del generale Carlo Petitti di Roreto. Nel marzo 1922 il molo cambia nome.</p>
+<p>In fondo al molo c'è una rosa dei venti in bronzo, del 1925, su una colonna di pietra bianca. L'epigrafe al centro, scritta dal critico triestino Silvio Benco, ricorda l'approdo. Sul fianco si legge che il bronzo viene da cannoni nemici. Attorno sono incisi i nomi dei venti. La data MCMIL sulla colonna, 1949, è quella della riparazione dopo i danni della guerra.</p>
+<p>L'ancora esposta alla base del faro della Vittoria, a Barcola, passa per quella dell'Audace. È invece di una nave gemella: l'Audace affondò nella seconda guerra mondiale e il relitto è stato trovato nel 1999.</p>
+
+<h4>Oggi</h4>
+<figure class="foto dida pronta"><img src="img/molo-bora.jpg" alt="Il Molo Audace con la bora" width="960" height="720"><figcaption><span class="cosa">Il Molo Audace con la bora</span><a href="https://commons.wikimedia.org/wiki/File:Bora_on_Molo_Audace.jpg" target="_blank" rel="noopener">Foto: Angusprain, CC BY-SA 3.0</a></figcaption></figure>
+<p>Il traffico si è spostato in altre zone del porto e al molo attraccano solo barche di passaggio. È diventato la passeggiata della città: 246 metri in mezzo all'acqua, con piazza Unità e il colle alle spalle e, nelle giornate limpide, le Alpi dall'altra parte del golfo. Divide due bacini, San Giorgio verso il Canal Grande e San Giusto verso la piazza.</p>
+<p>Da qui la seconda domenica di ottobre si guarda la Barcolana, la regata nata nel 1969 con 51 barche. Nel 2018, alla cinquantesima edizione, le barche iscritte erano 2.689: è la regata più affollata del mondo, e l'arrivo è davanti a piazza Unità.</p>
+<p>Con la bora forte il molo è il punto più esposto della città. Non ha parapetti: in quei giorni si guarda dalla riva.</p>
+</div></details></article>
+
+  <article data-piano="1" id="scheda-teresiano" data-lat="45.65219" data-lng="13.77220" class="tappa" data-q="Ponte Rosso, Canal Grande, Trieste"><figure class="foto pronta"><img src="img/canale.jpg" alt="Il Canal Grande al tramonto" width="960" height="640"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Trieste_-_Canal_Grande_al_tramonto.jpg" target="_blank" rel="noopener">Foto: Luca Aless, CC BY-SA 4.0</a></figcaption></figure>
+    <div class="corpo">
+      <div class="testa"><span class="num">8</span><div><h3>Le Rive e il Borgo Teresiano <span class="stelle" title="merita una sosta">★</span></h3><p class="ora">14:15 · mezz'ora, verso il capolinea del tram</p></div></div>
+      <p class="nota-piano">Dal molo si segue la riva fino al Canal Grande, lo si risale fino alla chiesa di Sant'Antonio e si prosegue verso piazza Dalmazia, dove parte il tram: circa un chilometro.</p>
+      <p>Il Canal Grande, con le due chiese sul fondo e la statua di Joyce sul Ponte Rosso, e le Rive fino a piazza Unità. È tutto in piano. Il percorso tappa per tappa è nel capitolo "Passeggiate in centro".</p>
+      <div class="azioni"><a class="tasto chiaro" href="#giro-rive">Apri la passeggiata</a></div>
+    </div>
+  <details open class="approfondimento" id="piu-teresiano"><summary><span class="apri">Leggi di più</span><span class="chiudi">Chiudi l'approfondimento</span></summary><div class="testo-lungo">
+<h4>Una città nuova accanto a quella vecchia</h4>
+<p>Nel 1719 l'imperatore Carlo VI dichiara Trieste porto franco. La città, chiusa nelle mura sul colle, non ha spazio per magazzini e mercanti. Nel 1730 la corona acquisisce le saline in piano, a nord dell'abitato; Maria Teresa, salita al trono nel 1740, ne fa un quartiere. Il piano è di Johann Conrad de Gerhardt: strade parallele e perpendicolari, isolati regolari, un canale al centro. Una commissione guidata da Francesco Bonomo controlla ogni costruzione.</p>
+<p>Si comincia a costruire tra la città vecchia e il canale; l'area oltre il canale è pianificata nel 1777. Mancano gli operai per prosciugare il terreno e i lavori vanno a rilento. Le case seguono due modelli fissati dalla commissione: la casa-magazzino, con depositi alti al piano terra, l'abitazione del mercante al primo piano e il sottotetto, e la casa d'abitazione a due piani. Per questo gli isolati si somigliano tanto.</p>
+
+<h4>Le Rive</h4>
+<figure class="foto dida pronta"><img src="img/verdi.jpg" alt="Il Teatro Verdi" width="960" height="640"><figcaption><span class="cosa">Il Teatro Verdi</span><a href="https://commons.wikimedia.org/wiki/File:Trieste_-_Teatro_Lirico_Giuseppe_Verdi_(24827397298).jpg" target="_blank" rel="noopener">Foto: Fred Romero from Paris, France, CC BY 2.0</a></figcaption></figure>
+<p>Il fronte sul mare è una sequenza di facciate neoclassiche. Da piazza Unità verso la stazione si incontrano il Teatro Verdi, l'ex Hotel de la Ville, che fu l'albergo Metternich, la chiesa di San Nicolò dei Greci e Palazzo Carciotti, all'imbocco del canale. Riva III Novembre, fino al 1918, si chiamava Riva Carciotti. Sull'altro lato del canale c'è Palazzo Aedes, del 1928, di Arduino Berlam: per il colore dei mattoni e per l'altezza i triestini lo chiamano «grattacielo rosso».</p>
+
+<figure class="foto dida pronta"><img src="img/aedes.jpg" alt="Palazzo Aedes, il «grattacielo rosso», all&#x27;imbocco del canale" width="960" height="720"><figcaption><span class="cosa">Palazzo Aedes, il «grattacielo rosso», all&#x27;imbocco del canale</span><a href="https://commons.wikimedia.org/wiki/File:Trieste-DSCF1414.JPG" target="_blank" rel="noopener">Foto: Twice25 &amp; Rinina25, CC BY 2.5</a></figcaption></figure>
+<h4>I mercanti e le loro chiese</h4>
+<p>Il porto franco attira gente da fuori, e gli Asburgo lasciano a ciascuno il proprio culto: il 20 febbraio 1751 Maria Teresa autorizza gli ortodossi a costruire una chiesa, e tra il 1781 e il 1785 Giuseppe II estende la tolleranza ai protestanti e apre il ghetto. In pochi isolati si contano così la chiesa cattolica di Sant'Antonio, quella serba di San Spiridione, quella greca di San Nicolò e, poco oltre, la chiesa luterana di largo Panfili, neogotica, del 1874, con un campanile di 50 metri. Gli evangelici di confessione elvetica comprano nel 1785 la basilica di San Silvestro, in Città Vecchia. La sinagoga è del 1912, appena fuori dal borgo.</p>
+<p>I nomi sui palazzi dicono da dove venivano i committenti: Carciotti, Stratti e Scaramangà erano greci, Gopcevich serbo.</p>
+
+<h4>Piazza Ponterosso</h4>
+<figure class="foto dida pronta"><img src="img/ponterosso.jpg" alt="La fontana del Giovannin in piazza Ponterosso" width="960" height="720"><figcaption><span class="cosa">La fontana del Giovannin in piazza Ponterosso</span><a href="https://commons.wikimedia.org/wiki/File:Ponterosso_2008-02_1.jpg" target="_blank" rel="noopener">Foto: Tiesse, pubblico dominio</a></figcaption></figure>
+<p>È la prima piazza della città nuova e prende il nome dal ponte di legno dipinto di rosso che attraversava il canale. La fontana, del 1753, è di Giovanni Battista Mazzoleni, lo stesso della fontana di piazza Unità. Il putto in cima è il «Giovannin de Ponterosso», perché l'acqua arrivava dal rione di San Giovanni con l'acquedotto teresiano.</p>
+<p>La piazza è stata per due secoli il mercato di frutta, verdura e fiori, con le «venderigole», le venditrici, che chiamavano i clienti a voce. Tra gli anni Sessanta e Ottanta fu anche la meta degli jugoslavi che passavano il confine per comprare jeans. Oggi le bancarelle sono poche.</p>
+</div></details></article>
+
   <article data-piano="1" id="scheda-tram" data-lat="45.65505" data-lng="13.77534" class="tappa" data-q="Piazza Dalmazia, Trieste"><figure class="foto pronta"><img src="img/tram.jpg" alt="Il tram di Opicina" width="960" height="640"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Trieste-Tram-Opicina-91.jpg" target="_blank" rel="noopener">Foto: Nol Aders, CC BY-SA 4.0</a></figcaption></figure>
     <div class="corpo">
-      <div class="testa"><span class="num">5</span><div><h3>Il tram di Opicina <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">14:15 circa, da piazza Dalmazia · 25 minuti di corsa</p></div></div>
+      <div class="testa"><span class="num">9</span><div><h3>Il tram di Opicina <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">14:50 circa, da piazza Dalmazia · 25 minuti di corsa</p></div></div>
+      <p class="nota-piano">Le corse partono circa ogni mezz'ora; nelle ore di punta la vettura può essere piena e si aspetta la successiva.</p>
       <p>È in servizio dal 9 settembre 1902 e collega il centro con Opicina, sull'altopiano: 5,2 chilometri per salire da 3 a 329 metri di quota. Non esiste un'altra linea così: per metà è un tram normale, per metà una funicolare.</p>
       <p>Nel tratto più ripido, tra piazza Scorcola e Vetta Scorcola, ottocento metri in cui la pendenza arriva al 26 per cento, nessun tram ce la farebbe da solo. All'inizio c'era una cremagliera con una piccola locomotiva di spinta. Dal 1928 c'è una fune: la vettura si appoggia a un carro spintore agganciato al cavo, che la spinge in salita e la trattiene in discesa, mentre sull'altro binario scende il carro gemello a fare da contrappeso. In cima il tram si stacca e prosegue da solo, con i suoi motori, tra le ville e i boschi di Cologna e Conconello.</p>
       <p>Le vetture in servizio sono del 1935 e del 1942. Il tram ha una sua canzone popolare, "El tram de Opcina", nata dopo un deragliamento dei primi mesi. La storia recente è fatta di lunghe soste: fermo dal 16 agosto 2016 dopo uno scontro tra due vetture, è ripartito il 1° febbraio 2025, si è fermato di nuovo nell'autunno 2025 ed è tornato in servizio nell'estate 2026.</p>
@@ -1096,7 +1091,7 @@ li,dd{orphans:3;widows:3}
 
   <article data-piano="1" id="scheda-napoleonica" data-lat="45.68000" data-lng="13.78110" class="tappa" data-q="Obelisco di Opicina, Trieste"><figure class="foto pronta"><img src="img/napoleonica.jpg" alt="Il golfo dalla strada Napoleonica, durante la Barcolana del 2010" width="960" height="720"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Barcolana_2010_075.jpg" target="_blank" rel="noopener">Foto: Tiesse, pubblico dominio</a></figcaption></figure>
     <div class="corpo">
-      <div class="testa"><span class="num">6</span><div><h3>Obelisco e Strada Napoleonica <span class="stelle" title="merita una sosta">★</span></h3><p class="ora">14:45 · 1 ora, tramonto verso le 16:30</p></div></div>
+      <div class="testa"><span class="num">10</span><div><h3>Obelisco e Strada Napoleonica <span class="stelle" title="merita una sosta">★</span></h3><p class="ora">15:20 · 45 minuti, il sole tramonta verso le 16:30</p></div></div>
       <p>L'obelisco ricorda la visita dell'imperatore Francesco I nel 1830. Da lì parte la Napoleonica, una strada bianca in piano a picco sulla città, chiusa alle auto: va bene anche con i bambini. Bastano dieci minuti di cammino per avere sotto di sé il golfo intero, da Miramare alla punta dell'Istria. Si torna indietro per la stessa via e si riprende il tram all'Obelisco.</p>
       <dl class="scheda">
         <div><dt>Con la bora</dt><dd>Il sentiero è esposto: si fa solo la corsa in tram, andata e ritorno</dd></div>
@@ -1124,7 +1119,7 @@ li,dd{orphans:3;widows:3}
 
   <article data-piano="1" id="scheda-sanmarco" data-lat="45.65282" data-lng="13.78028" class="tappa" data-q="Caffè San Marco, via Battisti 18, Trieste"><figure class="foto pronta"><img src="img/sanmarco.jpg" alt="L&#x27;ingresso del Caffè San Marco" width="720" height="960"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Ingresso_Antico_Caff%C3%A8_San_Marco.jpg" target="_blank" rel="noopener">Foto: Alexandros Delithanassis, CC BY-SA 4.0</a></figcaption></figure>
     <div class="corpo">
-      <div class="testa"><span class="num">7</span><div><h3>Caffè San Marco</h3><p class="ora">16:40 · al ritorno, a cinque minuti dal capolinea</p></div></div>
+      <div class="testa"><span class="num">11</span><div><h3>Caffè San Marco</h3><p class="ora">16:45 · mezz'ora, sulla via del parcheggio</p></div></div>
       <p>A cinque minuti a piedi dal capolinea del tram, in via Battisti 18. Aperto il 3 gennaio 1914, ha ancora la sala in stile Secessione viennese: tavolini di marmo con le gambe in ghisa, medaglioni dipinti alle pareti, foglie di caffè in bronzo sul soffitto. All'interno c'è una libreria. Ci sono passati Joyce, Svevo, Saba e, fino a oggi, Claudio Magris.</p>
     </div>
   <details open class="approfondimento" id="piu-sanmarco"><summary><span class="apri">Leggi di più</span><span class="chiudi">Chiudi l'approfondimento</span></summary><div class="testo-lungo">
@@ -1653,7 +1648,7 @@ li,dd{orphans:3;widows:3}
   <article data-piano="1" id="scheda-risiera" data-lat="45.62094" data-lng="13.78934" class="tappa" data-q="Risiera di San Sabba, via Palatucci 5, Trieste"><figure class="foto pronta"><img src="img/risiera-interno.jpg" alt="L&#x27;interno della Risiera" width="960" height="720"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Risiera_di_San_Sabba_-_Le_celle.JPG" target="_blank" rel="noopener">Foto: autore indicato su Wikimedia Commons, CC BY 2.5</a></figcaption></figure>
     <div class="corpo">
       <div class="testa"><span class="num">1</span><div><h3>Risiera di San Sabba <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">Piano B · 1 ora e un quarto, più mezz'ora d'auto dall'albergo</p></div></div>
-      <p class="nota-piano">Piano B. Può prendere il posto di una mezza giornata di sabato, per esempio con il brutto tempo: è aperta tutti i giorni dalle 9 alle 17 ed è chiusa il 1° gennaio. Per rimetterla nel giro si sceglie "Nel programma" nel riquadro delle prenotazioni.</p>
+      <p class="nota-piano">Piano B. Può prendere il posto di mezza giornata, per esempio con il brutto tempo: è aperta tutti i giorni dalle 9 alle 17 ed è chiusa il 1° gennaio.</p>
       <p>Uno stabilimento per la pilatura del riso costruito nel 1898. Dopo l'8 settembre 1943 i nazisti lo trasformarono in campo di detenzione, di transito verso i lager del Reich e di eliminazione: è l'unico campo nazista in Italia che ebbe un forno crematorio, in funzione dai primi di aprile del 1944. Vi furono uccisi partigiani, oppositori politici ed ebrei; le stime vanno da duemila a cinquemila vittime.</p>
       <p>I tedeschi fecero saltare il forno nella notte tra il 29 e il 30 aprile 1945. Dal 1965 la Risiera è monumento nazionale. Si entra per uno stretto corridoio tra due muri di cemento alti undici metri, voluto dall'architetto Romano Boico; all'interno restano la cella della morte, le diciassette celle di detenzione e, sul cortile, l'impronta in metallo dell'edificio del forno.</p>
       <dl class="scheda">
@@ -1711,7 +1706,7 @@ li,dd{orphans:3;widows:3}
   <article data-piano="1" id="scheda-sinagoga" data-lat="45.65324" data-lng="13.78014" class="tappa" data-q="Sinagoga di Trieste, via San Francesco d'Assisi 19"><figure class="foto pronta"><img src="img/sinagoga.jpg" alt="La sinagoga di Trieste" width="960" height="728"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Sinagoga-Trieste.jpg" target="_blank" rel="noopener">Foto: Tiesse, pubblico dominio</a></figcaption></figure>
     <div class="corpo">
       <div class="testa"><span class="num">2</span><div><h3>Sinagoga <span class="stelle" title="da non perdere">★★</span></h3><p class="ora">Solo la domenica, alle 10:00 e alle 11:30 · visita guidata</p></div></div>
-      <p class="nota-piano">Con il programma attuale la visita interna non entra: si fa solo la domenica, alle 10:00 e alle 11:30. L'edificio si vede da fuori nella passeggiata degli scrittori.</p>
+      <p class="nota-piano">Con il programma attuale la visita interna non entra: si fa solo la domenica, alle 10:00 e alle 11:30. L'edificio si vede da fuori, a due passi dal Caffè San Marco.</p>
       <p>Costruita tra il 1908 e il 1912 dagli architetti Ruggero e Arduino Berlam, padre e figlio, al posto di quattro sinagoghe più piccole. È tra le più grandi d'Europa: una grande aula a cupola, con rosoni e decorazioni che si ispirano all'architettura siriaca antica. Racconta il peso che la comunità ebraica aveva nella Trieste dei commerci e delle assicurazioni. Dopo le leggi razziali del 1938 fu chiusa, nel 1942 devastata da squadre fasciste, e sotto l'occupazione tedesca ridotta a deposito di beni sequestrati.</p>
       <dl class="scheda">
         <div><dt>Visite</dt><dd>La domenica alle 10:00 e alle 11:30, solo guidate. Per i singoli non serve prenotare: ci si presenta all'ingresso qualche minuto prima. Niente visite il sabato e nelle festività ebraiche e nazionali</dd></div>
@@ -1799,6 +1794,14 @@ li,dd{orphans:3;widows:3}
       <dl class="scheda">
         <div><dt>Orario</dt><dd>Da verificare per il fine settimana</dd></div>
       </dl>
+    </div>
+  </article>
+
+  <article data-piano="1" id="scheda-scrittori" data-lat="45.65037" data-lng="13.77323" class="tappa" hidden data-q="Libreria Antiquaria Umberto Saba, via San Nicolò 30, Trieste"><figure class="foto pronta"><img src="img/saba.jpg" alt="La statua di Umberto Saba" width="720" height="960"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Umberto_Saba_-_panoramio.jpg" target="_blank" rel="noopener">Foto: ucsendre, CC BY-SA 3.0</a></figcaption></figure>
+    <div class="corpo">
+      <div class="testa"><span class="num">5</span><div><h3>Gli scrittori e i caffè</h3><p class="ora">In centro · 1 ora</p></div></div>
+      <p>Il giro degli scrittori parte dalla sinagoga e scende verso il mare: il Caffè San Marco, la libreria di Umberto Saba in via San Nicolò, la sua statua lì davanti, il Caffè Tommaseo sulle Rive. Il percorso è nel capitolo "Passeggiate in centro".</p>
+      <div class="azioni"><a class="tasto chiaro" href="#giro-scrittori">Apri la passeggiata</a><a class="tasto chiaro" href="#scrittori">Capitolo sugli scrittori</a></div>
     </div>
   </article>
   </div>
@@ -1960,6 +1963,7 @@ li,dd{orphans:3;widows:3}
 
   <h4>Dove lasciare l'auto</h4>
   <ul class="elenco">
+    <li>Saba Maggiore, in via della Pietà 7: coperto, accanto all'Ospedale Maggiore, aperto 24 ore su 24, 590 posti. È il punto di ritrovo di sabato; il castello di San Giusto e piazza Unità sono a 15-20 minuti a piedi.</li>
     <li>Silos, in piazza della Libertà 9: coperto, accanto alla stazione; piazza Unità è a una decina di minuti a piedi e il Canal Grande è sulla strada.</li>
     <li>Foro Ulpiano: davanti al Tribunale, vicino a via Carducci. È il più vicino al capolinea del tram di Opicina, alla sinagoga e al Caffè San Marco.</li>
     <li>Park San Giusto: scavato dentro il colle, con ascensori che salgono verso il castello e la cattedrale.</li>
@@ -2098,22 +2102,6 @@ li,dd{orphans:3;widows:3}
     <li>Piazza Venezia: <a href="https://commons.wikimedia.org/wiki/File:Piazza_Venezia_Trieste.jpg" target="_blank" rel="noopener">Tiesse</a>, pubblico dominio</li>
     <li>La Napoleonica verso Prosecco: <a href="https://commons.wikimedia.org/wiki/File:Prosecco-Napoleonica_008.jpg" target="_blank" rel="noopener">Tiesse</a>, pubblico dominio</li>
     <li>Il porto in una giornata di bora: <a href="https://commons.wikimedia.org/wiki/File:Porto_di_Trieste_con_la_bora_-_panoramio.jpg" target="_blank" rel="noopener">gian luca bucci</a>, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a></li>
-    <li>Il Canal Grande al tramonto: <a href="https://commons.wikimedia.org/wiki/File:Trieste_-_Canal_Grande_al_tramonto.jpg" target="_blank" rel="noopener">Luca Aless</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
-    <li>Il Teatro Verdi: <a href="https://commons.wikimedia.org/wiki/File:Trieste_-_Teatro_Lirico_Giuseppe_Verdi_(24827397298).jpg" target="_blank" rel="noopener">Fred Romero from Paris, France</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li>
-    <li>Palazzo Aedes, il «grattacielo rosso», all&#x27;imbocco del canale: <a href="https://commons.wikimedia.org/wiki/File:Trieste-DSCF1414.JPG" target="_blank" rel="noopener">Twice25 &amp; Rinina25</a>, <a href="https://creativecommons.org/licenses/by/2.5" target="_blank" rel="noopener">CC BY 2.5</a></li>
-    <li>La fontana del Giovannin in piazza Ponterosso: <a href="https://commons.wikimedia.org/wiki/File:Ponterosso_2008-02_1.jpg" target="_blank" rel="noopener">Tiesse</a>, pubblico dominio</li>
-    <li>La statua di Umberto Saba: <a href="https://commons.wikimedia.org/wiki/File:Umberto_Saba_-_panoramio.jpg" target="_blank" rel="noopener">ucsendre</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></li>
-    <li>Il Molo Audace: <a href="https://commons.wikimedia.org/wiki/File:Molo_Audace_16-12-2007_001.jpg" target="_blank" rel="noopener">Tiesse</a>, pubblico dominio</li>
-    <li>Un piroscafo al molo San Carlo, ai primi del Novecento: <a href="https://commons.wikimedia.org/wiki/File:19090108_trieste_molo_san_carlo.jpg" target="_blank" rel="noopener">autore sconosciuto</a>, pubblico dominio</li>
-    <li>L&#x27;epigrafe al centro della rosa dei venti: <a href="https://commons.wikimedia.org/wiki/File:Molo_audace_06.jpg" target="_blank" rel="noopener">Tiesse</a>, pubblico dominio</li>
-    <li>Il Molo Audace con la bora: <a href="https://commons.wikimedia.org/wiki/File:Bora_on_Molo_Audace.jpg" target="_blank" rel="noopener">Angusprain</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></li>
-    <li>Piazza Unità d&#x27;Italia di sera: <a href="https://commons.wikimedia.org/wiki/File:Veduta_notturna_di_Piazza_Unit%C3%A0_d%27Italia_a_Trieste.jpg" target="_blank" rel="noopener">Meri Valenti (TCI)</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></li>
-    <li>Piazza Grande nel 1854, in un disegno di Marco Moro: <a href="https://commons.wikimedia.org/wiki/File:PiazzaGrande1854.jpg" target="_blank" rel="noopener">autore indicato su Wikimedia Commons</a>, pubblico dominio</li>
-    <li>Il Palazzo del Governo, oggi Prefettura: <a href="https://commons.wikimedia.org/wiki/File:Palazzogovernots.jpg" target="_blank" rel="noopener">Zinn</a>, <a href="http://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></li>
-    <li>Il Municipio, sul fondo di piazza Unità: <a href="https://commons.wikimedia.org/wiki/File:Ayuntamiento,_Trieste,_Italia,_2017-04-15,_DD_16.jpg" target="_blank" rel="noopener">Diego Delso</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
-    <li>Micheze e Jacheze: gli automi originali, oggi al castello di San Giusto: <a href="https://commons.wikimedia.org/wiki/File:San_Giusto_Automi.jpg" target="_blank" rel="noopener">Tiesse</a>, pubblico dominio</li>
-    <li>Il palazzo del Lloyd, oggi sede della Regione: <a href="https://commons.wikimedia.org/wiki/File:Trieste_(28947281422).jpg" target="_blank" rel="noopener">Nick Savchenko from Kiev, Ukraine</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a></li>
-    <li>La fontana dei Quattro Continenti: <a href="https://commons.wikimedia.org/wiki/File:Fontana_Mazzoleni.jpg" target="_blank" rel="noopener">Tiesse</a>, pubblico dominio</li>
     <li>Il castello di San Giusto: <a href="https://commons.wikimedia.org/wiki/File:Castello_di_San_Giusto_01.jpg" target="_blank" rel="noopener">Marchetto da Trieste</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
     <li>Il «melone» che stava in cima al campanile: <a href="https://commons.wikimedia.org/wiki/File:San_Giusto_18.jpg" target="_blank" rel="noopener">Tiesse</a>, pubblico dominio</li>
     <li>La cattedrale di San Giusto: <a href="https://commons.wikimedia.org/wiki/File:Cattedrale_di_San_Giusto_01.jpg" target="_blank" rel="noopener">FrancescoRSchillaci</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
@@ -2123,7 +2111,22 @@ li,dd{orphans:3;widows:3}
     <li>La Tor Cucherna: <a href="https://commons.wikimedia.org/wiki/File:Tor_Cucherna_Trieste_2026-01-22_02.jpg" target="_blank" rel="noopener">Leonhard Lenz</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a></li>
     <li>La Questura, già Casa del Fascio, sopra il teatro romano: <a href="https://commons.wikimedia.org/wiki/File:Questura_di_Trieste_3.jpg" target="_blank" rel="noopener">GeoFede88</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
     <li>Piazza Cavana: <a href="https://commons.wikimedia.org/wiki/File:Trieste,_Italia_Sept_2026_-_12.jpg" target="_blank" rel="noopener">Sharon Hahn Darlin</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li>Piazza Unità d&#x27;Italia di sera: <a href="https://commons.wikimedia.org/wiki/File:Veduta_notturna_di_Piazza_Unit%C3%A0_d%27Italia_a_Trieste.jpg" target="_blank" rel="noopener">Meri Valenti (TCI)</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li>Piazza Grande nel 1854, in un disegno di Marco Moro: <a href="https://commons.wikimedia.org/wiki/File:PiazzaGrande1854.jpg" target="_blank" rel="noopener">autore indicato su Wikimedia Commons</a>, pubblico dominio</li>
+    <li>Il Palazzo del Governo, oggi Prefettura: <a href="https://commons.wikimedia.org/wiki/File:Palazzogovernots.jpg" target="_blank" rel="noopener">Zinn</a>, <a href="http://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></li>
+    <li>Il Municipio, sul fondo di piazza Unità: <a href="https://commons.wikimedia.org/wiki/File:Ayuntamiento,_Trieste,_Italia,_2017-04-15,_DD_16.jpg" target="_blank" rel="noopener">Diego Delso</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+    <li>Micheze e Jacheze: gli automi originali, oggi al castello di San Giusto: <a href="https://commons.wikimedia.org/wiki/File:San_Giusto_Automi.jpg" target="_blank" rel="noopener">Tiesse</a>, pubblico dominio</li>
+    <li>Il palazzo del Lloyd, oggi sede della Regione: <a href="https://commons.wikimedia.org/wiki/File:Trieste_(28947281422).jpg" target="_blank" rel="noopener">Nick Savchenko from Kiev, Ukraine</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a></li>
+    <li>La fontana dei Quattro Continenti: <a href="https://commons.wikimedia.org/wiki/File:Fontana_Mazzoleni.jpg" target="_blank" rel="noopener">Tiesse</a>, pubblico dominio</li>
     <li>Salsiccia con senape e kren: <a href="https://commons.wikimedia.org/wiki/File:Knacker_mit_Senf_und_Kren.jpg" target="_blank" rel="noopener">Christian Michelides</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+    <li>Il Molo Audace: <a href="https://commons.wikimedia.org/wiki/File:Molo_Audace_16-12-2007_001.jpg" target="_blank" rel="noopener">Tiesse</a>, pubblico dominio</li>
+    <li>Un piroscafo al molo San Carlo, ai primi del Novecento: <a href="https://commons.wikimedia.org/wiki/File:19090108_trieste_molo_san_carlo.jpg" target="_blank" rel="noopener">autore sconosciuto</a>, pubblico dominio</li>
+    <li>L&#x27;epigrafe al centro della rosa dei venti: <a href="https://commons.wikimedia.org/wiki/File:Molo_audace_06.jpg" target="_blank" rel="noopener">Tiesse</a>, pubblico dominio</li>
+    <li>Il Molo Audace con la bora: <a href="https://commons.wikimedia.org/wiki/File:Bora_on_Molo_Audace.jpg" target="_blank" rel="noopener">Angusprain</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></li>
+    <li>Il Canal Grande al tramonto: <a href="https://commons.wikimedia.org/wiki/File:Trieste_-_Canal_Grande_al_tramonto.jpg" target="_blank" rel="noopener">Luca Aless</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+    <li>Il Teatro Verdi: <a href="https://commons.wikimedia.org/wiki/File:Trieste_-_Teatro_Lirico_Giuseppe_Verdi_(24827397298).jpg" target="_blank" rel="noopener">Fred Romero from Paris, France</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li>
+    <li>Palazzo Aedes, il «grattacielo rosso», all&#x27;imbocco del canale: <a href="https://commons.wikimedia.org/wiki/File:Trieste-DSCF1414.JPG" target="_blank" rel="noopener">Twice25 &amp; Rinina25</a>, <a href="https://creativecommons.org/licenses/by/2.5" target="_blank" rel="noopener">CC BY 2.5</a></li>
+    <li>La fontana del Giovannin in piazza Ponterosso: <a href="https://commons.wikimedia.org/wiki/File:Ponterosso_2008-02_1.jpg" target="_blank" rel="noopener">Tiesse</a>, pubblico dominio</li>
     <li>Il tram di Opicina: <a href="https://commons.wikimedia.org/wiki/File:Trieste-Tram-Opicina-91.jpg" target="_blank" rel="noopener">Nol Aders</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
     <li>Il tram di Opicina nel tratto in città: <a href="https://commons.wikimedia.org/wiki/File:Trieste-Tram-Opicina-46.jpg" target="_blank" rel="noopener">Nol Aders</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
     <li>Il tram alla fermata dell&#x27;Obelisco in una fotografia d&#x27;epoca: <a href="https://commons.wikimedia.org/wiki/File:Opicina_Obelisk.jpg" target="_blank" rel="noopener">autore sconosciuto</a>, pubblico dominio</li>
@@ -2180,6 +2183,7 @@ li,dd{orphans:3;widows:3}
     <li>Una menorah della sinagoga: <a href="https://commons.wikimedia.org/wiki/File:Menorah_in_the_Synagogue.jpg" target="_blank" rel="noopener">Cymelo</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
     <li>Palazzo Revoltella in un dipinto di Albert Rieger: <a href="https://commons.wikimedia.org/wiki/File:Painting_Palazzo_Revoltella.jpg" target="_blank" rel="noopener">Albert Rieger</a>, pubblico dominio</li>
     <li>Pasquale Revoltella, ritratto di Tito Agujari: <a href="https://commons.wikimedia.org/wiki/File:Barone_Pasquale_Revoltella.jpg" target="_blank" rel="noopener">Tito Aguiari</a>, pubblico dominio</li>
+    <li>La statua di Umberto Saba: <a href="https://commons.wikimedia.org/wiki/File:Umberto_Saba_-_panoramio.jpg" target="_blank" rel="noopener">ucsendre</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></li>
     <li>La statua di Italo Svevo in piazza Hortis: <a href="https://commons.wikimedia.org/wiki/File:Italo_Svevo,_Piazza_Attilio_Hortis.jpg" target="_blank" rel="noopener">Amrei-Marie</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
     <li>Umberto Saba nel 1950, con Trieste sullo sfondo: <a href="https://commons.wikimedia.org/wiki/File:Photo_Portrait_of_the_Italian_poet_Umberto_Saba,_In_the_background,_the_city_of_Trieste_1950_-_Touring_Club_Italiano_11_5510.jpg" target="_blank" rel="noopener">autore sconosciuto</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
     <li>La targa ai piedi della statua di Joyce: <a href="https://commons.wikimedia.org/wiki/File:Kip_Jamesa_Joycea_u_Trstu_-_informativni_pano.jpg" target="_blank" rel="noopener">Silverije</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
@@ -2243,7 +2247,7 @@ li,dd{orphans:3;widows:3}
   }
 
   /* PIANO-INIZIO: calcolo del programma a partire dalle prenotazioni. Questa parte non tocca la pagina. */
-  var PREN_BASE = { m: { g: 3, o: 600 }, gr: { s: "auto", g: 3, o: 840 }, ri: "b" };
+  var PREN_BASE = { m: { g: 3, o: 600 }, gr: { s: "auto", g: 3, o: 840 }, t: "si" };
   var CORSE_GROTTA = [600, 660, 720, 840, 900, 960];
   var NOME_GIORNO = { 1: "venerdì 1", 2: "sabato 2", 3: "domenica 3" };
   var ZONA = { miramare: "M", grotta: "G", rive: "C", colle: "C", tram: "C", risiera: "R", sinagoga: "C", scrittori: "C" };
@@ -2315,17 +2319,17 @@ li,dd{orphans:3;widows:3}
     }
     return r;
   }
+  /* Miramare e la grotta sono di domenica 3; di sabato si sceglie solo se prendere il tram (t) */
   function normalizza(pren) {
-    var p = { m: { g: 3, o: 600 }, gr: { s: "auto", g: 3, o: 840 }, ri: "b" };
-    if (pren && pren.ri === "si") { p.ri = "si"; }
-    if (pren && pren.m) {
-      if (pren.m.g === 1 || pren.m.g === 2 || pren.m.g === 3) { p.m.g = pren.m.g; }
+    var p = { m: { g: 3, o: 600 }, gr: { s: "auto", g: 3, o: 840 }, t: "si" };
+    if (pren && pren.t === "no") { p.t = "no"; }
+    if (pren && pren.m && pren.m.g !== 1 && pren.m.g !== 2) {
       if (typeof pren.m.o === "number" && pren.m.o >= 480 && pren.m.o <= 1140) { p.m.o = Math.round(pren.m.o); }
     }
     if (pren && pren.gr) {
       if (pren.gr.s === "no" || pren.gr.s === "fissa" || pren.gr.s === "auto") { p.gr.s = pren.gr.s; }
-      if (pren.gr.g === 2 || pren.gr.g === 3) { p.gr.g = pren.gr.g; }
       if (CORSE_GROTTA.indexOf(pren.gr.o) >= 0) { p.gr.o = pren.gr.o; }
+      if (p.gr.s === "fissa" && pren.gr.g === 2) { p.gr.s = "auto"; p.gr.o = 840; }
     }
     return p;
   }
@@ -2349,38 +2353,8 @@ li,dd{orphans:3;widows:3}
     var caselle = { "1a": [], "1p": [], "2a": [], "2p": [], "3a": [], "3p": [] };
     caselle[m.g + (m.o < (m.g === 1 ? 810 : 750) ? "a" : "p")].push("miramare");
     if (gr) { caselle[gr.g + (gr.o < 780 ? "a" : "p")].push("grotta"); }
-    var PREF = {
-      rive: ["1a", "1p", "2a", "2p", "3a", "3p"],
-      tram: ["2p", "2a", "1p", "3a"],
-      risiera: ["3p", "2a", "2p", "3a"],
-      colle: ["2a", "1p", "2p", "3a", "1a"],
-      sinagoga: ["3a"],
-      scrittori: ["2a", "2p", "1p", "3a"]
-    };
-    var esclusi = [];
-    /* Se le due visite prenotate cadono entrambe di domenica, giorno di partenza, non si aggiunge altro */
-    var domenicaPiena = m.g === 3 && !!gr && gr.g === 3;
-    function assegna(b) {
-      var i;
-      for (i = 0; i < PREF[b].length; i++) {
-        if (domenicaPiena && PREF[b][i].charAt(0) === "3") { continue; }
-        if (!caselle[PREF[b][i]].length) { caselle[PREF[b][i]].push(b); return true; }
-      }
-      return false;
-    }
-    /* Domenica con Miramare tra le 12:30 e le 13:45 non resta il tempo per una visita la mattina in centro */
-    var domenicaStretta = m.g === 3 && m.o >= 750 && m.o < 825;
-    /* La Risiera entra nel giro solo se è stato scelto; altrimenti resta come piano B nel capitolo "Fuori programma" */
-    var daMettere = pren.ri === "si" ? ["rive", "tram", "risiera", "colle", "sinagoga"] : ["rive", "tram", "colle", "sinagoga"];
-    if (pren.ri !== "si") { esclusi.push("risiera"); }
-    daMettere.forEach(function (b) {
-      if (b === "sinagoga" && domenicaStretta) { esclusi.push(b); return; }
-      if (!assegna(b)) { esclusi.push(b); }
-    });
-    if (esclusi.indexOf("sinagoga") >= 0) {
-      if (domenicaStretta) { PREF.scrittori = ["2a", "2p", "1p"]; }
-      assegna("scrittori");
-    }
+    /* Le altre tappe stanno nel giro di sabato: domenica restano solo le visite prenotate */
+    var esclusi = ["sinagoga", "risiera"];
 
     function oraFissa(b) { return b === "miramare" ? m.o : (b === "grotta" ? gr.o : 0); }
     function fisso(b) { return b === "miramare" || b === "grotta"; }
@@ -2629,9 +2603,63 @@ li,dd{orphans:3;widows:3}
       return migliore;
     }
 
+    /* Venerdì e sabato non si calcolano: venerdì è passato fuori città, sabato è un giro a piedi con ritrovo e rientro al parcheggio */
+    function giornoVenerdi() {
+      return { fisso: true, righe: [], pena: 0, note: [], mattina: [], pomeriggio: [], zonaPranzo: "X", fine: 0, sera: false,
+        cella: ["Fuori Trieste: Villa Manin, Palmanova e Grado", ""],
+        copertina: "Villa Manin, Palmanova e Grado",
+        sommario: "Giornata fuori Trieste: Villa Manin, Palmanova e Grado." };
+    }
+    function giornoSabato(tram) {
+      var d = { fisso: true, pena: 0, note: [], mattina: [], pomeriggio: [], zonaPranzo: "C", oraPranzo: 750, fine: 1045, sera: false };
+      var righe = [
+        { id: "scheda-ritrovo", ora: 600, testo: "10:00 circa · via della Pietà 7" },
+        { passo: "Dal parcheggio al castello di San Giusto si sale a piedi in una ventina di minuti." }
+      ];
+      if (tram === "si") {
+        d.righe = righe.concat([
+          { id: "scheda-castello", ora: 625, testo: "10:25 · 45 minuti" },
+          { id: "scheda-cattedrale", ora: 675, testo: "11:15 · 20 minuti" },
+          { id: "scheda-cittavecchia", ora: 700, testo: "11:40 · 35 minuti, in discesa fino a piazza Unità" },
+          { id: "scheda-unita", ora: 735, testo: "12:15 · un quarto d'ora", titolo: "Piazza Unità d'Italia",
+            nota: "Di giorno la piazza si attraversa arrivando da Cittavecchia; le luci blu nel selciato si accendono con il buio." },
+          { pranzo: true, ora: 750, durata: 75, zona: "C" },
+          { id: "scheda-molo", ora: 830, testo: "13:50 · 20 minuti", titolo: "Molo Audace" },
+          { id: "scheda-teresiano", ora: 855, testo: "14:15 · mezz'ora, verso il capolinea del tram",
+            nota: "Dal molo si segue la riva fino al Canal Grande, lo si risale fino alla chiesa di Sant'Antonio e si prosegue verso piazza Dalmazia, dove parte il tram: circa un chilometro." },
+          { id: "scheda-tram", ora: 890, testo: "14:50 circa, da piazza Dalmazia · 25 minuti di corsa",
+            nota: "Le corse partono circa ogni mezz'ora; nelle ore di punta la vettura può essere piena e si aspetta la successiva." },
+          { id: "scheda-napoleonica", ora: 920, testo: "15:20 · 45 minuti, il sole tramonta verso le 16:30" },
+          { passo: "Si scende con il tram verso le 16:10: in piazza Dalmazia si arriva intorno alle 16:35." },
+          { id: "scheda-sanmarco", ora: 1005, testo: "16:45 · mezz'ora, sulla via del parcheggio" },
+          { passo: "Dal caffè al parcheggio è una decina di minuti a piedi: si arriva verso le 17:25." }
+        ]);
+        d.cella = ["Ritrovo alle 10:00 al Parcheggio Saba Maggiore, San Giusto, Cittavecchia e piazza Unità", "Molo Audace, Borgo Teresiano, tram di Opicina e Strada Napoleonica"];
+        d.copertina = "San Giusto, il centro e il tram";
+        d.sommario = "San Giusto e il centro la mattina, il tram di Opicina il pomeriggio.";
+      } else {
+        d.righe = righe.concat([
+          { id: "scheda-castello", ora: 625, testo: "10:25 · 50 minuti" },
+          { id: "scheda-cattedrale", ora: 680, testo: "11:20 · 25 minuti" },
+          { id: "scheda-cittavecchia", ora: 710, testo: "11:50 · 35 minuti, in discesa" },
+          { pranzo: true, ora: 750, durata: 75, zona: "C" },
+          { id: "scheda-teresiano", ora: 830, testo: "13:50 · 1 ora e un quarto" },
+          { id: "scheda-scrittori", ora: 910, testo: "15:10 · 1 ora",
+            nota: "Qui il giro si fa nel tratto basso: via San Nicolò, con la libreria e la statua di Saba, e una sosta in un caffè storico, il Tommaseo sulle Rive o il Caffè degli Specchi in piazza Unità." },
+          { id: "scheda-molo", ora: 975, testo: "16:15 · il sole tramonta verso le 16:30", titolo: "Molo Audace al tramonto" },
+          { id: "scheda-unita", ora: 1000, testo: "16:40 · venti minuti, con le luci accese", titolo: "Piazza Unità d'Italia, di sera" },
+          { passo: "Da piazza Unità al parcheggio è una ventina di minuti a piedi: si arriva verso le 17:20." }
+        ]);
+        d.cella = ["Ritrovo alle 10:00 al Parcheggio Saba Maggiore, San Giusto e Cittavecchia", "Le Rive e il Borgo Teresiano, gli scrittori, tramonto dal Molo Audace e piazza Unità di sera"];
+        d.copertina = "San Giusto, il centro e il tramonto sul molo";
+        d.sommario = "San Giusto e il centro la mattina, le Rive e il tramonto dal molo il pomeriggio.";
+      }
+      return d;
+    }
+
     var piano = { pren: pren, miramare: m, grotta: gr, giorni: {}, esclusi: esclusi, avvisi: avvisi, pena: 0 };
     [1, 2, 3].forEach(function (g) {
-      var d = giorno(g);
+      var d = g === 1 ? giornoVenerdi() : (g === 2 ? giornoSabato(pren.t) : giorno(3));
       piano.giorni[g] = d;
       piano.pena += d.pena;
       if (d.pena >= 10000) {
@@ -2646,15 +2674,11 @@ li,dd{orphans:3;widows:3}
       if (d.oraPranzo < 690) { avvisi.push(maiuscola(NOME_GIORNO[g]) + ": il pranzo cade prima delle 11:30, per arrivare in tempo alla visita prenotata."); }
       if (g === 3 && d.fine > 1020) { avvisi.push("Domenica si riparte dopo le 17:00: l'arrivo a Colorno è in tarda serata."); }
     });
-    if (esclusi.indexOf("sinagoga") >= 0) {
-      avvisi.push("Sinagoga: si visita solo la domenica, alle 10:00 e alle 11:30. Con questo programma la visita interna non entra: la scheda passa nel capitolo \"Fuori programma\" e l'edificio si vede da fuori nella passeggiata degli scrittori.");
+    if (pren.t === "si") {
+      avvisi.push("Tram di Opicina: negli ultimi mesi si è fermato più volte per guasti. Prima di andare a piazza Dalmazia conviene guardare gli avvisi di Trieste Trasporti; se è fermo, nella giornata di sabato si sceglie \"No, restiamo in centro\".");
     }
-    if (pren.ri !== "si") {
-      avvisi.push("Risiera di San Sabba: è il piano B, nel capitolo \"Fuori programma\". Per rimetterla nel giro basta scegliere \"Nel programma\" qui sopra.");
-    }
-    if (caselle["1p"].indexOf("tram") >= 0) {
-      avvisi.push("Il tram è in programma il 1° gennaio: l'orario pubblicato vale per tutti i giorni, ma conviene controllare gli avvisi di Trieste Trasporti.");
-    }
+    avvisi.push("Sinagoga: la visita interna si fa solo la domenica, alle 10:00 e alle 11:30, e con questo programma non entra. La scheda è nel capitolo \"Fuori programma\"; l'edificio si vede da fuori, a due passi dal Caffè San Marco.");
+    avvisi.push("Risiera di San Sabba: resta il piano B, nel capitolo \"Fuori programma\".");
 
     /* Schede del pranzo: venerdì quella di Capodanno; il buffet nel primo giorno, tra sabato e domenica, in cui si pranza in centro */
     var buffet = piano.giorni[2].zonaPranzo === "C" ? 2 : 3;
@@ -2678,6 +2702,7 @@ li,dd{orphans:3;widows:3}
         }
         return n;
       });
+      if (d.fisso) { return; }
       /* Riassunti */
       function nomi(lista, tabella) { return lista.map(function (b) { return tabella[b]; }); }
       var mat = d.mattina, pom = d.pomeriggio;
@@ -2712,14 +2737,9 @@ li,dd{orphans:3;widows:3}
     function elenco(g, filtro) {
       return CORSE_GROTTA.filter(filtro).map(function (o) { return { g: g, o: o, auto: true }; });
     }
-    if (pren.m.g === 1) {
-      gruppi.push(elenco(3, function () { return true; }));
-      gruppi.push(elenco(2, function () { return true; }));
-    } else {
-      gruppi.push(elenco(pren.m.g, function (o) { return o >= pren.m.o + 120; }));
-      gruppi.push(elenco(pren.m.g, function (o) { return o <= pren.m.o - 100; }));
-      gruppi.push(elenco(pren.m.g === 2 ? 3 : 2, function () { return true; }));
-    }
+    gruppi.push(elenco(3, function (o) { return o >= pren.m.o + 120; }));
+    gruppi.push(elenco(3, function (o) { return o <= pren.m.o - 100; }));
+    gruppi.push(elenco(3, function () { return true; }));
     var migliore = null, i, j, piano;
     for (i = 0; i < gruppi.length; i++) {
       for (j = 0; j < gruppi[i].length; j++) {
@@ -2728,7 +2748,7 @@ li,dd{orphans:3;widows:3}
       }
       if (migliore !== null && migliore.pena < 3000) { break; }
     }
-    return migliore;
+    return migliore || calcola(pren, null);
   }
   /* PIANO-FINE */
 
@@ -2850,7 +2870,11 @@ li,dd{orphans:3;widows:3}
   var campoMO = document.getElementById("pren-m-ora");
   var campoGG = document.getElementById("pren-g-giorno");
   var campoGO = document.getElementById("pren-g-ora");
-  var campoR = document.getElementById("pren-r");
+  var campoT = document.getElementById("pren-t");
+  var TESTO_TRAM = {
+    si: "Con il tram di Opicina. Senza tram il pomeriggio resta in centro: le Rive e il Borgo Teresiano, gli scrittori, il tramonto dal Molo Audace e piazza Unità con le luci accese.",
+    no: "Senza tram: il pomeriggio resta in centro. Con il tram, dopo il molo e il Canal Grande si sale a Opicina e si cammina sulla Strada Napoleonica."
+  };
   var esitoPren = document.getElementById("pren-esito");
 
   function inCentro(t) {
@@ -2888,7 +2912,7 @@ li,dd{orphans:3;widows:3}
   }
   function codicePren() {
     var p = piano.pren;
-    return "m=" + p.m.g + "-" + p.m.o + "&g=" + (p.gr.s === "fissa" ? p.gr.g + "-" + p.gr.o : p.gr.s) + "&r=" + p.ri;
+    return "m=" + p.m.g + "-" + p.m.o + "&g=" + (p.gr.s === "fissa" ? p.gr.g + "-" + p.gr.o : p.gr.s) + "&t=" + p.t;
   }
   function mostraCampi(pren) {
     campoMG.value = String(pren.m.g);
@@ -2896,7 +2920,8 @@ li,dd{orphans:3;widows:3}
     campoGG.value = pren.gr.s === "fissa" ? String(pren.gr.g) : pren.gr.s;
     campoGO.value = String(pren.gr.o);
     campoGO.disabled = pren.gr.s !== "fissa";
-    campoR.value = pren.ri;
+    campoT.value = pren.t;
+    document.getElementById("tram-testo").textContent = TESTO_TRAM[pren.t];
   }
   function applicaPiano(nuovo) {
     piano = nuovo;
@@ -2908,19 +2933,19 @@ li,dd{orphans:3;widows:3}
     /* Schede che con queste prenotazioni restano fuori dal giro */
     var scrittori = document.getElementById("scheda-scrittori");
     if (!usate["scheda-scrittori"]) { scrittori.hidden = true; fuori.appendChild(scrittori); }
-    ["scheda-sinagoga", "scheda-risiera", "scheda-grotta"].forEach(function (id) {
+    var FUORI_GIRO = {
+      "scheda-sanmarco": ["Via Battisti 18 · a una decina di minuti dal parcheggio di sabato", ""],
+      "scheda-napoleonica": ["Dall'Obelisco di Opicina · 1 ora", ""],
+      "scheda-tram": ["Da piazza Dalmazia · 25 minuti di corsa", "Fuori dal giro di sabato. Per rimetterlo si sceglie \"Sì, con il tram\" all'inizio della giornata di sabato."],
+      "scheda-sinagoga": ["Solo la domenica, alle 10:00 e alle 11:30 · visita guidata", "Con il programma attuale la visita interna non entra: si fa solo la domenica, alle 10:00 e alle 11:30. L'edificio si vede da fuori, a due passi dal Caffè San Marco."],
+      "scheda-risiera": ["Piano B · 1 ora e un quarto, più mezz'ora d'auto dall'albergo", "Piano B. Può prendere il posto di mezza giornata, per esempio con il brutto tempo: è aperta tutti i giorni dalle 9 alle 17 ed è chiusa il 1° gennaio."],
+      "scheda-grotta": ["Sul Carso · 1 ora di visita, mezza giornata in tutto", ""]
+    };
+    ["scheda-sanmarco", "scheda-napoleonica", "scheda-tram", "scheda-sinagoga", "scheda-risiera", "scheda-grotta"].forEach(function (id) {
       var t = document.getElementById(id);
       if (usate[id]) { return; }
-      if (id === "scheda-grotta") {
-        t.querySelector(".ora").setAttribute("data-testo", "Sul Carso · 1 ora di visita, mezza giornata in tutto");
-        notaScheda(t, "");
-      } else if (id === "scheda-risiera") {
-        t.querySelector(".ora").setAttribute("data-testo", "Piano B · 1 ora e un quarto, più mezz'ora d'auto dall'albergo");
-        notaScheda(t, "Piano B. Può prendere il posto di una mezza giornata di sabato, per esempio con il brutto tempo: è aperta tutti i giorni dalle 9 alle 17 ed è chiusa il 1° gennaio. Per rimetterla nel giro si sceglie \"Nel programma\" nel riquadro delle prenotazioni.");
-      } else {
-        t.querySelector(".ora").setAttribute("data-testo", "Solo la domenica, alle 10:00 e alle 11:30 · visita guidata");
-        notaScheda(t, "Con il programma attuale la visita interna non entra: si fa solo la domenica, alle 10:00 e alle 11:30. L'edificio si vede da fuori nella passeggiata degli scrittori.");
-      }
+      t.querySelector(".ora").setAttribute("data-testo", FUORI_GIRO[id][0]);
+      notaScheda(t, FUORI_GIRO[id][1]);
       fuori.insertBefore(t, fuori.firstChild);
     });
     [1, 2, 3].forEach(function (g) {
@@ -2960,9 +2985,11 @@ li,dd{orphans:3;widows:3}
       document.getElementById("cop-" + g).textContent = d.copertina;
       document.getElementById("menu-" + g).textContent = d.copertina;
       document.getElementById("cella-" + g + "a").textContent = d.cella[0];
-      document.getElementById("cella-" + g + "p").textContent = d.cella[1];
+      var cellaP = document.getElementById("cella-" + g + "p");
+      if (cellaP) { cellaP.textContent = d.cella[1]; }
       /* Carta del giorno: quella del centro se le tappe sono quasi tutte lì, altrimenti quella del golfo */
       var mappa = sez.querySelector(".mappa"), dentro = 0, lontane = [];
+      if (!mappa) { return; }
       ognuno(casa.querySelectorAll(".tappa"), function (t) {
         if (t.hidden || t.getAttribute("data-nomappa") || !t.getAttribute("data-lat")) { return; }
         if (inCentro(t)) { dentro++; } else { lontane.push(t.querySelector(".num").textContent + " " + titoloDi(t)); }
@@ -2970,7 +2997,7 @@ li,dd{orphans:3;widows:3}
       var carta = (dentro >= 3 || !lontane.length) ? "centro" : "golfo";
       mappa.setAttribute("data-carta", carta);
       sez.querySelector(".didascalia").textContent = "I numeri corrispondono alle tappe." +
-        (STATICA && carta === "centro" && lontane.length ? " Fuori carta: " + lontane.join(", ") + "." : "");
+        (carta === "centro" && lontane.length ? " Fuori carta: " + lontane.join(", ") + "." : "");
       rifaiMappa(mappa);
     });
     numera(fuori);
@@ -3002,7 +3029,7 @@ li,dd{orphans:3;widows:3}
       esitoPren.textContent = "Scrivere l'ora d'ingresso al castello, tra le 8:00 e le 19:00.";
       return;
     }
-    var p = { m: { g: parseInt(campoMG.value, 10), o: minuti }, gr: { s: campoGG.value, g: 3, o: parseInt(campoGO.value, 10) }, ri: campoR.value };
+    var p = { m: { g: parseInt(campoMG.value, 10), o: minuti }, gr: { s: campoGG.value, g: 3, o: parseInt(campoGO.value, 10) }, t: piano.pren.t };
     if (campoGG.value === "2" || campoGG.value === "3") { p.gr.s = "fissa"; p.gr.g = parseInt(campoGG.value, 10); }
     p = normalizza(p);
     scrivi(CHIAVE_PREN, JSON.stringify(p));
@@ -3010,9 +3037,19 @@ li,dd{orphans:3;widows:3}
     esitoPren.textContent = "Programma aggiornato. " + [1, 2, 3].map(function (g) { return maiuscola(NOME_GIORNO[g]) + ": " + piano.giorni[g].copertina; }).join(". ") + ".";
   });
   document.getElementById("pren-ripristina").addEventListener("click", function () {
-    scrivi(CHIAVE_PREN, null);
-    applicaPiano(creaPiano(PREN_BASE));
+    var base = normalizza({ t: piano.pren.t });
+    scrivi(CHIAVE_PREN, base.t === "no" ? JSON.stringify(base) : null);
+    applicaPiano(creaPiano(base));
     esitoPren.textContent = "Ripristinate le prenotazioni iniziali: Miramare domenica 3 alle 10:00, grotta a seguire.";
+  });
+  /* Sabato: con o senza il tram di Opicina */
+  campoT.addEventListener("change", function () {
+    var p = normalizza(piano.pren);
+    p.t = campoT.value === "no" ? "no" : "si";
+    scrivi(CHIAVE_PREN, JSON.stringify(p));
+    applicaPiano(creaPiano(p));
+    document.getElementById("tram-esito").textContent = p.t === "si" ?
+      "Programma aggiornato: con il tram di Opicina." : "Programma aggiornato: senza tram, pomeriggio in centro.";
   });
   (function () {
     var pren = null, qs = null, a, b;
@@ -3022,7 +3059,7 @@ li,dd{orphans:3;widows:3}
       /* link condiviso: m = giorno-minuti, g = giorno-minuti oppure auto oppure no */
       a = qs.get("m").split("-");
       b = (qs.get("g") || "auto").split("-");
-      pren = { m: { g: parseInt(a[0], 10), o: parseInt(a[1], 10) }, gr: b.length === 2 ? { s: "fissa", g: parseInt(b[0], 10), o: parseInt(b[1], 10) } : { s: b[0] }, ri: qs.get("r") };
+      pren = { m: { g: parseInt(a[0], 10), o: parseInt(a[1], 10) }, gr: b.length === 2 ? { s: "fissa", g: parseInt(b[0], 10), o: parseInt(b[1], 10) } : { s: b[0] }, t: qs.get("t") || (pren && pren.t) };
       scrivi(CHIAVE_PREN, JSON.stringify(normalizza(pren)));
     }
     applicaPiano(creaPiano(pren));
@@ -3039,6 +3076,7 @@ li,dd{orphans:3;widows:3}
     function riepilogo() {
       var righe = ["Trieste 1-3 gennaio 2027: riepilogo dalla guida", ""];
       righe.push("Prenotazioni: " + frasePren(piano));
+      righe.push("Tram di Opicina, sabato 2: " + (piano.pren.t === "si" ? "sì" : "no, pomeriggio in centro"));
       righe.push("Alloggio: " + (alloggio ? alloggio.testo : "non indicato"));
       righe.push("", "Programma:");
       var cambi = [];
@@ -3052,7 +3090,7 @@ li,dd{orphans:3;widows:3}
           var valore = leggi("trieste-ora-" + t.id);
           if (valore) { cambi.push("- " + nomiGiorni[g] + ", " + titoloDi(t) + ": " + valore); }
         });
-        righe.push(nomiGiorni[g] + ": " + voci.join("; "));
+        righe.push(nomiGiorni[g] + ": " + (voci.length ? voci.join("; ") : piano.giorni[g].copertina));
       });
       righe.push("", "Orari cambiati a mano:");
       righe = righe.concat(cambi.length ? cambi : ["- nessuno"]);
@@ -3189,7 +3227,8 @@ li,dd{orphans:3;widows:3}
       var segno = L.marker([lat, lng], { icon: icona, title: titoloDi(t) }).addTo(mappa);
       segno.bindPopup(document.createTextNode(numero + ". " + titoloDi(t)));
       segno.on("click", function () { t.scrollIntoView({ behavior: "smooth", block: "center" }); });
-      punti.push([lat, lng]);
+      /* sulla carta del centro l'inquadratura segue solo le tappe del centro: quelle lontane restano fuori campo */
+      if (contenitore.getAttribute("data-carta") !== "centro" || contenitore.getAttribute("data-percorso") || inCentro(t)) { punti.push([lat, lng]); }
     });
     if (contenitore.getAttribute("data-percorso") && punti.length > 1) {
       L.polyline(punti, { color: "#a3241c", weight: 3, opacity: 0.85, dashArray: "6 8" }).addTo(mappa);
